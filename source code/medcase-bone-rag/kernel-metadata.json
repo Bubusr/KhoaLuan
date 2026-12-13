@@ -1,0 +1,13 @@
+{
+  "id": "trnnguynthinnh/medcase-bone-rag",
+  "title": "MedCase Bone RAG",
+  "code_file": "medcase_bone_rag.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

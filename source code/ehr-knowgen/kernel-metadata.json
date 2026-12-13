@@ -1,0 +1,15 @@
+{
+  "id": "trnnguynthinnh/ehr-knowgen-mimic-iii-gpu-pilot",
+  "title": "EHR KnowGen MIMIC III GPU Pilot",
+  "code_file": "ehr_knowgen_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "chanhainguyen/mimic-iii"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

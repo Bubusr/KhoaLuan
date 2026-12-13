@@ -1,0 +1,5 @@
+{"epoch": 1.0, "steps": 9, "dev_recall_at_1": 0.7666666666666667, "dev_recall_at_5": 0.9666666666666667, "dev_recall_at_10": 1.0, "dev_mrr_at_10": 0.8447619047619047, "dev_ndcg_at_10": 0.8827348549236931}
+{"epoch": 2.0, "steps": 18, "dev_recall_at_1": 0.9, "dev_recall_at_5": 1.0, "dev_recall_at_10": 1.0, "dev_mrr_at_10": 0.925, "dev_ndcg_at_10": 0.9430676558073394}
+{"epoch": 3.0, "steps": 27, "dev_recall_at_1": 0.8, "dev_recall_at_5": 0.9666666666666667, "dev_recall_at_10": 0.9666666666666667, "dev_mrr_at_10": 0.8566666666666666, "dev_ndcg_at_10": 0.8839260853601999}
+{"epoch": 4.0, "steps": 36, "dev_recall_at_1": 0.8333333333333334, "dev_recall_at_5": 0.9666666666666667, "dev_recall_at_10": 0.9666666666666667, "dev_mrr_at_10": 0.8805555555555554, "dev_ndcg_at_10": 0.902053543721495}
+{"epoch": 5.0, "steps": 45, "dev_recall_at_1": 0.8333333333333334, "dev_recall_at_5": 0.9666666666666667, "dev_recall_at_10": 0.9666666666666667, "dev_mrr_at_10": 0.8805555555555556, "dev_ndcg_at_10": 0.902053543721495}

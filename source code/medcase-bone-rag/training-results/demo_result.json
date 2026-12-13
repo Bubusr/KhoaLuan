@@ -1,0 +1,49 @@
+{
+  "question": "Những ca viêm tủy xương có triệu chứng và xét nghiệm nào?",
+  "answer": "Chronic recurrent multifocal osteomyelitis:\n- Triệu chứng: Đau, sưng, đỏ tại vùng xương bị ảnh hưởng, hạn chế vận động khớp lân cận.\n- Xét nghiệm: ESR 19 mm/h, CRP 4.6 mg/L.\n\nTubercular osteomyelitis of pubis:\n- Triệu chứng: Đau nhức âm thanh, sưng tấy tại vùng xương chậu, cải thiện khi nghỉ ngơi.\n- Xét nghiệm: ESR 22 mm/h, CRP 36 mg/dL, phản ứng Mantoux dương tính (38 × 45 mm).\n\nOsteomyelitis sau phẫu thuật:\n- Triệu chứng: Swelling tại vị trí phẫu thuật, không đau, ấm, không đỏ.\n- Xét nghiệm: WBC 6.7 × 10^3/µL, ESR 6 mm/hr, CRP <0.29 mg/dL.\n\nTubercular osteomyelitis của trẻ em:\n- Triệu chứng: Swelling không đau, không đau, không sưng tấy tại sternum.\n- Xét nghiệm: ESR 50 mm/h trong 1 giờ, phản ứng Mantoux dương tính (16 mm).",
+  "sources": [
+    {
+      "chunk_id": "PMC11487519:1",
+      "case_id": "PMC11487519",
+      "title": "An Impressive Response to Zoldronic Acid Treatment for Chronic Recurrent Multifocal Osteomyelitis: A Case Report",
+      "diagnosis": "Chronic recurrent multifocal osteomyelitis",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11487519/",
+      "text": "Title: An Impressive Response to Zoldronic Acid Treatment for Chronic Recurrent Multifocal Osteomyelitis: A Case Report Diagnosis: Chronic recurrent multifocal osteomyelitis\n, normal immunoglobulin levels, normal liver and kidney tests, negative virology screens, and negative interferon-gamma release assays. Wrist swab cultures yielded no growth. CT of the wrist showed normal bone alignment and density. A bone biopsy demonstrated no evidence of a bone infection or malignancy.",
+      "score": 0.676508367061615
+    },
+    {
+      "chunk_id": "PMC8930370:1",
+      "case_id": "PMC8930370",
+      "title": "Tubercular Osteomyelitis of Pubis with Labial Abscess: A Rare Presentation of a Common Disease",
+      "diagnosis": "Tubercular osteomyelitis of pubis",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8930370/",
+      "text": "Title: Tubercular Osteomyelitis of Pubis with Labial Abscess: A Rare Presentation of a Common Disease Diagnosis: Tubercular osteomyelitis of pubis\nwith focal bony destruction of the right superior pubic rami; one loculus extended into the subcutaneous tissue anterior to the pubic symphysis, and there was a small right hip joint effusion. Under aseptic precautions, the labial swelling was aspirated with a 16-gauge needle, yielding frank pus, which was sent for Gram stain, AFB stain, aerobic culture, Mycobacterium tuberculosis culture, and GeneXpert testing.",
+      "score": 0.6764217615127563
+    },
+    {
+      "chunk_id": "PMC5661094:1",
+      "case_id": "PMC5661094",
+      "title": "Delayed Tibial Osteomyelitis after Anterior Cruciate Ligament Reconstruction with Hamstrings Autograft and Bioabsorbable Interference Screw: A Case Report and Review of the Literature",
+      "diagnosis": "osteomyelitis",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5661094/",
+      "text": "Title: Delayed Tibial Osteomyelitis after Anterior Cruciate Ligament Reconstruction with Hamstrings Autograft and Bioabsorbable Interference Screw: A Case Report and Review of the Literature Diagnosis: osteomyelitis\ntibial tunnel, along with bone-marrow edema of the proximal tibia. Based on these findings in conjunction with the physical examination, the team suspected an inflammatory reaction to the bioabsorbable screw; however, infection could not be excluded.",
+      "score": 0.6740829944610596
+    },
+    {
+      "chunk_id": "PMC5099470:1",
+      "case_id": "PMC5099470",
+      "title": "A Swelling over Sternum in a Child: Reminder of an Uncommon Diagnosis",
+      "diagnosis": "Tubercular osteomyelitis",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5099470/",
+      "text": "Title: A Swelling over Sternum in a Child: Reminder of an Uncommon Diagnosis Diagnosis: Tubercular osteomyelitis\nology of the swelling revealed intact and degenerated polymorphs, lymphocytes, and macrophages on a caseous necrotic background, suggestive of a cold abscess. Contrast-enhanced CT of the chest showed a lytic lesion of the manubrium sterni with an overlying soft-tissue mass, without mediastinal lymphadenopathy or pulmonary lesions.",
+      "score": 0.6722774505615234
+    }
+  ],
+  "citation_audit": {
+    "cited": [],
+    "invalid": [],
+    "has_citation": false
+  },
+  "query_translation": false,
+  "retriever": "trained-retriever"
+}

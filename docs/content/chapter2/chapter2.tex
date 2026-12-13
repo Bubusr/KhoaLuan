@@ -1,94 +1,114 @@
 \chapter{Các công trình nghiên cứu liên quan}
 
-\section{Tổng quan các hướng tiếp cận hỏi--đáp y khoa và RAG}
-Hỏi--đáp trong lĩnh vực y sinh và hỗ trợ quyết định lâm sàng là một trong những bài toán phức tạp nhất của Trí tuệ Nhân tạo. Do tính chất đặc thù liên quan trực tiếp đến sức khỏe và tính mạng người bệnh, các hệ thống AI y tế đòi hỏi độ chính xác tuyệt đối, khả năng kiểm chứng nguồn gốc, và sự thận trọng tối đa trước các rủi ro lâm sàng.
+Chương này khảo sát các công trình liên quan theo năm nhóm: mô hình ngôn ngữ lớn trong y khoa, truy xuất bằng chứng trong RAG y khoa, RAG dựa trên tri thức có cấu trúc, kiểm chứng bằng chứng, và cơ chế từ chối hoặc hỏi thêm thông tin. Mỗi nhóm được trình bày theo thứ tự: tổng quan hướng tiếp cận, sau đó phân tích chi tiết các công trình tiêu biểu, tập trung vào việc công trình cải thiện điều gì so với cách làm trước đó và vì sao đạt kết quả tốt hơn.
 
-Lịch sử phát triển của các hệ thống hỏi--đáp y khoa trải qua ba thế hệ tiếp cận chính:
-\begin{enumerate}[label=(\arabic*)]
-    \item \textbf{Hệ thống dựa trên luật và tri thức chuyên gia:} Tiêu biểu như MYCIN \cite{rule_based_1} hoặc các cây quyết định phân loại lâm sàng \cite{rule_based_2}. Ưu điểm tuyệt đối là tính minh bạch và suy luận xác định. Tuy nhiên, hệ thống này vô cùng cứng nhắc, chi phí duy trì cơ sở tri thức tăng theo hàm mũ và hoàn toàn bất lực trước văn bản phi cấu trúc trong hồ sơ bệnh án điện tử.
-    \item \textbf{Mô hình ngôn ngữ lớn độc lập:} Sự phát triển vượt bậc của kiến trúc Transformer \cite{vaswani2017} và các mô hình nền tảng như Med-PaLM \cite{singhal2023medpalm}, LLaMA \cite{touvron2023llama} đã đạt điểm số ấn tượng trong các kỳ thi cấp chứng chỉ y khoa. Mặc dù vậy, tri thức được nén cố định trong trọng số tham số mô hình bộc lộ ba điểm yếu cốt tử trong thực hành lâm sàng: (i) Hiện tượng ảo giác tạo ra các thông tin nghe có vẻ khoa học nhưng sai sự thật; (ii) Tri thức nhanh chóng lỗi thời khi các phác đồ y khoa cập nhật; và (iii) Hoàn toàn thiếu khả năng trích dẫn tài liệu tham khảo chính xác để bác sĩ đối soát.
-    \item \textbf{Kiến trúc Truy xuất Tăng cường Sinh nội dung:} Sự kết hợp giữa bộ truy xuất dữ liệu ngoài và bộ sinh ngôn ngữ \cite{lewis2020, karpukhin2020} được coi là giải pháp tiêu chuẩn để khắc phục ảo giác. Bằng cách neo câu trả lời vào các đoạn văn bản từ tài liệu hướng dẫn điều trị đã kiểm chứng, kiến trúc này cho phép hệ thống cập nhật tri thức động và cung cấp trích dẫn nguồn cho người dùng \cite{gao2023, cheng2025knowledge}.
-\end{enumerate}
+%==========================================================
+\section{Mô hình ngôn ngữ lớn trong y khoa}
 
-\section{Phân loại các nghiên cứu tiêu biểu theo Mô hình Nền tảng và Kỹ thuật}
+\subsection{Tổng quan}
+Các hệ hỗ trợ quyết định lâm sàng ban đầu dựa trên luật do chuyên gia xây dựng \cite{rule_based_1}, minh bạch nhưng khó mở rộng và không xử lý được văn bản phi cấu trúc. Kiến trúc Transformer \cite{vaswani2017} mở ra thế hệ mô hình ngôn ngữ lớn (LLM) cho y khoa, phát triển theo hai hướng: mô hình đóng quy mô lớn như dòng Med-PaLM, và mô hình mở tiếp tục tiền huấn luyện trên y văn như PMC-LLaMA \cite{wu2024pmcllama} và MEDITRON \cite{chen2023meditron}. Dù đạt điểm cao trên đề thi y khoa, LLM dùng độc lập vẫn bị ảo giác, có tri thức lỗi thời khi phác đồ thay đổi và không chỉ ra được nguồn.
 
-Để cung cấp một cái nhìn toàn diện và có hệ thống theo chuẩn mực nghiên cứu khoa học, các công trình liên quan được phân tích thành hai trục chính: (1) \textbf{Các mô hình nền tảng y khoa}; và (2) \textbf{Các kỹ thuật truy xuất và kiểm chứng chuyên sâu}.
+\subsection{Med-PaLM và Med-PaLM 2}
+Singhal và cộng sự \cite{singhal2023medpalm} cho thấy Flan-PaLM, chỉ nhờ kết hợp các chiến lược prompting, đạt 67{,}6\% trên MedQA, vượt kết quả tốt nhất trước đó hơn 17\%. Tuy nhiên, bác sĩ đánh giá câu trả lời tự do của mô hình còn nhiều lỗi, nên nhóm tác giả đề xuất Med-PaLM với \emph{instruction prompt tuning}: học một prompt mềm từ vài ví dụ do bác sĩ soạn, giúp câu trả lời sát chuẩn lâm sàng hơn mà không phải tinh chỉnh toàn bộ mô hình. Med-PaLM~2 \cite{singhal2025medpalm2} nâng độ chính xác lên 86{,}5\% (hơn Med-PaLM 19 điểm) nhờ mô hình nền mạnh hơn (PaLM~2), tinh chỉnh trên dữ liệu y khoa và kỹ thuật \emph{ensemble refinement}: sinh nhiều chuỗi lập luận rồi tổng hợp để tinh chỉnh câu trả lời cuối. Hạn chế là các mô hình này mã nguồn đóng, khó triển khai trong bệnh viện với dữ liệu bệnh nhân nhạy cảm.
 
-\subsection{Các Mô hình Nền tảng trong Y tế}
-Mô hình nền tảng đóng vai trò là hạt nhân hiểu ngữ cảnh ca bệnh, trích xuất thực thể và tổng hợp câu trả lời y khoa:
-\begin{itemize}
-    \item \textbf{Mô hình độc quyền tiên tiến:} Tiêu biểu là Med-PaLM / Med-PaLM 2 \cite{singhal2023medpalm} từ Google Research. Med-PaLM là hệ thống đầu tiên đạt điểm chuẩn cấp chuyên gia trong bài thi USMLE nhờ áp dụng kỹ thuật tinh chỉnh chỉ thị với bác sĩ chuyên khoa. Tuy nhiên, rào cản lớn nhất của các mô hình này là mã nguồn đóng, chi phí suy diễn cao và rủi ro rò rỉ dữ liệu y tế nhạy cảm khi gửi qua dịch vụ đám mây công cộng.
-    \item \textbf{Mô hình nguồn mở thích ứng y sinh:} Dựa trên nền tảng LLaMA-2 / LLaMA-3 \cite{touvron2023llama}, các biến thể như Meditron, PMC-LLaMA được huấn luyện tiếp biến trên hàng triệu bài báo y sinh và tài liệu lâm sàng. Ưu điểm nổi bật là có thể triển khai tại chỗ trong mạng nội bộ bệnh viện để bảo vệ quyền riêng tư bệnh nhân, đóng vai trò là bộ sinh lý tưởng cho hệ thống hỏi--đáp nội bộ.
-    \item \textbf{Mô hình biểu diễn nhúng y khoa chuyên biệt:} Thay vì sử dụng các bộ nhúng ngôn ngữ chung, các mô hình nhúng chuyên sâu như MedCPT \cite{jin2023medcpt} được huấn luyện tương phản trên nhật ký tìm kiếm y sinh quy mô lớn. MedCPT cung cấp không gian vector nhúng có khả năng phân biệt rất tốt các thuật ngữ giải phẫu và bệnh học cơ xương khớp.
-\end{itemize}
+\subsection{MEDITRON}
+MEDITRON \cite{chen2023meditron} tiếp tục tiền huấn luyện Llama-2 trên bài báo PubMed và hướng dẫn lâm sàng quốc tế. Bản 70B cao hơn mô hình mở tốt nhất cùng kích thước 6 điểm phần trăm và cao hơn Llama-2 chỉ được tinh chỉnh 3 điểm, cho thấy tiền huấn luyện tiếp trên y văn bổ sung tri thức mà tinh chỉnh đơn thuần không mang lại. MEDITRON-70B vượt GPT-3.5 và Med-PaLM, kém GPT-4 khoảng 5\%, nhưng tri thức vẫn cố định trong tham số và không trích dẫn được nguồn.
 
-\subsection{Các Kỹ thuật Truy xuất và Kiểm chứng Bằng chứng Chuyên sâu}
+%==========================================================
+\section{Truy xuất bằng chứng trong RAG y khoa}
 
-\paragraph{a) Xây dựng Đồ thị tri thức y khoa bằng Đa mô hình ngôn ngữ lớn (Das et al., 2025)}
-Phương pháp tiếp cận truyền thống trong việc trích xuất tri thức từ bệnh án phi cấu trúc thường phụ thuộc vào các mô hình trích xuất thực thể rời rạc. Công trình của Das et al. (2025) \cite{das2025clinicalkg} đề xuất khung kiến trúc khai thác sự phối hợp giữa nhiều mô hình ngôn ngữ lớn kết hợp với các hệ thống phân loại y học tiêu chuẩn (UMLS, SNOMED CT) để tự động xây dựng Đồ thị tri thức lâm sàng.
+\subsection{Tổng quan}
+RAG \cite{lewis2020} khắc phục hạn chế tri thức cố định của LLM bằng cách truy xuất tài liệu liên quan và đưa vào ngữ cảnh khi sinh câu trả lời, cho phép cập nhật tri thức mà không cần huấn luyện lại và cung cấp nguồn trích dẫn. Chất lượng RAG phụ thuộc nhiều vào bộ truy xuất. Truy xuất thưa như BM25 \cite{robertson2009bm25} khớp từ khóa nên chính xác với thuật ngữ và tên thuốc, nhưng bỏ sót tài liệu dùng cách diễn đạt khác. Truy xuất đặc như DPR \cite{karpukhin2020} biểu diễn câu hỏi và tài liệu thành vector nên nắm được ngữ nghĩa, nhưng cần nhiều dữ liệu gán nhãn để huấn luyện và có thể trả về đoạn gần nghĩa mà không đúng. Hợp nhất thứ hạng (RRF) \cite{cormack2009rrf} cho phép kết hợp hai loại. Trong chỉnh hình, Baur và cộng sự \cite{ortho_rag_13} đã triển khai chatbot RAG trên hướng dẫn chuyên môn quốc gia cho giáo dục bệnh nhân, với độ trung thực 0{,}853 theo thang RAGAS; tuy nhiên hệ thống chỉ trả lời thông tin chung, không xét bối cảnh ca bệnh.
 
-Ưu điểm nổi bật của công trình này là chuẩn hóa được các thực thể bệnh lý, triệu chứng và giải phẫu thành các bộ ba ngữ nghĩa $\langle \text{Thực thể đầu, Quan hệ, Thực thể cuối} \rangle$ có độ chính xác cao. Tuy nhiên, hạn chế lớn khi ứng dụng vào hệ thống lâm sàng thực tế là: đồ thị sinh ra vẫn chứa các bộ ba chưa được bác sĩ chuyên khoa duyệt, đồng thời chưa liên kết ngược trở lại với các đoạn văn bản bệnh án gốc để đối chiếu khi có nghi vấn.
+\subsection{MedCPT}
+Trước MedCPT \cite{jin2023medcpt}, phần lớn hệ thống truy xuất y sinh vẫn dựa trên từ khóa vì truy xuất đặc cần rất nhiều cặp câu hỏi--tài liệu được gán nhãn, mà loại dữ liệu này khó thu thập trong y khoa. MedCPT giải quyết vấn đề dữ liệu bằng cách dùng 255 triệu lượt nhấp từ nhật ký tìm kiếm PubMed làm tín hiệu giám sát: tài liệu được người dùng nhấp sau một truy vấn được coi là liên quan. Điểm cải tiến thứ hai là bộ truy xuất và bộ xếp hạng lại được huấn luyện liên kết với nhau, tránh tình trạng hai mô-đun phát triển riêng lẻ không khớp nhau như các hệ trước. Nhờ đó, MedCPT đạt kết quả tốt nhất trên sáu tác vụ truy xuất y sinh ở chế độ zero-shot, vượt cả các mô hình lớn hơn nhiều như cpt-text-XL.
 
-\paragraph{b) Khung truy xuất có cấu trúc và ngữ cảnh lâm sàng (CLI-RAG)}
-Phần lớn các hệ thống thông thường phân mảnh văn bản dựa trên độ dài ký tự cố định, phá vỡ cấu trúc tự nhiên của hồ sơ bệnh án. Khung kiến trúc CLI-RAG \cite{clirag2024} đề xuất cơ chế phân đoạn tài liệu dựa trên ngữ cảnh cấu trúc bệnh án, phân tách rõ ràng giữa các phần: Bệnh sử, Khám lâm sàng, Kết quả chẩn đoán hình ảnh và Xét nghiệm.
+\subsection{MedRAG và benchmark MIRAGE}
+Trước nghiên cứu của Xiong và cộng sự \cite{xiong2024mirage}, các hệ RAG y khoa được đánh giá rời rạc, với kho ngữ liệu và bộ truy xuất khác nhau nên khó so sánh. Nhóm tác giả xây dựng benchmark MIRAGE (7.663 câu hỏi từ 5 bộ dữ liệu) và bộ công cụ MedRAG, rồi đánh giá có hệ thống 41 tổ hợp kho ngữ liệu và bộ truy xuất trên 6 LLM. Kết quả cho thấy RAG nâng độ chính xác của LLM tới 18\% so với chỉ dùng chuỗi suy luận, giúp GPT-3.5 và Mixtral đạt mức gần GPT-4. Cấu hình tốt nhất là kết hợp nhiều kho ngữ liệu và hợp nhất kết quả từ nhiều bộ truy xuất (BM25, MedCPT và các bộ khác) bằng RRF. Lý do là mỗi bộ truy xuất và mỗi kho ngữ liệu bù đắp phần bỏ sót của nhau: BM25 bắt được thuật ngữ chính xác, MedCPT bắt được đoạn tương đồng ngữ nghĩa. Nghiên cứu cũng ghi nhận hiện tượng ``lạc giữa ngữ cảnh'': mô hình dễ bỏ qua thông tin nằm giữa danh sách đoạn trích dài. Hạn chế là MIRAGE chỉ gồm câu hỏi trắc nghiệm có một đáp án đúng; ngay cả với câu hỏi có mô tả ca bệnh như MedQA, tiêu chí đánh giá là chọn đúng đáp án chứ không phải bằng chứng truy xuất có áp dụng an toàn cho bệnh nhân đó hay không.
 
-CLI-RAG chứng minh rằng việc gắn siêu dữ liệu phân cấp vào từng đoạn tài liệu giúp tăng vọt độ chính xác trong truy xuất văn bản y khoa. Mặc dù vậy, CLI-RAG chỉ mới dừng lại ở việc đánh giá độ liên quan ngữ nghĩa bề mặt giữa câu hỏi và đoạn tài liệu, mà hoàn toàn chưa đánh giá xem đoạn tài liệu đó có điều kiện áp dụng phù hợp trên ca bệnh cụ thể hay không.
+%==========================================================
+\section{RAG dựa trên đồ thị tri thức}
 
-\paragraph{c) Xác minh bằng chứng và căn chỉnh tin cậy (MedTrust-RAG)}
-Ning et al. (2024) giới thiệu MedTrust-RAG \cite{medtrustrag}, một bước tiến trong việc kiểm soát ảo giác y sinh. Thay vì tin tưởng tuyệt đối vào kết quả của bộ truy xuất, MedTrust-RAG áp dụng vòng lặp kiểm chứng bằng chứng. Một mô hình thẩm định chuyên biệt sẽ đánh giá chéo giữa câu truy vấn và các đoạn trích dẫn, phát hiện các mâu thuẫn thông tin và yêu cầu truy xuất bổ sung nếu phát hiện bằng chứng chưa đủ bao phủ câu hỏi.
+\subsection{Tổng quan}
+RAG dựa trên vector truy xuất từng đoạn văn bản độc lập theo độ tương đồng với câu hỏi. Cách này làm mất quan hệ giữa các thực thể y khoa (bệnh -- triệu chứng -- thuốc -- chống chỉ định) vốn nằm rải rác ở nhiều tài liệu, đồng thời đưa vào ngữ cảnh nhiều đoạn chỉ liên quan một phần. Đồ thị tri thức biểu diễn tường minh các thực thể và quan hệ này dưới dạng bộ ba $\langle$thực thể, quan hệ, thực thể$\rangle$, nên có thể truy xuất đúng phần tri thức cần thiết và truy vết được nguồn gốc. GraphRAG \cite{microsoft2024} là một trong những công trình tiêu biểu đầu tiên dùng LLM để dựng đồ thị từ kho văn bản phục vụ RAG, trong miền tổng quát. Hướng tiếp cận này đặt ra hai bài toán nối tiếp nhau: (i) \emph{dùng} đồ thị như thế nào để cải thiện hỏi--đáp y khoa, và (ii) \emph{dựng} đồ thị như thế nào để đủ tin cậy khi chưa có sẵn.
 
-Đóng góp lớn nhất của MedTrust-RAG là thiết lập cơ chế trích dẫn cấp câu có thể kiểm chứng. Tuy nhiên, MedTrust-RAG chủ yếu giải quyết các câu hỏi sinh học tổng quát trên PubMed, chưa tính đến các ràng buộc an toàn cấp thiết của bác sĩ ngoại khoa như: chống chỉ định phẫu thuật, tiền sử dị ứng thuốc và tương tác bệnh nền.
+\subsection{Dùng đồ thị tri thức cho hỏi--đáp y sinh: KG-RAG}
+Soman và cộng sự \cite{soman2024kgrag} đề xuất KG-RAG, khai thác đồ thị tri thức y sinh SPOKE thay vì kho văn bản. Với mỗi câu hỏi, hệ thống nhận diện thực thể bệnh trong câu hỏi, lấy phần đồ thị xung quanh các thực thể đó, rồi cắt tỉa để chỉ giữ những quan hệ liên quan nhất làm ngữ cảnh cho LLM. So với RAG thông thường đưa nguyên các đoạn văn bản vào prompt, ngữ cảnh của KG-RAG ngắn và tập trung hơn: số token giảm hơn 50\% mà độ chính xác không giảm, và mỗi thông tin đều có nguồn gốc rõ ràng trong đồ thị. Nhờ ngữ cảnh ít nhiễu, mô hình nhỏ hưởng lợi rõ rệt: Llama-2-13B tăng 71\% trên bộ câu hỏi trắc nghiệm (từ 0{,}31 lên 0{,}53), GPT-3.5 và GPT-4 cũng cải thiện. Hạn chế là phương pháp phụ thuộc vào một đồ thị lớn và chất lượng cao có sẵn như SPOKE; với các miền hẹp chưa có đồ thị như vậy, cần phải tự dựng đồ thị.
 
-\paragraph{d) Cơ chế từ chối trả lời dựa trên sự không chắc chắn lâm sàng (KnowGuard \& Machcha et al.)}
-Trong môi trường lâm sàng, một câu trả lời sai nguy hiểm hơn rất nhiều so với một lời thừa nhận "hệ thống chưa đủ thông tin". KnowGuard \cite{knowguard2024} và nghiên cứu của Machcha et al. (2026) \cite{knowing_when_abstain_2026} đề xuất cơ chế định lượng sự không chắc chắn lâm sàng để quyết định từ chối trả lời. Khi độ bao phủ của bằng chứng không vượt qua ngưỡng an toàn, hệ thống chủ động từ chối sinh câu trả lời.
+\subsection{Dựng đồ thị tri thức lâm sàng từ văn bản}
+Khi không có sẵn đồ thị, cách thường dùng là để LLM trích xuất bộ ba từ văn bản, nhưng một LLM đơn lẻ dễ sinh bộ ba sai, trôi nghĩa và không nhất quán. Das và cộng sự \cite{das2025clinicalkg} khắc phục bằng quy trình bốn bước: trích xuất thực thể, thuộc tính và quan hệ bằng prompt; chấm độ bất định của mỗi bộ ba dựa trên entropy; ánh xạ sang lược đồ RDF/OWL theo các hệ thuật ngữ chuẩn như SNOMED CT; và dùng đồng thuận giữa nhiều LLM để phát hiện, loại bỏ bộ ba sai. Việc nhiều mô hình kiểm tra chéo làm giảm lỗi riêng của từng mô hình, còn ánh xạ về thuật ngữ chuẩn giúp đồ thị nhất quán và truy vết được. Trên hai nhóm bệnh nhân ung thư (tụy và vú), phương pháp cải thiện độ chính xác, độ liên quan và mức tuân thủ ontology so với các phương pháp nền mà không cần dữ liệu gán nhãn chuẩn. Công trình dừng ở bước dựng đồ thị, chưa đánh giá đồ thị khi dùng cho hỏi--đáp.
 
-Hạn chế của các phương pháp này là cách tiếp cận nhị phân cứng nhắc: việc chỉ có 2 nhánh "Trả lời" hoặc "Từ chối" khiến hệ thống trở nên thiếu hữu ích với bác sĩ. Trong thực tế, khi gặp một ca lâm sàng thiếu thông tin, bác sĩ không cần một câu từ chối im lặng, mà cần hệ thống chỉ rõ thông tin cận lâm sàng đang còn thiếu.
+Chất lượng của đồ thị dựng tự động còn phụ thuộc vào lược đồ (ontology) quy định các loại thực thể và quan hệ được phép. Trong miền bệnh lý xương, Dao và Ly \cite{dao2025ontology} đề xuất một ontology chẩn đoán bệnh xương xây dựng cùng Bệnh viện Chấn thương Chỉnh hình TP.HCM, định hướng cho các tác vụ phân tích ảnh và hỏi--đáp trên ảnh. Tuy nhiên, theo chính các tác giả, khung này mới ở mức nền tảng lý thuyết và chưa được kiểm chứng thực nghiệm.
 
-\paragraph{e) Mô hình phần thưởng tiến trình cấp bước suy luận (Med-PRM)}
-Yun et al. (2025) đề xuất Med-PRM \cite{medprm2024}, áp dụng mô hình phần thưởng tiến trình thay vì chỉ đánh giá kết quả cuối cùng. Med-PRM giám sát từng bước lập luận logic của mô hình y khoa, đối chiếu từng câu khẳng định với tài liệu hướng dẫn điều trị để chấm điểm độ tin cậy và ngăn chặn sai sót logic lan truyền.
+%==========================================================
+\section{Kiểm chứng bằng chứng}
 
-\section{Bảng so sánh tổng hợp các giải pháp hiện nay}
+\subsection{Tổng quan}
+RAG không loại bỏ hoàn toàn ảo giác: tài liệu truy xuất có thể thiếu, nhiễu hoặc mâu thuẫn, và LLM vẫn có thể sinh phát biểu không được tài liệu hỗ trợ. Các công trình gần đây bổ sung bước kiểm chứng, hoặc trên câu trả lời so với bằng chứng, hoặc trên từng bước lập luận.
 
-Bảng~\ref{tab:related_work_comparison} tổng hợp sự so sánh đối đầu giữa các giải pháp nền tảng tiêu biểu với các tiêu chí cần thiết cho một hệ thống hỏi--đáp bệnh lý xương chuẩn mực.
+\subsection{MedTrust-RAG}
+Thay vì để LLM tự quyết định cách dùng tài liệu truy xuất như RAG thông thường, MedTrust-RAG \cite{medtrustrag} buộc mỗi phát biểu phải trích dẫn tài liệu, và sinh ``khẳng định tri thức phủ định'' khi bằng chứng không đủ. Một tác nhân kiểm chứng đánh giá bằng chứng có hỗ trợ lập luận không; nếu không, hệ thống viết lại truy vấn và truy xuất lại tối đa ba vòng. Mô hình còn được căn chỉnh bằng DPO để ưu tiên câu trả lời đã kiểm chứng. Kết quả cải thiện 2{,}4--2{,}7 điểm so với RAG nền tốt nhất trên MedQA, MedMCQA và MMLU-Med. Hạn chế là kiểm chứng ở mức tài liệu thay vì từng khẳng định, và khi mọi vòng kiểm chứng thất bại hệ thống vẫn trả lời bằng tri thức nội tại của mô hình.
+
+\subsection{Med-PRM}
+Các mô hình phần thưởng tiến trình (PRM) trước đây gán nhãn cho mỗi bước lập luận bằng cách lấy mẫu các cách suy luận tiếp theo, nên hay đánh nhầm bước đúng là sai khi các lần lấy mẫu không ra đáp án đúng. Med-PRM \cite{medprm2024} thay bằng RAG-as-a-judge: đối chiếu từng bước với hướng dẫn lâm sàng truy xuất được, cả khi huấn luyện lẫn khi suy luận. Nhờ có căn cứ bên ngoài, Med-PRM vượt các PRM trước trung bình 3{,}44\% trên bảy benchmark và giúp mô hình 8B lần đầu vượt 80\% trên MedQA. Tuy nhiên, Med-PRM chỉ chọn chuỗi lập luận tốt nhất, không quyết định khi nào nên ngừng trả lời.
+
+%==========================================================
+\section{Từ chối trả lời và hỏi thêm thông tin}
+
+\subsection{Tổng quan}
+Khi thông tin bệnh nhân chưa đủ, bác sĩ yêu cầu thêm thăm khám thay vì kết luận; LLM thì được huấn luyện để luôn trả lời và thường quá tự tin. MedAbstain \cite{knowing_when_abstain_2026} cho thấy cả mô hình có độ chính xác cao vẫn hiếm khi từ chối khi thiếu chắc chắn, và ChatGPT-3.5 đưa ra phân loại khẩn cấp không an toàn ở 41\% ca cấp cứu \cite{fraser2023triage}. Trong cơ xương khớp, bác sĩ dùng ``cờ đỏ'' (dấu hiệu gợi ý ung thư, nhiễm trùng, gãy xương) để nhận diện ca cần loại trừ bệnh lý nghiêm trọng, đánh giá kết hợp nhiều dấu hiệu thay vì từng dấu hiệu riêng lẻ \cite{finucane2020redflags}. Các nghiên cứu về LLM theo hai hướng: hỏi thêm khi thiếu thông tin, và từ chối dựa trên bằng chứng bên ngoài.
+
+\subsection{MediQ}
+MediQ \cite{li2024mediq} chuyển hỏi--đáp y khoa sang dạng tương tác, trong đó hệ thống ``bệnh nhân'' chỉ cung cấp một phần thông tin và hệ thống ``chuyên gia'' phải tự hỏi thêm. Chỉ yêu cầu LLM đặt câu hỏi thì kết quả còn tệ hơn, vì mô hình quen trả lời ngay cả khi thiếu ngữ cảnh. MediQ thêm mô-đun ước lượng độ tự tin để quyết định khi nào cần hỏi thêm, cải thiện độ chính xác chẩn đoán 22{,}3\%. Hạn chế là quyết định vẫn dựa vào độ tự tin của chính LLM.
+
+\subsection{KnowGuard}
+KnowGuard \cite{knowguard2024} khắc phục hạn chế trên với lập luận rằng LLM thường thổi phồng độ tự tin. Thay vì tự đánh giá, hệ thống ``điều tra trước khi từ chối'': mở rộng trên đồ thị tri thức y khoa và truy xuất để thu thập bằng chứng, rồi xếp hạng bằng chứng theo bối cảnh bệnh nhân và lịch sử hội thoại. Vì quyết định dựa trên bằng chứng bên ngoài, hệ thống nhận ra chính xác hơn khi nào thông tin còn thiếu: trên 3.061 hội thoại nhiều lượt, độ chính xác chẩn đoán tăng 3{,}93\% và số lượt hỏi không cần thiết giảm trung bình 7{,}27. Công trình hướng tới chẩn đoán tổng quát, không phân biệt mức độ nghiêm trọng của bệnh lý có thể bị bỏ sót.
+
+%==========================================================
+\section{Tổng hợp và khoảng trống nghiên cứu}
+
+Bảng~\ref{tab:related_work_comparison} tổng hợp các công trình đã phân tích theo đóng góp chính, miền dữ liệu, hình thức đánh giá và các lựa chọn đầu ra.
 
 \begin{table}[h!]
 \centering
 \scriptsize
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
 \hline
-\textbf{Phương pháp} & \textbf{Biểu diễn tri thức} & \textbf{Sàng lọc Cờ đỏ} & \textbf{Đánh giá Bằng chứng} & \textbf{Quyết định} & \textbf{Hạn chế chính} \\
+\textbf{Công trình} & \textbf{Đóng góp chính} & \textbf{Miền} & \textbf{Hình thức đánh giá} & \textbf{Lựa chọn đầu ra} \\
 \hline
-Truy xuất cơ sở \cite{lewis2020} & Đoạn văn bản phẳng & \ding{55} & Độ tương đồng Cosine & Chỉ trả lời & Ảo giác cao, đứt gãy cấu trúc bệnh án. \\
+Med-PaLM 2 \cite{singhal2025medpalm2} & Mô hình nền mạnh hơn, tinh chỉnh y khoa, ensemble refinement & Y khoa tổng quát & Trắc nghiệm, câu hỏi tự do & Luôn trả lời \\
 \hline
-Das et al. \cite{das2025clinicalkg} & Đồ thị tri thức (UMLS) & \ding{55} & Duyệt đồ thị & Sinh tự do & Đồ thị còn nhiễu, thiếu văn bản gốc đối soát. \\
+MEDITRON \cite{chen2023meditron} & Tiền huấn luyện tiếp trên y văn và hướng dẫn lâm sàng & Y khoa tổng quát & Trắc nghiệm & Luôn trả lời \\
 \hline
-CLI-RAG \cite{clirag2024} & Đoạn văn có cấu trúc & \ding{55} & Độ liên quan ngữ nghĩa & Chỉ trả lời & Bỏ qua điều kiện áp dụng thực tế trên bệnh nhân. \\
+MedCPT \cite{jin2023medcpt} & Truy xuất đặc học từ nhật ký tìm kiếm PubMed & Y sinh & Truy xuất tài liệu & -- \\
 \hline
-KnowGuard \cite{knowguard2024} & Văn bản + Đồ thị neo & \ding{55} & Độ liên quan + Bao phủ & 2 Nhánh & Ngưỡng cứng, không hỗ trợ hỏi thêm thông tin thiếu. \\
+MedRAG / MIRAGE \cite{xiong2024mirage} & Kết hợp nhiều kho ngữ liệu và bộ truy xuất & Y khoa tổng quát & Trắc nghiệm & Luôn trả lời \\
 \hline
-MedTrust-RAG \cite{medtrustrag} & Văn bản + Trích dẫn & \ding{55} & Xác minh đa vòng lặp & Có trích dẫn & Không phân hóa rủi ro theo lớp bệnh lý hiếm/nặng. \\
+KG-RAG \cite{soman2024kgrag} & Ngữ cảnh rút gọn từ đồ thị tri thức y sinh & Y sinh & Trắc nghiệm & Luôn trả lời \\
 \hline
-Med-PRM \cite{medprm2024} & Chuỗi lập luận & \ding{55} & Phần thưởng tiến trình & Chấm điểm & Tập trung vào lập luận, chưa tối ưu truy xuất lai. \\
+Das et al. \cite{das2025clinicalkg} & Dựng đồ thị bằng đồng thuận đa LLM & Ung bướu & Chất lượng đồ thị & -- \\
 \hline
-\textbf{Hệ thống Đề xuất} & \textbf{Lai Đồ thị + Văn bản} & \textbf{\ding{51}} & \textbf{Liên quan + Tính áp dụng} & \textbf{3 Nhánh} & Cần chuẩn hóa dữ liệu đầu vào ca bệnh chặt chẽ. \\
+MedTrust-RAG \cite{medtrustrag} & Trích dẫn bắt buộc, kiểm chứng và truy xuất lặp & Y khoa tổng quát & Trắc nghiệm & Trả lời có trích dẫn hoặc khẳng định phủ định \\
+\hline
+Med-PRM \cite{medprm2024} & Chấm từng bước lập luận theo hướng dẫn lâm sàng & Y khoa tổng quát & Trắc nghiệm, chẩn đoán mở & Luôn trả lời \\
+\hline
+MediQ \cite{li2024mediq} & Hỏi thêm khi độ tự tin thấp & Y khoa tổng quát & Hội thoại mô phỏng & Chẩn đoán hoặc hỏi thêm \\
+\hline
+KnowGuard \cite{knowguard2024} & Từ chối dựa trên bằng chứng từ đồ thị & Y khoa tổng quát & Hội thoại nhiều lượt & Chẩn đoán hoặc hỏi thêm \\
 \hline
 \end{tabularx}
-\caption{Bảng so sánh tổng hợp các giải pháp hỏi--đáp y khoa hiện đại}
+\caption{Tổng hợp các công trình liên quan tiêu biểu}
 \label{tab:related_work_comparison}
 \end{table}
 
-\section{Khoảng trống nghiên cứu và mục tiêu của khóa luận}
+Từ bảng có thể rút ra một số nhận xét. Thứ nhất, không công trình nào được thực hiện trong miền cơ xương khớp; đồ thị tri thức lâm sàng duy nhất được dựng từ văn bản thuộc miền ung bướu. Thứ hai, trong tám hệ thống hỏi--đáp, sáu hệ thống được đánh giá chủ yếu bằng câu hỏi trắc nghiệm có một đáp án đúng: dù nhiều câu hỏi có đoạn mô tả ca bệnh, tiêu chí đánh giá là chọn đúng đáp án chứ không phải khuyến nghị có an toàn cho bệnh nhân đó hay không. Thứ ba, chỉ hai hệ thống có lựa chọn hỏi thêm và một hệ thống có cơ chế không trả lời khi thiếu bằng chứng; các hệ thống còn lại luôn trả lời. Ngoài ra, các LLM mạnh nhất là mô hình đóng, khó triển khai cục bộ với dữ liệu bệnh nhân, trong khi mô hình mở dùng độc lập không trích dẫn được nguồn. Từ đó, khóa luận xác định ba khoảng trống nghiên cứu chính.
 
-Từ việc khảo sát và phân tích đối sánh ở trên, khóa luận xác định ba khoảng trống nghiên cứu cốt tử mà các giải pháp hiện hữu chưa giải quyết trọn vẹn:
+\paragraph{Khoảng trống 1: Độ liên quan chưa đồng nghĩa với tính áp dụng lâm sàng.}
+Trong các công trình đã khảo sát, bằng chứng được đánh giá theo mức độ liên quan với câu hỏi hoặc mức độ hỗ trợ câu trả lời. Chưa có cơ chế kiểm tra một khuyến nghị có bị chống chỉ định bởi bệnh nền, tuổi hay giai đoạn khám của bệnh nhân cụ thể hay không.
 
-\paragraph{Khoảng trống 1: Sự tách rời giữa Độ liên quan ngữ nghĩa và Tính áp dụng lâm sàng.}
-Hầu hết các hệ thống hiện tại đánh giá một tài liệu chỉ dựa trên điểm tương đồng ngữ nghĩa câu chữ với câu hỏi. Tuy nhiên, trong thực hành y khoa, một hướng dẫn điều trị phẫu thuật có thể rất liên quan đến gãy xương đùi, nhưng lại hoàn toàn \emph{chống chỉ định} nếu bệnh nhân có bệnh nền suy thận nặng, loãng xương nghiêm trọng hoặc tuổi quá cao. Việc thiếu lớp thẩm định tính áp dụng lâm sàng dẫn đến nguy cơ đưa ra khuyến nghị nguy hiểm cho người bệnh.
+\paragraph{Khoảng trống 2: Thiếu đồ thị tri thức cơ xương khớp phục vụ hỏi--đáp.}
+Các phương pháp dùng đồ thị như KG-RAG cần một đồ thị lớn có sẵn; các phương pháp dựng đồ thị như của Das và cộng sự chưa được đánh giá khi dùng cho hỏi--đáp; còn ontology bệnh xương của Dao và Ly chưa được kiểm chứng thực nghiệm. Do đó, miền cơ xương khớp hiện chưa có đồ thị tri thức được dựng và kiểm chứng để dùng trong truy xuất bằng chứng.
 
-\paragraph{Khoảng trống 2: Bỏ qua hiện tượng mất cân bằng dữ liệu và thiếu cơ chế cảnh báo cờ đỏ.}
-Trong các tập dữ liệu chấn thương chỉnh hình thực tế, số ca gãy xương do chấn thương thông thường chiếm đa số áp đảo (hơn 70\%), trong khi các ca gãy xương bệnh lý do u xương ác tính chỉ chiếm tỷ lệ nhỏ (khoảng 19.3\%). Khi áp dụng các mô hình thông thường, các ca u xương rất dễ bị hệ thống "lầm tưởng" và xử trí như chấn thương kín cơ học thông thường. Cần có cơ chế cổng an toàn nhận diện sớm dấu hiệu cờ đỏ trước khi bước vào quy trình truy xuất.
-
-\paragraph{Khoảng trống 3: Sự cứng nhắc của cơ chế ra quyết định đầu ra.}
-Các nghiên cứu hiện tại chỉ dừng ở việc "ép trả lời" hoặc "từ chối". Trong quy trình làm việc thực tế của bác sĩ, câu trả lời hữu ích nhất khi chưa đủ bằng chứng là chỉ ra chính xác lỗ hổng thông tin (thiếu xét nghiệm hay phim chụp nào) để bác sĩ chỉ định cận lâm sàng bổ sung một cách chủ động.
-
-\vspace{1em}
-Để lấp đầy các khoảng trống trên, Chương 3 sẽ trình bày chi tiết về phương pháp đề xuất: \textbf{Hệ thống hỏi--đáp bệnh lý xương tin cậy với kiến trúc đa tầng kiểm chứng (Bone-MSK QA)}.
+\paragraph{Khoảng trống 3: Quyết định đầu ra chưa phân tầng theo mức rủi ro của ca bệnh.}
+Các công trình đã khảo sát hoặc luôn trả lời, hoặc chỉ chọn giữa trả lời và không trả lời, hoặc bổ sung hỏi thêm cho chẩn đoán tổng quát; trong mọi trường hợp, việc thiếu thông tin được xử lý như nhau bất kể mức độ nghiêm trọng của bệnh lý có thể bị bỏ sót. Trong bệnh lý xương, bỏ sót một ca gãy xương bệnh lý do u xương nghiêm trọng hơn nhiều so với bỏ sót một chi tiết điều trị gãy xương do chấn thương, và tri thức về cờ đỏ để nhận diện các ca này đã có trong thực hành lâm sàng nhưng chưa được tích hợp vào các hệ thống đã khảo sát. Chưa có công trình nào kết hợp sàng lọc nguy cơ với các lựa chọn trả lời, trả lời kèm cảnh báo, hỏi thêm cận lâm sàng cụ thể và từ chối, dựa đồng thời trên chất lượng bằng chứng, tính áp dụng và mức rủi ro của ca bệnh.
+% TODO: bổ sung số liệu dịch tễ về tỷ lệ gãy xương bệnh lý (cần nguồn trích dẫn) nếu muốn định lượng khoảng trống này.

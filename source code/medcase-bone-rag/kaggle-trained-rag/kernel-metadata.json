@@ -1,0 +1,13 @@
+{
+  "id": "trnnguynthinnh/medcase-bone-rag-trained",
+  "title": "MedCase Bone RAG Trained",
+  "code_file": "bone_rag_trained.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["trnnguynthinnh/medcase-bone-retriever-training"]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "trnnguynthinnh/ehr-knowgen-eos-investigation",
+  "title": "EHR KnowGen EOS Investigation",
+  "code_file": "audit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "chanhainguyen/mimic-iii"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "trnnguynthinnh/ehr-knowgen-full-admission-training"
+  ]
+}

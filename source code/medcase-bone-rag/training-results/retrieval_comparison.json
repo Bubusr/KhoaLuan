@@ -1,0 +1,61 @@
+{
+  "baseline": {
+    "dev": {
+      "recall_at_1": 0.5333333333333333,
+      "recall_at_5": 0.8666666666666667,
+      "recall_at_10": 0.9,
+      "mrr_at_10": 0.6463888888888889,
+      "ndcg_at_10": 0.7076721891783504
+    },
+    "test": {
+      "recall_at_1": 0.5833333333333334,
+      "recall_at_5": 0.8055555555555556,
+      "recall_at_10": 0.8055555555555556,
+      "mrr_at_10": 0.6662037037037036,
+      "ndcg_at_10": 0.7007805885230085
+    }
+  },
+  "trained": {
+    "dev": {
+      "recall_at_1": 0.9,
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.925,
+      "ndcg_at_10": 0.9430676558073394
+    },
+    "test": {
+      "recall_at_1": 0.9722222222222222,
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.9861111111111112,
+      "ndcg_at_10": 0.9897480487103183
+    }
+  },
+  "test_delta": {
+    "recall_at_1": 0.38888888888888884,
+    "recall_at_5": 0.19444444444444442,
+    "recall_at_10": 0.19444444444444442,
+    "mrr_at_10": 0.31990740740740753,
+    "ndcg_at_10": 0.2889674601873098
+  },
+  "selection": "highest validation source MRR@10 among 5 training epochs; test not used for selection",
+  "global_steps": 45,
+  "train_metrics": {
+    "train_runtime": 123.3686,
+    "train_samples_per_second": 10.7,
+    "train_steps_per_second": 0.365,
+    "total_flos": 0.0,
+    "train_loss": 1.0094889740977022,
+    "epoch": 5.0
+  },
+  "parameter_before": {
+    "parameter": "0.auto_model.encoder.layer.0.attention.self.query.weight",
+    "sha256": "de931209fcf71ff7be7ef45e505bc47ccd13a7a096ae0e55977e5ffeab2da604"
+  },
+  "parameter_after": {
+    "parameter": "0.auto_model.encoder.layer.0.attention.self.query.weight",
+    "sha256": "e4a926b954419fd50c6b3929fc861bba70f57a244d368e25e92f64bd8f1b7efb"
+  },
+  "weak_supervision": true,
+  "evaluation_scope": "synthetic Vietnamese query to original source article recovery; not clinical QA accuracy"
+}

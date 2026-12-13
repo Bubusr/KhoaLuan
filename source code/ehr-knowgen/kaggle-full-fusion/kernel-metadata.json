@@ -1,0 +1,18 @@
+{
+  "id": "trnnguynthinnh/ehr-knowgen-full-fusion-training",
+  "title": "EHR KnowGen Full Fusion Training",
+  "code_file": "ehr_knowgen_full.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "chanhainguyen/mimic-iii"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "trnnguynthinnh/ehr-knowgen-full-admission-training",
+    "trnnguynthinnh/ehr-knowgen-fusion-verification"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "dataset": "zou-lab/MedCaseReasoning",
+  "dataset_revision": "469a5365bc534b5b2b9cfbc52b2ef2a10f43a339",
+  "upstream_split": "train",
+  "base_model": "intfloat/multilingual-e5-base",
+  "base_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "teacher_model": "Qwen/Qwen2.5-7B-Instruct",
+  "teacher_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "training": {
+    "epochs": 5,
+    "learning_rate": 1e-05,
+    "seed": 42,
+    "loss": "CachedMultipleNegativesRankingLoss",
+    "batch_size": 32,
+    "mini_batch_size": 2
+  },
+  "source_counts": {
+    "fit": 292,
+    "dev": 36,
+    "test": 38
+  },
+  "query_counts": {
+    "fit": 264,
+    "dev": 30,
+    "test": 36
+  },
+  "chunks": 468,
+  "rag_embedder": "trained-retriever",
+  "inference_query_translation": false,
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.3",
+    "datasets": "4.8.5",
+    "sentence-transformers": "5.1.1",
+    "accelerate": "1.14.0",
+    "bitsandbytes": "0.50.2"
+  }
+}

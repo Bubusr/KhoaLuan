@@ -1,0 +1,13 @@
+{
+  "id": "trnnguynthinnh/medcase-bone-retriever-training",
+  "title": "MedCase Bone Retriever Training",
+  "code_file": "train_bone_retriever.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

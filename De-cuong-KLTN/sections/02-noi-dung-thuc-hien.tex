@@ -1,0 +1,191 @@
+% =====================================================================
+%  2. NỘI DUNG THỰC HIỆN
+% =====================================================================
+\section{Nội dung thực hiện}
+
+\subsection{Giới thiệu về đề tài}
+
+Trong những năm gần đây, sự phát triển mạnh mẽ của mô hình ngôn ngữ lớn (LLM) đã thúc đẩy nhiều ứng dụng trong y tế như hỏi đáp kiến thức, tóm tắt hồ sơ bệnh án và hỗ trợ suy luận lâm sàng \cit{1}. Tuy nhiên, y tế là lĩnh vực yêu cầu độ chính xác và an toàn cao, trong khi LLM vẫn có thể xuất hiện hiện tượng ảo giác, tức tạo ra thông tin có vẻ hợp lý nhưng không chính xác hoặc không được bằng chứng hỗ trợ \cit{2}.
+
+Đối với bệnh lý xương và cơ xương khớp, nhu cầu hỗ trợ thông tin là đáng kể. Theo Tổ chức Y tế Thế giới, khoảng 1,71 tỷ người trên thế giới đang sống với các bệnh lý cơ xương khớp \cit{3}. Bên cạnh đó, việc đưa trí tuệ nhân tạo vào miền bệnh lý xương gặp khó khăn do các mối quan hệ phức tạp giữa bệnh, cấu trúc giải phẫu, triệu chứng và tình trạng của từng bệnh nhân. Nghiên cứu của Dao và Ly vì vậy đề xuất ontology bệnh lý xương gồm các nhóm chính như bệnh, cấu trúc giải phẫu, chẩn đoán, triệu chứng, điều trị, bệnh nhân và nguyên nhân \cit{9}.
+
+Một hướng tiếp cận nhằm hạn chế ảo giác của LLM là sinh câu trả lời có tăng cường truy xuất (RAG). RAG truy xuất thông tin từ kho tri thức bên ngoài trước khi cung cấp bằng chứng cho LLM tạo câu trả lời \cit{4}. Tuy nhiên, RAG cơ bản chủ yếu lựa chọn tài liệu dựa trên độ tương đồng về từ ngữ hoặc ngữ nghĩa. Trong y khoa, một tài liệu có liên quan về ngữ nghĩa chưa chắc đã phù hợp để áp dụng về mặt lâm sàng. Đặc biệt đối với bệnh lý xương, thông tin thích hợp có thể thay đổi theo vị trí giải phẫu, độ tuổi, tình trạng gãy xương, giai đoạn bệnh, hậu phẫu, tiền sử điều trị hoặc giai đoạn phục hồi. Đây cũng là vấn đề trung tâm được xác định trong thiết kế của đề tài.
+
+Bên cạnh độ chính xác, khả năng giải thích của trí tuệ nhân tạo (XAI) cũng là một yêu cầu quan trọng đối với các hệ thống hỗ trợ y tế. Thay vì chỉ đưa ra kết quả cuối cùng, hệ thống cần tạo điều kiện để người sử dụng xác định được thông tin và bằng chứng đã góp phần tạo ra câu trả lời. Đồ thị tri thức là một hướng tiếp cận phù hợp cho mục tiêu này vì các thực thể và quan hệ được biểu diễn có cấu trúc, qua đó hỗ trợ truy vết và làm rõ cơ sở của quá trình suy luận \cit{7}, \cit{8}.
+
+Từ những vấn đề trên, đề tài đề xuất xây dựng hệ thống RAG cho hỏi đáp bệnh lý xương có nhận biết khả năng áp dụng lâm sàng. Hệ thống không chỉ truy xuất tài liệu dựa trên mức độ tương đồng về ngữ nghĩa mà còn xem xét các yếu tố như bệnh lý, vị trí giải phẫu, trạng thái lâm sàng, đặc điểm bệnh nhân và mục đích câu hỏi. Ontology được sử dụng để chuẩn hóa và tổ chức các khái niệm y khoa, trong khi đồ thị tri thức biểu diễn các thực thể, quan hệ và nguồn bằng chứng, từ đó hỗ trợ xếp hạng lại tài liệu phù hợp với từng tình huống lâm sàng và tăng khả năng truy vết của câu trả lời \cit{9}.
+
+Về ý nghĩa thực tiễn, hệ thống hướng đến hỗ trợ người sử dụng tra cứu thông tin bệnh lý xương phù hợp hơn với từng tình huống lâm sàng, đồng thời cung cấp bằng chứng và nguồn tài liệu có thể kiểm tra lại. Qua đó, đề tài kỳ vọng góp phần hạn chế rủi ro từ các câu trả lời thiếu căn cứ, nâng cao độ tin cậy và khả năng giải thích khi ứng dụng mô hình ngôn ngữ lớn trong hỗ trợ tra cứu thông tin y khoa.
+
+\subsection{Mục tiêu đề tài}
+
+Đề tài được thực hiện nhằm xây dựng hệ thống hỏi đáp cho bệnh lý xương dựa trên ontology, trong đó tri thức về bệnh, cấu trúc giải phẫu, triệu chứng, điều trị và đặc điểm bệnh nhân được biểu diễn dưới dạng có cấu trúc. Trên cơ sở đó, đề tài tập trung giải quyết hạn chế của RAG cơ bản khi việc truy xuất chủ yếu dựa trên mức độ tương đồng về ngữ nghĩa, trong khi tính phù hợp của bằng chứng còn phụ thuộc vào điều kiện lâm sàng cụ thể. Mục tiêu tổng quát là xây dựng và đánh giá một hệ thống RAG có hướng dẫn bởi ontology bệnh lý xương, có khả năng ưu tiên các bằng chứng phù hợp hơn với trạng thái lâm sàng của câu hỏi.
+
+Các mục tiêu cụ thể gồm:
+
+\begin{itemize}
+  \item Hoàn thiện và khai thác ontology bệnh lý xương để chuẩn hóa các khái niệm và quan hệ giữa bệnh, cấu trúc giải phẫu, triệu chứng, điều trị, trạng thái lâm sàng và đặc điểm bệnh nhân.
+  \item Xây dựng cơ chế phân tích câu hỏi để ánh xạ các thông tin quan trọng như bệnh lý, vị trí giải phẫu, trạng thái lâm sàng, đặc điểm bệnh nhân và mục đích câu hỏi vào ontology.
+  \item Xây dựng đồ thị tri thức từ ontology và các nguồn tài liệu y khoa nhằm biểu diễn các thực thể, quan hệ và nguồn bằng chứng phục vụ truy xuất và truy vết.
+  \item Xây dựng cơ chế xếp hạng lại tài liệu dựa trên cả mức độ liên quan về ngữ nghĩa và khả năng áp dụng lâm sàng, qua đó giảm ảnh hưởng của các tài liệu đúng chủ đề nhưng không phù hợp với tình huống đang được hỏi.
+  \item Xây dựng bước kiểm tra câu trả lời nhằm đánh giá mức độ bám sát bằng chứng, sự phù hợp với điều kiện lâm sàng và khả năng truy vết về nguồn tài liệu.
+  \item Đánh giá hệ thống bằng các truy vấn có cùng bệnh hoặc chủ đề nhưng thay đổi một điều kiện lâm sàng quan trọng, đồng thời so sánh với các phương pháp RAG chỉ dựa trên truy xuất ngữ nghĩa.
+\end{itemize}
+
+Kết quả của đề tài kỳ vọng tạo ra một hệ thống hỏi đáp bệnh lý xương dựa trên ontology, không chỉ trả lời từ các tài liệu có liên quan mà còn ưu tiên bằng chứng phù hợp hơn với từng tình huống lâm sàng. Về mặt nghiên cứu, đề tài khảo sát vai trò của ontology và đồ thị tri thức trong việc bổ sung tri thức có cấu trúc cho quá trình truy xuất, đồng thời đánh giá khả năng giải thích thông qua việc truy vết bằng chứng và các quan hệ liên quan. Kết quả có thể làm cơ sở cho các nghiên cứu tiếp theo về RAG y khoa có nhận biết ngữ cảnh và tri thức miền chuyên biệt.
+
+\subsection{Phạm vi của đề tài}
+
+Đề tài tập trung vào bài toán hỏi đáp bằng văn bản trong miền bệnh lý xương. Hệ thống sử dụng ontology bệnh lý xương làm lớp biểu diễn tri thức có cấu trúc, bao gồm các nhóm chính như bệnh, cấu trúc giải phẫu, chẩn đoán, triệu chứng, điều trị, bệnh nhân và nguyên nhân \cit{9}. Trên cơ sở đó, ontology được mở rộng thêm các thông tin phục vụ truy xuất như trạng thái lâm sàng, yếu tố bệnh nhân và mục đích câu hỏi. Ontology đóng vai trò chuẩn hóa khái niệm và quan hệ, nhưng không phải là nguồn tri thức duy nhất của hệ thống.
+
+Song song với ontology, hệ thống xây dựng một kho tri thức y khoa về bệnh lý xương, bao gồm kiến thức lâm sàng, kiến thức y khoa tổng quát, kiến thức khoa học, phục hồi chức năng, thuốc và các phương pháp can thiệp. Nguồn dữ liệu dự kiến gồm hướng dẫn lâm sàng, tổng quan hệ thống, bài báo khoa học, thử nghiệm lâm sàng, tài liệu tham khảo y khoa và tài liệu phục hồi chức năng có nguồn gốc rõ ràng. Các tài liệu được chia thành các đoạn nhỏ, liên kết với các khái niệm và quan hệ trong ontology, đồng thời lưu thông tin nguồn để phục vụ truy xuất, xây dựng đồ thị tri thức và kiểm tra khả năng truy vết của câu trả lời.
+
+Phạm vi xử lý của hệ thống gồm:
+
+\begin{itemize}
+  \item Phân tích câu hỏi và ánh xạ các thông tin lâm sàng quan trọng vào ontology.
+  \item Truy xuất tài liệu theo nội dung kết hợp với các tín hiệu có cấu trúc từ ontology và đồ thị tri thức.
+  \item Xếp hạng lại bằng chứng theo mức độ phù hợp với bệnh, vị trí giải phẫu, trạng thái lâm sàng, đặc điểm bệnh nhân và mục đích câu hỏi.
+  \item Sinh câu trả lời dựa trên các bằng chứng đã truy xuất và kiểm tra mức độ bám sát nguồn, tính phù hợp lâm sàng và khả năng truy vết.
+  \item Đánh giá hệ thống bằng các cặp truy vấn có cùng bệnh hoặc chủ đề nhưng thay đổi một điều kiện lâm sàng quan trọng, đồng thời so sánh với RAG chỉ dựa trên truy xuất ngữ nghĩa.
+\end{itemize}
+
+Đề tài chỉ tập trung vào dữ liệu văn bản và không xử lý trực tiếp ảnh X-quang hoặc các phương thức hình ảnh y khoa. Hệ thống được xây dựng cho mục đích nghiên cứu và hỗ trợ tra cứu thông tin, không thay thế bác sĩ, không thực hiện chẩn đoán tự động và không đưa ra quyết định điều trị độc lập. Chất lượng kết quả phụ thuộc vào phạm vi của ontology, độ đầy đủ của kho tri thức và khả năng trích xuất đúng các điều kiện lâm sàng từ câu hỏi.
+
+\subsection{Cách tiếp cận dự kiến}
+
+\textbf{Các nghiên cứu liên quan.}
+
+\textit{Knowledge Graph-Guided Retrieval Augmented Generation} (KG$^{2}$RAG) của Zhu và cộng sự \cit{11} mở rộng RAG bằng cách sử dụng đồ thị tri thức để khai thác quan hệ ở mức sự kiện giữa các đoạn văn, thay vì xem các đoạn được truy xuất như những đơn vị độc lập. Phương pháp trước hết dùng truy xuất ngữ nghĩa để chọn các đoạn hạt giống, sau đó mở rộng tập ứng viên theo các thực thể và quan hệ trong đồ thị tri thức, cuối cùng tổ chức lại các đoạn theo cấu trúc đồ thị trước khi đưa vào LLM. Điểm mới của nghiên cứu là kết hợp \textit{KG-guided chunk expansion} và \textit{KG-based context organization}, nhờ đó vừa bổ sung thông tin liên quan bị bỏ sót bởi truy xuất ngữ nghĩa vừa giảm các đoạn dư thừa. Trên HotpotQA và các biến thể distractor/fullwiki, KG$^{2}$RAG đạt F1 câu trả lời 0.663 trên HotpotQA-Distractor so với 0.617 của Semantic RAG, và 0.631 trên HotpotQA-Full so với 0.528; chất lượng truy xuất trên HotpotQA-Distractor đạt F1 0.436 với recall 0.908. Kết quả cho thấy quan hệ trong đồ thị tri thức có thể cải thiện cả chất lượng bằng chứng và câu trả lời, nhưng KG$^{2}$RAG vẫn tập trung vào quan hệ giữa các đoạn tri thức nói chung, chưa mô hình hóa riêng các điều kiện áp dụng lâm sàng của từng bằng chứng.
+
+\textit{Contrastive Hypothesis Retrieval} (CHR) của Kim và cộng sự \cit{10} tập trung trực tiếp vào hạn chế của tương đồng ngữ nghĩa trong hỏi đáp y khoa. Phương pháp tạo đồng thời giả thuyết mục tiêu $H^{+}$ và giả thuyết gây nhiễu $H^{-}$, sau đó tăng điểm cho tài liệu phù hợp với $H^{+}$ và giảm điểm cho tài liệu phù hợp với $H^{-}$. Trên ba bộ dữ liệu hỏi đáp y khoa và ba mô hình sinh, CHR vượt năm phương pháp so sánh trong mọi cấu hình, với mức cải thiện tối đa 10.4 điểm phần trăm. Trong 587 trường hợp CHR trả lời đúng còn phương pháp mở rộng truy vấn bằng tài liệu giả định trả lời sai, 85.2\% trường hợp không có tài liệu trùng nhau giữa hai danh sách top-5, cho thấy việc bổ sung tín hiệu lâm sàng có thể làm thay đổi rõ rệt tập bằng chứng được truy xuất. CHR vì vậy hỗ trợ nhận định rằng \textit{gần về ngữ nghĩa chưa chắc đồng nghĩa với phù hợp về lâm sàng}; tuy nhiên CHR chủ yếu phân biệt chẩn đoán mục tiêu với bệnh dễ nhầm, trong khi đề tài này tập trung thêm trường hợp \textit{cùng bệnh} nhưng khác trạng thái, đặc điểm bệnh nhân hoặc mục đích câu hỏi.
+
+Đối với miền bệnh lý xương, Dao và Ly \cit{9} đề xuất ontology gồm các nhóm cốt lõi như bệnh, cấu trúc giải phẫu, chẩn đoán, triệu chứng, điều trị, bệnh nhân và nguyên nhân, cùng các quan hệ giữa các thành phần này. Điểm mới có ý nghĩa đối với đề tài là tri thức miền được biểu diễn bằng lược đồ và quan hệ có cấu trúc thay vì chỉ dưới dạng văn bản hoặc vector, nhờ đó có thể chuẩn hóa thuật ngữ, khai thác phân cấp và kiểm tra quan hệ giữa các khái niệm. Công trình chủ yếu xây dựng nền tảng ontology và chưa thực hiện kiểm chứng thực nghiệm toàn diện; vì vậy, đề tài sử dụng ontology này làm khung khái niệm, sau đó mở rộng thêm các trường phục vụ truy xuất như trạng thái lâm sàng, yếu tố bệnh nhân, mục đích câu hỏi và loại bằng chứng.
+
+Từ ba hướng trên, khoảng trống mà đề tài tập trung là: \textit{mức độ liên quan về ngữ nghĩa chưa đủ để xác định một bằng chứng có phù hợp với tình huống lâm sàng hay không}. Đề tài kết hợp RAG với biểu diễn có cấu trúc từ ontology và các tín hiệu lâm sàng để xếp hạng lại bằng chứng theo khả năng áp dụng, đồng thời đánh giá bằng các cặp truy vấn giữ nguyên bệnh/chủ đề nhưng thay đổi một điều kiện lâm sàng quan trọng.
+
+\textbf{Tổng quan phương pháp.}
+
+Phương pháp được chia thành hai giai đoạn tách biệt. Giai đoạn thứ nhất là \textit{xây dựng cơ sở tri thức, tạo dữ liệu huấn luyện và huấn luyện các mô-đun} theo chế độ ngoại tuyến. Giai đoạn này chuẩn bị kho tài liệu y khoa, ontology, đồ thị tri thức, tập dữ liệu huấn luyện/đánh giá, đồng thời huấn luyện bộ phân tích ngữ cảnh lâm sàng và bộ xếp hạng theo khả năng áp dụng lâm sàng. Giai đoạn thứ hai là \textit{truy xuất và sinh câu trả lời} theo chế độ trực tuyến, trong đó các mô-đun đã huấn luyện được sử dụng để phân tích prompt, truy xuất, hợp nhất và xếp hạng bằng chứng trước khi sinh câu trả lời. Việc tách hai giai đoạn giúp phân biệt rõ phần xây dựng/huấn luyện được thực hiện trước với phần suy diễn tại thời điểm người dùng đặt câu hỏi.
+
+\textbf{Giai đoạn 1 -- Xây dựng cơ sở tri thức và huấn luyện mô-đun (ngoại tuyến).}
+
+Quy trình ngoại tuyến được minh họa trong Hình~\ref{fig:pipeline-offline-database}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{images/pipeline_offline_database.png}
+  \caption{Quy trình ngoại tuyến xây dựng cơ sở tri thức, tạo dữ liệu và huấn luyện các mô-đun cho hệ thống hỏi đáp bệnh lý xương.}
+  \label{fig:pipeline-offline-database}
+\end{figure}
+
+\textit{Nguồn tri thức y khoa.} Kho tri thức miền xương không được xây từ một bộ dữ liệu duy nhất mà tổng hợp nhiều loại nguồn có kiểm soát. Nguồn dự kiến gồm tập con bài báo về xương/cơ xương khớp trong PMC Open Access, tài nguyên phục hồi chức năng cơ xương khớp của WHO, hướng dẫn của AAOS hoặc tổ chức chuyên ngành tương đương, tổng quan hệ thống, thử nghiệm lâm sàng và tài liệu tham khảo y khoa có nguồn rõ ràng. Các nguồn này bổ sung cho nhau về kiến thức lâm sàng, khoa học, phục hồi chức năng, thuốc và can thiệp. Ontology bệnh lý xương của Dao và Ly \cit{9} được sử dụng như khung khái niệm và lược đồ quan hệ, không được xem là corpus văn bản chính.
+
+Tài liệu sau khi thu thập được chuẩn hóa về văn bản, giữ lại cấu trúc mục và thông tin nguồn, sau đó chia thành các đoạn làm đơn vị truy xuất. Mỗi đoạn được lưu cùng nội dung, tài liệu gốc, loại nguồn và thông tin cần thiết để truy vết. Đồng thời, mỗi đoạn được tạo biểu diễn phục vụ truy xuất từ khóa và truy xuất ngữ nghĩa.
+
+\textit{Lược đồ nhãn dùng chung.} Cùng một lược đồ được sử dụng để mô tả cả đoạn bằng chứng và ngữ cảnh của truy vấn. Sáu trường cốt lõi được trình bày trong Bảng~\ref{tab:core-query-fields}. Trong đó \texttt{Condition} được dùng để tách tình trạng hoặc biến cố đi kèm khỏi bệnh nền; ví dụ \texttt{Disease = osteoporosis}, \texttt{Condition = vertebral\_fracture} và \texttt{ClinicalState = acute\_post\_fracture}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|X|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \hline
+    \textbf{Trường} & \textbf{Ý nghĩa} & \textbf{Ví dụ nhãn} \\
+    \hline
+    \texttt{Disease} & Bệnh nền hoặc chẩn đoán chính liên quan đến câu hỏi hay bằng chứng. & osteoporosis; osteoarthritis; osteomyelitis \\
+    \hline
+    \texttt{Condition} & Tình trạng hoặc biến cố lâm sàng đi kèm có khả năng làm thay đổi tính áp dụng của bằng chứng. & vertebral fracture; hip fracture; complication \\
+    \hline
+    \texttt{Anatomy} & Vị trí hoặc cấu trúc giải phẫu liên quan; quan hệ phân cấp cho phép khớp vị trí cụ thể với vị trí cha. & spine; vertebra; femoral neck; hip \\
+    \hline
+    \texttt{PatientFactor} & Đặc điểm bệnh nhân có khả năng ảnh hưởng đến lựa chọn bằng chứng, như tuổi, nguy cơ, bệnh đồng mắc, khả năng vận động hoặc tiền sử điều trị. & older adult; high fall risk; limited mobility \\
+    \hline
+    \texttt{ClinicalState} & Trạng thái và giai đoạn lâm sàng tại thời điểm xét, bao gồm cấp/mạn, sau gãy xương, hậu phẫu, phục hồi và thời gian từ biến cố. & acute post-fracture; post-operative; stable \\
+    \hline
+    \texttt{Intent} & Mục đích thông tin của câu hỏi; cho phép cấu trúc phân cấp và đa nhãn. & diagnosis; treatment; rehabilitation; prognosis; safety \\
+    \hline
+  \end{tabularx}
+  \caption{Các trường cốt lõi dùng để biểu diễn ngữ cảnh lâm sàng có cấu trúc.}
+  \label{tab:core-query-fields}
+\end{table}
+
+Các đoạn bằng chứng còn có thể được gắn thêm các trường bổ trợ ở Bảng~\ref{tab:evidence-fields} nhằm mô tả nội dung và loại bằng chứng mà đoạn chứa.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|X|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \hline
+    \textbf{Trường} & \textbf{Ý nghĩa} & \textbf{Ví dụ nhãn} \\
+    \hline
+    \texttt{Finding} & Phát hiện khách quan được mô tả trong tài liệu. & low bone density; vertebral collapse \\
+    \hline
+    \texttt{Symptom} & Triệu chứng hoặc biểu hiện lâm sàng. & pain; swelling; limited range of motion \\
+    \hline
+    \texttt{Intervention} & Biện pháp điều trị hoặc can thiệp, bao gồm thuốc, phẫu thuật, điều trị bảo tồn và phục hồi chức năng. & bisphosphonate; surgery; walking; physiotherapy \\
+    \hline
+    \texttt{Mechanism} & Cơ chế sinh bệnh, cơ sinh học hoặc quan hệ nguyên nhân dùng để nối các khái niệm. & bone resorption; mechanical instability \\
+    \hline
+    \texttt{EvidenceType} & Loại nguồn bằng chứng dùng để ưu tiên nguồn phù hợp với mục đích câu hỏi. & guideline; systematic review; RCT; reference text \\
+    \hline
+  \end{tabularx}
+  \caption{Các trường bổ trợ dùng để gắn nhãn đoạn bằng chứng và đồ thị tri thức.}
+  \label{tab:evidence-fields}
+\end{table}
+
+\textit{Gắn nhãn và chuẩn hóa tri thức.} Do phần lớn corpus ban đầu là văn bản tự do, một LLM có đầu ra có cấu trúc được dùng để hỗ trợ tạo nhãn bạc và trích xuất thực thể từ chính nội dung đoạn văn. LLM chỉ được chọn các trường và loại quan hệ đã định nghĩa trước, không được tự sinh thêm loại quan hệ mới. Mỗi nhãn lưu giá trị, trạng thái \texttt{explicit}/\texttt{inferred}/\texttt{unknown}, độ tin cậy và đoạn văn bản làm căn cứ. Quy tắc quan trọng là thiếu thông tin không được xem là thông tin phủ định. Sau bước này, các nhãn được ánh xạ về khái niệm chuẩn trong ontology; từ đồng nghĩa được hợp nhất và quan hệ được kiểm tra theo phân cấp, miền giá trị và loại quan hệ hợp lệ. Các nhãn tự động được xem là nhãn bạc và một tập con được rà soát để tạo dữ liệu đáng tin cậy hơn cho huấn luyện và đánh giá.
+
+Ontology giữ vai trò định nghĩa khái niệm, phân cấp và ràng buộc; đồ thị tri thức lưu các thực thể, quan hệ cụ thể, đường liên kết và bằng chứng hỗ trợ. Mỗi quan hệ trong đồ thị được nối ngược về đoạn tài liệu nguồn để phục vụ truy vết. Như vậy, bước chuẩn hóa khái niệm vừa được dùng khi xây dựng dữ liệu ngoại tuyến, vừa trở thành một chức năng cần học của bộ phân tích ngữ cảnh lâm sàng để xử lý prompt ở giai đoạn trực tuyến.
+
+\textit{Xây dựng dữ liệu huấn luyện và đánh giá.} Dữ liệu được tổ chức theo cấu trúc gồm câu hỏi người dùng, Patient/Clinical Context, positive evidence, hard negative, biến thể phản thực tế và nhãn relevance/applicability. LLM có thể hỗ trợ viết câu hỏi từ các đoạn bằng chứng đã có, nhưng câu hỏi phải bám vào nội dung nguồn và các giá trị lâm sàng thuộc lược đồ đã định nghĩa. Hard negative được ưu tiên chọn từ tài liệu cùng bệnh/chủ đề nhưng khác một điều kiện quyết định. Với cặp phản thực tế, bệnh/chủ đề được giữ gần như không đổi và chỉ thay đổi một điều kiện lâm sàng quan trọng; mỗi phía của cặp cần được gắn với bằng chứng phù hợp tương ứng. Tập dữ liệu được chia thành phần dùng để huấn luyện, phần xác thực để chọn mô hình và tập kiểm tra đã được rà soát; dữ liệu sinh tự động không được dùng làm chuẩn vàng duy nhất cho tập kiểm tra cuối cùng.
+
+\textit{Huấn luyện bộ phân tích ngữ cảnh lâm sàng.} Bộ phân tích được huấn luyện để thực hiện đồng thời hai nhiệm vụ: (1) trích xuất các trường \texttt{Disease}, \texttt{Condition}, \texttt{Anatomy}, \texttt{PatientFactor}, \texttt{ClinicalState} và \texttt{Intent}; (2) chuẩn hóa giá trị trích xuất về khái niệm chuẩn trong ontology. Dữ liệu huấn luyện gồm prompt/ngữ cảnh cùng nhãn trường, trạng thái, đoạn văn bản căn cứ và khái niệm chuẩn tương ứng. Mô-đun được đánh giá theo precision, recall và F1 trên từng trường, đồng thời đo độ chính xác của bước chuẩn hóa khái niệm. Mô hình tốt nhất trên tập xác thực được cố định để sử dụng trong pipeline trực tuyến.
+
+\textit{Huấn luyện bộ xếp hạng khả năng áp dụng lâm sàng.} Từ positive evidence, hard negative và các cặp phản thực tế, đề tài tạo các cặp hoặc bộ ba $(q,d^{+},d^{-})$ để huấn luyện bộ xếp hạng sao cho bằng chứng phù hợp được chấm cao hơn bằng chứng chỉ gần về ngữ nghĩa nhưng không phù hợp với điều kiện lâm sàng. Mục tiêu huấn luyện được xây dựng theo hướng xếp hạng cặp, tức ưu tiên $Score(q,d^{+}) > Score(q,d^{-})$. Các đặc trưng đầu vào vẫn bao gồm tín hiệu ngữ nghĩa, từ khóa, ontology, đường đồ thị, ngữ cảnh lâm sàng và vi phạm ràng buộc; các trọng số hoặc tham số của bộ xếp hạng được học trên tập huấn luyện và được cố định trước khi đánh giá trên tập kiểm tra.
+
+Cơ sở dữ liệu logic của giai đoạn này gồm các nhóm thông tin chính: tài liệu gốc, các đoạn văn, nhãn của đoạn, khái niệm và quan hệ ontology, quan hệ đồ thị tri thức, liên kết bằng chứng và tập truy vấn huấn luyện/đánh giá. Kết quả của giai đoạn ngoại tuyến gồm ba thành phần chính: cơ sở tri thức + KG đã chuẩn bị, bộ phân tích ngữ cảnh lâm sàng đã huấn luyện và bộ xếp hạng khả năng áp dụng lâm sàng đã huấn luyện. Đây là các tài nguyên được sử dụng trực tiếp trong giai đoạn trực tuyến.
+
+\textbf{Giai đoạn 2 -- Truy xuất và sinh câu trả lời từ prompt người dùng (trực tuyến).}
+
+Quy trình trực tuyến được minh họa trong Hình~\ref{fig:pipeline-online-retrieval}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{images/pipeline_online_retrieval.png}
+  \caption{Quy trình trực tuyến truy xuất và sinh câu trả lời từ prompt người dùng và ngữ cảnh lâm sàng.}
+  \label{fig:pipeline-online-retrieval}
+\end{figure}
+
+\textit{Phân tích prompt và ngữ cảnh lâm sàng.} Đầu vào gồm câu hỏi tự nhiên của người dùng và Patient/Clinical Context nếu có. Hệ thống luôn giữ câu hỏi gốc $q_{raw}$ để phục vụ truy xuất ngữ nghĩa. Song song, bộ phân tích ngữ cảnh lâm sàng đã huấn luyện tạo $q_{structured}$ bằng cách vừa trích xuất các trường \texttt{Disease}, \texttt{Condition}, \texttt{Anatomy}, \texttt{PatientFactor}, \texttt{ClinicalState}, \texttt{Intent}, vừa chuẩn hóa chúng về khái niệm trong ontology. Nếu ngữ cảnh lâm sàng đã được cung cấp dưới dạng có cấu trúc, các giá trị được ánh xạ trực tiếp hoặc kiểm tra lại với ontology; nếu chỉ xuất hiện trong văn bản tự nhiên, parser thực hiện trích xuất và chuẩn hóa. Đầu ra có độ tin cậy thấp chỉ được sử dụng như tín hiệu mềm, không trở thành bộ lọc cứng duy nhất.
+
+Ví dụ, parser có thể ánh xạ ``broken back bone'' về \texttt{vertebral\_fracture}, còn câu hỏi ``can she walk?'' về nhánh \texttt{rehabilitation $\rightarrow$ mobility $\rightarrow$ ambulation}. Vì trích xuất và chuẩn hóa nằm trong cùng mô-đun, đầu ra của parser đã là ngữ cảnh có cấu trúc và chuẩn hóa, sẵn sàng cho truy xuất đồ thị. Bước này không thay thế câu hỏi gốc mà bổ sung tín hiệu có cấu trúc cho truy xuất.
+
+\textit{Truy xuất ứng viên song song.} Nhánh thứ nhất dùng $q_{raw}$ để truy xuất văn bản bằng BM25 và biểu diễn ngữ nghĩa, tạo top-$N$ ứng viên văn bản. Nhánh thứ hai dùng các khái niệm đã chuẩn hóa làm nút khởi đầu trong đồ thị tri thức, sau đó duyệt giới hạn 1--3 bước với các loại quan hệ phù hợp với mục đích câu hỏi và lấy các đoạn bằng chứng được nối với đường liên kết tìm được. Hai tập ứng viên được hợp nhất để nhánh văn bản vẫn có thể bù lại lỗi của bộ phân tích hoặc ánh xạ ontology, trong khi nhánh đồ thị bổ sung các bằng chứng có quan hệ lâm sàng rõ ràng.
+
+\textit{Xếp hạng theo khả năng áp dụng lâm sàng.} Đây là thành phần trung tâm của phương pháp. Bộ xếp hạng đã được huấn luyện ở giai đoạn ngoại tuyến được dùng để chấm mỗi ứng viên dựa trên đồng thời mức liên quan ngữ nghĩa, mức khớp từ khóa, mức tương thích ontology, mức liên quan của đường đồ thị, sự phù hợp với ngữ cảnh lâm sàng và các ràng buộc bị vi phạm:
+
+\[
+Score(d,q)=\alpha S_{dense}+\beta S_{BM25}+\gamma S_{ontology}+\delta S_{graph}+\eta A(d,C_q)-\lambda V(d,C_q).
+\]
+
+Trong đó $A(d,C_q)$ tổng hợp mức tương thích của Disease, Condition, Anatomy, ClinicalState, PatientFactor, Intent và EvidenceType. $V(d,C_q)$ tăng khi tài liệu mâu thuẫn với ràng buộc lâm sàng, chẳng hạn sai giai đoạn, sai quần thể hoặc thuộc quan hệ \texttt{contraindicatedFor}. Điểm đồ thị có thể phân rã thành mức khớp thực thể, khớp loại quan hệ, độ phù hợp của đường liên kết và mức kết nối giữa bằng chứng với các khái niệm quyết định. Các hệ số trong công thức được xem là tham số của bộ xếp hạng và được học/chọn trên dữ liệu huấn luyện--xác thực, sau đó cố định khi chạy tập kiểm tra. Các trường có độ tin cậy thấp được giảm trọng số thay vì loại tài liệu ngay lập tức.
+
+\textit{Sinh và kiểm tra câu trả lời.} Sau khi xếp hạng, hệ thống chuyển top-$k$ đoạn bằng chứng, đường liên kết đồ thị có liên quan, ngữ cảnh đã chuẩn hóa và thông tin nguồn cho LLM sinh câu trả lời. Trong thí nghiệm chính, mô hình sinh được giữ cố định để thay đổi kết quả có thể quy về bước truy xuất và xếp hạng. Câu trả lời nháp tiếp tục được kiểm tra theo năm nhóm: mức bám sát bằng chứng, mức hỗ trợ của trích dẫn, tính nhất quán với ontology, tính nhất quán của quan hệ/đường đồ thị và khả năng truy vết nguồn. Kết quả kiểm tra trả về \texttt{PASS}, \texttt{REVISE} hoặc \texttt{ABSTAIN}; chỉ cho phép sửa tối đa một lần trước khi trả lời cuối cùng hoặc từ chối khi bằng chứng không đủ.
+
+\textbf{Đánh giá phương pháp.} Đề tài đánh giá riêng từng lớp của hai giai đoạn. Ở mức dữ liệu, đánh giá độ chính xác của nhãn và các trường lâm sàng được trích xuất. Ở mức truy xuất, so sánh BM25, Dense, Dense+BM25, Ontology, Graph và cấu hình đầy đủ bằng Recall@k, MRR, nDCG@k và Precision@k. Ở mức nhạy theo ngữ cảnh, các cặp phản thực tế giữ nguyên bệnh/chủ đề nhưng thay đổi một điều kiện lâm sàng quan trọng được dùng để đo khả năng thay đổi thứ hạng phù hợp, Applicability Accuracy và Hard-Negative Rejection Rate. Ở mức đầu-cuối, hệ thống được đánh giá về độ đúng của câu trả lời, mức bám sát bằng chứng, độ chính xác của trích dẫn, tỷ lệ khuyến nghị không phù hợp và khả năng từ chối khi thiếu bằng chứng.
+
+\subsection{Kết quả dự kiến của đề tài}
+
+Kết quả dự kiến của đề tài gồm:
+
+\begin{itemize}
+  \item \textbf{Số liệu định lượng:} kết quả đánh giá bộ phân tích ngữ cảnh lâm sàng, hiệu quả truy xuất và xếp hạng bằng chứng, đặc biệt trên các truy vấn thay đổi điều kiện lâm sàng và hard negative.
+  \item \textbf{Sản phẩm đầu ra:} cơ sở tri thức bệnh lý xương gồm kho văn bản, ontology, đồ thị tri thức và tập dữ liệu đánh giá; cùng hệ thống hỏi đáp có truy xuất bằng chứng, trích dẫn nguồn và kiểm tra câu trả lời.
+  \item \textbf{Công trình khoa học:} báo cáo khóa luận; kết quả thực nghiệm có thể được phát triển thành bài báo khoa học nếu đạt yêu cầu.
+\end{itemize}
+
+\subsection{Kế hoạch thực hiện}
+
+Phần này mô tả về kế hoạch thực hiện (với các mốc thời gian tương ứng) cùng với việc phân chia công việc cho các thành viên tham gia đề tài. (Nên thể hiện dưới dạng bảng biểu)

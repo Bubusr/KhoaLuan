@@ -1,0 +1,236 @@
+[
+  {
+    "question": "Những ca viêm tủy xương trong nguồn có triệu chứng và xét nghiệm nào?",
+    "retrieval_query": "What are the symptoms and laboratory tests for patients with bone marrow inflammation?",
+    "answer": "Ca viêm tủy xương trong nguồn [2] có một số triệu chứng và kết quả xét nghiệm như sau:\n\nTriệu chứng:\n- Đau lưng vào buổi sáng kéo dài nhiều tháng\n- Khó đi lại do đau tăng dần\n- Đau khi chạm vào vùng spinous process C7\n\nKết quả xét nghiệm:\n- Khám lâm sàng: Đau khi chạm nhẹ tại C7, không có dấu hiệu thần kinh học bất thường\n- Xét nghiệm máu: Mức độ marker viêm bình thường, âm tính với occult blood, S-100, HLA-B27, điện mięt cơ bình thường\n- X-quang sống lưng: Không thấy bất thường\n- MRI: Hình ảnh T2-hyperintense ở thân thể C7 và edema mô xương ở acetabulum\n- Scintigraphy: Distrbution phân bố không đồng đều, không có điểm lấy up của Tc-99m diphosphonate",
+    "sources": [
+      {
+        "chunk_id": "PMC3878686:0",
+        "case_id": "PMC3878686",
+        "title": "An unusual cause of shoulder pain in an elderly woman: a case report",
+        "diagnosis": "Insufficiency fracture of the clavicle",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3878686/",
+        "text": "Title: An unusual cause of shoulder pain in an elderly woman: a case report Diagnosis: Insufficiency fracture of the clavicle\nCase presentation: A 67-year-old postmenopausal Moroccan woman presented with severe mechanical right shoulder pain and functional limitation of two weeks’ duration. She denied any trauma, repetitive stress, or triggering event. Her medical history included primary hyperparathyroidism diagnosed 15 years earlier and untreated osteoporosis (T-score, hip –3.3; wrist –3.2). On examination, the right clavicle was tender to palpation without swelling or signs of inflammation; the remainder of the examination was unremarkable. Laboratory studies showed a normal complete blood count, erythrocyte sedimentation rate, and C-reactive protein level. Serum protein electrophoresis revealed no monoclonal spike. Liver and kidney function tests were normal. Tumor markers were negative, and urine testing for Bence-Jones proteins was negative. A bone marrow aspiration performed to exclude lymphoma or myeloma was normal. Biochemical studies demonstrated hypercalcemia (108 mg/L; normal, 95–105), normal phosphate (30 mg/L; 25–45), elevated total alkaline phosphatase (300 IU/L; 30–100), low 24-hour urine calcium (40 mg; normal, 100–300), elevated parathyroid hormone (438 pg/mL; <70), and severe vitamin D deficiency (25-hydroxyvitamin D <6 ng/mL; 30–50). Imaging studies included a shoulder radiograph showing a medial diaphyseal heterogeneous,",
+        "score": 0.9408947229385376,
+        "dense_cosine": 0.8311278223991394,
+        "bm25": 7.573238372802734
+      },
+      {
+        "chunk_id": "PMC11907124:0",
+        "case_id": "PMC11907124",
+        "title": "Surgical Interventions in Chronic Recurrent Multifocal Osteomyelitis Affecting the Spine: A Case Report with Literature Review",
+        "diagnosis": "Chronic recurrent multifocal osteomyelitis",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11907124/",
+        "text": "Title: Surgical Interventions in Chronic Recurrent Multifocal Osteomyelitis Affecting the Spine: A Case Report with Literature Review Diagnosis: Chronic recurrent multifocal osteomyelitis\nCase presentation: A 10-year-old previously healthy girl presented with several months of morning back pain accompanied by gait stiffness. Initially mild and self-limited, her symptoms gradually increased in intensity and duration, causing her to cease gymnastics. She was afebrile without night sweats, lymphadenopathy, or skin changes. On examination, there was slight tenderness to palpation over the C7 spinous process; the neurologic examination, including lower-limb strength, was normal. Laboratory evaluation, including inflammatory markers, fecal occult blood tests, and stool S-100, was normal or negative. HLA-B27 testing was negative, and electromyography of the lower limbs was normal. Spinal radiographs were unremarkable. Initial MRI of the brain, entire spine, and pelvis showed a T2-hyperintense lesion in the C7 vertebral body suggestive of hemangioma, along with bilateral acetabular bone marrow edema. Skeletal scintigraphy revealed an inhomogeneous distribution without focal pathological uptake of Tc-99m diphosphonate.",
+        "score": 0.8679320812225342,
+        "dense_cosine": 0.8434031009674072,
+        "bm25": 6.673084259033203
+      },
+      {
+        "chunk_id": "PMC3636830:0",
+        "case_id": "PMC3636830",
+        "title": "Placement of implants in an ossifying fibroma defect obliterated with demineralized, freeze-dried bone allograft and Plasma-rich growth factor",
+        "diagnosis": "juvenile ossifying fibroma",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3636830/",
+        "text": "Title: Placement of implants in an ossifying fibroma defect obliterated with demineralized, freeze-dried bone allograft and Plasma-rich growth factor Diagnosis: juvenile ossifying fibroma\nCase presentation: A 3-year-old girl was referred for evaluation of a slowly progressive, asymptomatic swelling of the right mandible. The exact onset was unclear. She reported intermittent mild pain. Her medical history was unremarkable, with no trauma, paresthesia, or systemic symptoms. On examination, there was a 3×2-cm firm, non-tender, smooth-surfaced mass fixed to the right mandibular body, causing slight facial asymmetry. Oral mucosa was intact, teeth erupted normally, with no mobility, inflammation, or malocclusion; regional lymph nodes were not enlarged. Panoramic radiography revealed a large, well-demarcated radiolucent lesion in the right mandibular body surrounded by a narrow radiopaque border and no internal calcifications. In the absence of systemic disease, central osteoma, ameloblastic fibroma, ameloblastoma, odontogenic cyst, vascular lesion, and giant cell lesion were included in the differential diagnosis. Routine blood tests were normal, and an excisional biopsy was planned.",
+        "score": 0.8617186546325684,
+        "dense_cosine": 0.7885448932647705,
+        "bm25": 6.824397087097168
+      },
+      {
+        "chunk_id": "PMC8426658:0",
+        "case_id": "PMC8426658",
+        "title": "Simultaneous bilateral posteromedial tibial epiphysis stress fractures in a healthy young man: A case report",
+        "diagnosis": "Stress fracture",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8426658/",
+        "text": "Title: Simultaneous bilateral posteromedial tibial epiphysis stress fractures in a healthy young man: A case report Diagnosis: Stress fracture\nCase presentation: An otherwise healthy man in his late 20s (BMI 35) presented with 10 days of bilateral knee pain. The pain was 2/10 at rest and increased to 10/10 with weight bearing, rendering him unable to walk. Ten days before presentation, he had completed a 10-day training program (walking and running on hard tarmac after a sedentary lifestyle) in preparation for police academy entry. He denied any traumatic incident or prior knee symptoms. On examination, there was no lower-limb malalignment or effusion, and the skin and temperature over both knees were normal. There was significant tenderness over each medial tibial condyle, including the medial joint line, pes anserinus, and medial collateral ligament insertion. Both active and passive range of motion were full, eliciting only mild discomfort. Tests for cruciate instability were normal. Valgus stress elicited pain without instability. The McMurray test was positive bilaterally but was felt to be non-specific for his symptoms. Anteroposterior and lateral radiographs of both knees were normal. MRI of both knees (fat-suppressed coronal and sagittal intermediate-weighted, sagittal T1-weighted sequences) demonstrated an irregular low–signal-intensity band in the medial and posterior tibial epiphysis surrounded by bone marrow edema. A laboratory evaluation showed a parathyroid hormone level of 58.7 pg/mL, serum calcium 9.6 mg/dL, free thyrox",
+        "score": 0.8315455913543701,
+        "dense_cosine": 0.8193982839584351,
+        "bm25": 6.347029209136963
+      }
+    ],
+    "citation_audit": {
+      "cited": [
+        2
+      ],
+      "invalid": [],
+      "has_citation": true
+    }
+  },
+  {
+    "question": "Các ca loãng xương trong nguồn có biểu hiện và bằng chứng chẩn đoán nào?",
+    "retrieval_query": "What are the clinical manifestations and diagnostic evidence in patients with osteoporosis?",
+    "answer": "Các ca loãng xương trong nguồn có một số biểu hiện và bằng chứng chẩn đoán như sau:\n\n1. Loãng xương hông sau phẫu thuật giảm cân (Transient osteoporosis of the hip):\n- Biểu hiện: Độc lập khu vực tuyến tính thấp tín hiệu trên hình ảnh T1 [1].\n- Bằng chứng: Chẩn đoán dựa trên hình ảnh MRI.\n\n2. Loãng xương tạm thời của gối trong thai kỳ (Transient osteoporosis of the knee during pregnancy):\n- Biểu hiện: Hình ảnh T1 trọng lượng nặng có đường nét thấp, độ cao tín hiệu chất xơ mỡ trên hình ảnh mật độ hạt nhân, phù hợp với edema mô xương [2].\n- Bằng chứng: Chẩn đoán dựa trên hình ảnh MRI.\n\n3. Loãng xương liên quan đến thai kỳ và cho con bú (Pregnancy- and lactation-associated osteoporosis):\n- Biểu hiện: Giảm mật độ xương ở vùng thắt lưng và chậu, nứt đĩa đệm, và edema mô xương trong xương chậu [3].\n- Bằng chứng: Chẩn đoán dựa trên X-quang và MRI.\n\n4. Bệnh nang nâu hàm do tăng cường parathyroid (Brown tumor of mandible):\n- Biểu hiện: Không có biểu hiện đặc trưng riêng biệt cho loãng xương, nhưng có thể liên quan đến tình trạng tăng cường parathyroid.\n- Bằng chứng: Không đề cập trực tiếp đến loãng xương, mà là bệnh nang nâu do tăng cường parathyroid.\n\nTóm lại, các ca loãng xương trong nguồn đều được chẩn đoán dựa trên hình ảnh học, đặc biệt là MRI, và có biểu hiện khác nhau tùy theo vị trí và nguyên nhân.",
+    "sources": [
+      {
+        "chunk_id": "PMC6475654:1",
+        "case_id": "PMC6475654",
+        "title": "Transient osteoporosis of the hip after bariatric surgery",
+        "diagnosis": "Transient osteoporosis of the hip",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6475654/",
+        "text": "Title: Transient osteoporosis of the hip after bariatric surgery Diagnosis: Transient osteoporosis of the hip\n, isolated area of linear low signal on T1 images and initially interpreted the findings as osteonecrosis. After orthopedic assessment, the working considerations were idiopathic transient osteoporosis of the hip versus early osteonecrosis. The patient was placed on protected touchdown weight-bearing and discharged with plans for close outpatient follow-up.",
+        "score": 0.946018636226654,
+        "dense_cosine": 0.845767617225647,
+        "bm25": 6.137469291687012
+      },
+      {
+        "chunk_id": "PMC11700235:1",
+        "case_id": "PMC11700235",
+        "title": "Transient osteoporosis of the knee in pregnancy: A case report and literature review",
+        "diagnosis": "Transient osteoporosis",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11700235/",
+        "text": "Title: Transient osteoporosis of the knee in pregnancy: A case report and literature review Diagnosis: Transient osteoporosis\ndyle on T1-weighted images and diffuse high signal intensity on proton-density fat-suppressed images, consistent with bone marrow edema. There was minor edema of the lateral tibial condyle and a suprapatellar effusion, with intact menisci, cartilage, and ligaments.",
+        "score": 0.8991877436637878,
+        "dense_cosine": 0.8511109352111816,
+        "bm25": 5.677621364593506
+      },
+      {
+        "chunk_id": "PMC10823825:1",
+        "case_id": "PMC10823825",
+        "title": "Pregnancy-Associated Osteoporosis – A Rare Cause of Subchondral Fracture of Femoral Head: A Case Report",
+        "diagnosis": "pregnancy- and lactation-associated osteoporosis",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10823825/",
+        "text": "Title: Pregnancy-Associated Osteoporosis – A Rare Cause of Subchondral Fracture of Femoral Head: A Case Report Diagnosis: pregnancy- and lactation-associated osteoporosis\nis revealed hypergammaglobulinemia without an M band. A thoracolumbar spine radiograph demonstrated osteopenia with compression fractures of T11, T12, and L1 with preserved endplates and disc spaces. Pelvic radiographs were unremarkable. MRI of the spine confirmed multiple compression fractures of the dorsolumbar vertebrae with biconcave deformity centrally but no disc space reduction or focal vertebral lesions. MRI of the pelvis showed bone marrow edema in the proximal femur and a subchondral fracture in the anterolateral aspect of the right femoral head.",
+        "score": 0.8375344276428223,
+        "dense_cosine": 0.8402924537658691,
+        "bm25": 5.131227970123291
+      },
+      {
+        "chunk_id": "PMC8304219:1",
+        "case_id": "PMC8304219",
+        "title": "Mandibular Brown Tumor as a Result of Secondary Hyperparathyroidism: A Case Report with 5 Years Follow-Up and Review of the Literature",
+        "diagnosis": "Brown tumor",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8304219/",
+        "text": "Title: Mandibular Brown Tumor as a Result of Secondary Hyperparathyroidism: A Case Report with 5 Years Follow-Up and Review of the Literature Diagnosis: Brown tumor\n2.08 mmol/L (2.11–2.59 mmol/L) • Vitamin D 20 μg/L (>20 μg/L) • Creatinine 3.0 mg/dL (0.5–0.9 mg/dL) • Calcitonin 11 pg/mL (<6.4 pg/mL) The initial clinical diagnosis was a giant cell lesion. Clinical differential diagnoses included ameloblastoma, secondary hyperparathyroidism–related brown tumor, and aneurysmal bone cyst. Thus, an incisional biopsy was performed.",
+        "score": 0.822256326675415,
+        "dense_cosine": 0.8006003499031067,
+        "bm25": 5.118142127990723
+      }
+    ],
+    "citation_audit": {
+      "cited": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "has_citation": true
+    }
+  },
+  {
+    "question": "Nguồn mô tả những dấu hiệu hình ảnh nào ở các ca u xương ác tính osteosarcoma?",
+    "retrieval_query": "clinical features and imaging signs in osteosarcoma cases",
+    "answer": "Dấu hiệu hình ảnh ở các ca u xương ác tính osteosarcoma được mô tả như sau:\n\n1. Hình ảnh X-quang:\n- Dấu hiệu radiolucent (dạng khu vực không rõ rệt trên hình ảnh X-quang) trong vùng của răng và xương hàm [1].\n- Widening của khoảng không gian nha chu [1].\n\n2. Hình ảnh CBCT (cone-beam CT):\n- Dấu hiệu radiolucent với giới hạn rõ ràng và mẫu \"multilocular wispy\" [1].\n- Perforation của vỏ bên và vỏ trong [1].\n- Root resorption và tooth displacement [1].\n\n3. Hình ảnh MRI:\n- Dấu hiệu radiolucent với biên giới rõ ràng và mẫu \"multilocular wispy\" [1].\n- Root resorption và tooth displacement [1].\n\nTóm lại, các dấu hiệu hình ảnh chính bao gồm radiolucent, widening của khoảng không gian nha chu, radiolucent với biên giới rõ ràng, mẫu \"multilocular wispy\", perforation của vỏ bên và vỏ trong, root resorption và tooth displacement [1].",
+    "sources": [
+      {
+        "chunk_id": "PMC10098420:1",
+        "case_id": "PMC10098420",
+        "title": "Osteosarcoma of the mandible: A case with a clinical appearance similar to benign lesions",
+        "diagnosis": "Osteosarcoma",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10098420/",
+        "text": "Title: Osteosarcoma of the mandible: A case with a clinical appearance similar to benign lesions Diagnosis: Osteosarcoma\nthe lower right second premolar to the mesial of the lower right second molar was evident. A panoramic radiograph showed an ill-defined radiolucent area in the region of the lower right canine through second molar, with faint trabeculae within, band-like widening of the periodontal ligament space at the distal canine and mesial first premolar, displacement of the canine through second molar, root erosion, and preservation of the superior border of the mandibular canal. Cone-beam CT demonstrated a radiolucent lesion with distinct borders and a multilocular “wispy” pattern, perforation of the buccal and lingual cortices, root resorption, and tooth displacement. Aggressive central giant cell granuloma, juvenile central ossifying fibroma (radiolucent phase), and osteosarcoma were considered in the differential diagnosis.",
+        "score": 0.9633839130401611,
+        "dense_cosine": 0.8953826427459717,
+        "bm25": 8.144368171691895
+      },
+      {
+        "chunk_id": "PMC4306397:0",
+        "case_id": "PMC4306397",
+        "title": "Saving a Child's Elbow Joint: A Novel Reconstruction for a Tumour of the Distal Humerus",
+        "diagnosis": "parosteal osteosarcoma",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4306397/",
+        "text": "Title: Saving a Child's Elbow Joint: A Novel Reconstruction for a Tumour of the Distal Humerus Diagnosis: parosteal osteosarcoma\nCase presentation: A 12-year-old girl noted a painless swelling over the distal right humerus for 1 month. She denied trauma. On examination, there was a firm, non-tender mass deep to the triceps just proximal to the elbow. Elbow and shoulder function were full, with no neurovascular deficit or lymphadenopathy. Plain radiographs of the right humerus demonstrated a dense, sclerotic bony protuberance arising from the posterior cortex of the distal humerus. MRI showed a 6-cm exophytic bony lesion terminating just proximal to the olecranon, with extension into the underlying medullary canal. Staging studies, including chest CT and whole-body bone scan, revealed no metastatic disease. A core needle biopsy was performed, which showed features consistent with a parosteal osteosarcoma.",
+        "score": 0.9061598777770996,
+        "dense_cosine": 0.871198296546936,
+        "bm25": 7.533421993255615
+      },
+      {
+        "chunk_id": "PMC10308969:1",
+        "case_id": "PMC10308969",
+        "title": "Periosteal Osteosarcoma of the Distal Shaft of Fibula: Case Report on Rare Entity",
+        "diagnosis": "Periosteal osteosarcoma",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10308969/",
+        "text": "Title: Periosteal Osteosarcoma of the Distal Shaft of Fibula: Case Report on Rare Entity Diagnosis: Periosteal osteosarcoma\nmild diffusion restriction; minimal adjacent marrow edema was noted. After imaging, the leading considerations were metastatic disease versus a primary bone tumor. Ultrasonography of the abdomen and thyroid, plus mammography, showed no primary lesion, favoring a primary bone lesion.",
+        "score": 0.8877391815185547,
+        "dense_cosine": 0.8797312378883362,
+        "bm25": 7.265192985534668
+      },
+      {
+        "chunk_id": "PMC12024465:0",
+        "case_id": "PMC12024465",
+        "title": "Solid Variant of Aneurysmal Bone Cyst (SVABC) of the Left Fibula Bone: A Rare Case Report",
+        "diagnosis": "Solid variant aneurysmal bone cyst",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12024465/",
+        "text": "Title: Solid Variant of Aneurysmal Bone Cyst (SVABC) of the Left Fibula Bone: A Rare Case Report Diagnosis: Solid variant aneurysmal bone cyst\nCase presentation: A 25-year-old man who worked as a camel keeper presented with a 7-year history of a gradually enlarging swelling of the lateral aspect of his left leg following trauma. He denied pain, weight loss, or other systemic symptoms. On examination, he appeared well; vital signs were normal. A firm, non-tender swelling measuring 24×10 cm involved the lateral left leg; the overlying skin was intact, joint range of motion was preserved, and neurovascular findings were normal. There was no regional lymphadenopathy. A frontal radiograph showed a large expansile lytic lesion with internal trabeculations in the proximal two thirds of the left fibula. Coronal and axial T2-weighted fat-saturated MRI images demonstrated an expansile lesion of the proximal fibula with multiple cystic areas, some containing fluid–fluid levels. Imaging features were primarily thought to be those of a telangiectatic osteosarcoma; giant cell tumor or aneurysmal bone cyst was also considered.",
+        "score": 0.8695849776268005,
+        "dense_cosine": 0.858074963092804,
+        "bm25": 7.132697105407715
+      }
+    ],
+    "citation_audit": {
+      "cited": [
+        1
+      ],
+      "invalid": [],
+      "has_citation": true
+    }
+  },
+  {
+    "question": "Viêm ruột thừa có những dấu hiệu gì?",
+    "retrieval_query": "What are the symptoms of appendicitis?",
+    "answer": "Viêm ruột thừa thường biểu hiện qua các dấu hiệu như đau bụng ở vùng hạ vị phải, đau tăng dần, đau chuyển vị (đau từ hạ vị phải sang hạ vị giữa), sốt, buồn nôn và tiêu chảy. Tuy nhiên, trong nguồn tham khảo [1], bệnh nhân có triệu chứng đau hạ vị phải nhưng sau khi loại trừ viêm mạn tính ruột thừa thông qua nhiều xét nghiệm, được chẩn đoán là Ewing's sarcoma. Do đó, thông tin về dấu hiệu của viêm ruột thừa không xuất phát từ nguồn tham khảo này.",
+    "sources": [
+      {
+        "chunk_id": "PMC4677194:0",
+        "case_id": "PMC4677194",
+        "title": "Ewing's Sarcoma of Ilium, Presenting as Right Lower Quadrant Pain",
+        "diagnosis": "Ewing sarcoma",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4677194/",
+        "text": "Title: Ewing's Sarcoma of Ilium, Presenting as Right Lower Quadrant Pain Diagnosis: Ewing sarcoma\nCase presentation: A 13-year-old Saudi girl presented with 6 months of right lower-quadrant abdominal pain without relief from multiple clinic visits. She had an appendectomy 2 years earlier, so appendicitis was not considered. Initial ultrasound examinations were unremarkable. A recent abdominal ultrasound demonstrated a mass in the right iliac fossa arising from the pelvis. On examination, there was no tenderness or palpable swelling in that region. Laboratory studies revealed normal erythrocyte sedimentation rate, complete blood count, and C-reactive protein. An anteroposterior radiograph of the pelvis showed no significant bony abnormalities. Magnetic resonance imaging of the pelvis revealed a soft tissue mass along the right iliac bone, most likely a soft tissue sarcoma with focal bony involvement. Technetium-99m bone scintigraphy was negative for multifocal skeletal metastases and showed no local osseous invasion. Computed tomography of the thorax and abdomen showed no evidence of metastatic disease.",
+        "score": 0.9300104379653931,
+        "dense_cosine": 0.8000298142433167,
+        "bm25": 5.153207302093506
+      },
+      {
+        "chunk_id": "PMC11334124:0",
+        "case_id": "PMC11334124",
+        "title": "Pubic symphysis osteomyelitis associated with costal osteitis caused by Staphylococcus aureus after trauma: A case report",
+        "diagnosis": "Osteomyelitis pubis",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11334124/",
+        "text": "Title: Pubic symphysis osteomyelitis associated with costal osteitis caused by Staphylococcus aureus after trauma: A case report Diagnosis: Osteomyelitis pubis\nCase presentation: A 16-year-old boy was hospitalized for bilateral inflammatory lumbopygalgia in a febrile context. Two weeks earlier, he had sustained a 1-cm deep wound to his left thigh during sports, treated with antiseptic. He initially experienced abdominal pain; appendicitis was suspected, but abdominal ultrasonography was unremarkable. On examination, his temperature was 37.7 °C. The lumbar spine was rigid; sacroiliac shear maneuvers were negative, and hip examination was normal. He also reported right shoulder pain radiating to the ipsilateral chest wall. Laboratory studies showed a C-reactive protein level of 142 mg/L and an erythrocyte sedimentation rate of 115 mm/hr. Cytobacteriological examination of urine, three sets of blood cultures, serologic tests for syphilis, brucellosis, and Chlamydia trachomatis, and searches for Mycobacterium tuberculosis in sputum and urine were all negative. A chest radiograph was normal. Pelvic radiography showed osteolysis of the left pubic symphysis. Pelvic MRI demonstrated bilateral high T2 signal bone lysis and destruction of the pubic symphysis margins with contrast enhancement, a bilobed thick-walled retropubic collection, and a 23 mm ascending blind fistulous tract extending subcutaneously anterior to the rectus abdominis muscles. Bone scintigraphy revealed focal uptake in the pubic symphysis and the right first rib.",
+        "score": 0.8512486219406128,
+        "dense_cosine": 0.817613959312439,
+        "bm25": 4.479990482330322
+      },
+      {
+        "chunk_id": "PMC3504221:0",
+        "case_id": "PMC3504221",
+        "title": "Osteoid Osteoma of the Proximal Fibula: An Uncommon Location with the Indication for Open Surgery",
+        "diagnosis": "osteoid osteoma",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3504221/",
+        "text": "Title: Osteoid Osteoma of the Proximal Fibula: An Uncommon Location with the Indication for Open Surgery Diagnosis: osteoid osteoma\nCase presentation: A 14-year-old girl presented with a 2-month history of localized swelling and pain over the proximal lateral aspect of her left fibula. The pain was insidious in onset, most severe at night, and was not related to physical activity. There were no systemic symptoms such as fever or weight loss. On examination, there was focal tenderness and mild soft-tissue swelling over the proximal fibular shaft; distal neurovascular findings were normal. Plain radiographs of the left leg demonstrated a small, well-circumscribed lucent focus in the proximal lateral fibula, surrounded by a zone of reactive sclerosis. A trial of acetylsalicylic acid led to immediate pain relief; however, her symptoms recurred within days of stopping the medication.",
+        "score": 0.6168736219406128,
+        "dense_cosine": 0.7781940698623657,
+        "bm25": 2.731245279312134
+      },
+      {
+        "chunk_id": "PMC9575271:1",
+        "case_id": "PMC9575271",
+        "title": "Ischial osteochondroma as an unusual source of pregnancy-related sciatic pain: a case report",
+        "diagnosis": "Osteochondroma",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9575271/",
+        "text": "Title: Ischial osteochondroma as an unusual source of pregnancy-related sciatic pain: a case report Diagnosis: Osteochondroma\nfrom disc herniation, gluteal or piriformis tendinopathy, and sciatic neuropraxia related to lithotomy positioning or vaginal delivery. She underwent chiropractic manual therapies and piriformis stretching with transient low back improvement but persistent sciatic pain. Three weeks later, radiographs of the lumbar spine were normal. She then developed right popliteal fossa pain; Doppler ruled out DVT, and she was provisionally diagnosed with a Baker’s cyst. Physical therapy aggravated her symptoms. By 18 weeks postpartum she had recurrent falls due to right leg giving way and hip weakness. A spine surgeon reproduced her symptoms, and lumbar MRI at 26 weeks was normal. At 29 weeks, given persistent falls, hip weakness, and normal lumbar studies, the chiropractor discarded radiculopathy and ordered right hip radiographs.",
+        "score": 0.6099224090576172,
+        "dense_cosine": 0.7863178253173828,
+        "bm25": 2.6535940170288086
+      }
+    ],
+    "citation_audit": {
+      "cited": [
+        1
+      ],
+      "invalid": [],
+      "has_citation": true
+    }
+  }
+]

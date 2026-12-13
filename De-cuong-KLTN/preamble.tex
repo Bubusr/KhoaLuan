@@ -1,0 +1,71 @@
+% =====================================================================
+%  preamble.tex — Cấu hình gói, font, lề, định dạng
+% =====================================================================
+
+% ----- Cỡ chữ 13pt (article chuẩn chỉ hỗ trợ 10/11/12pt) -----
+\usepackage[fontsize=13pt]{scrextend}
+
+% ----- Ngôn ngữ & Font -----
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{Times New Roman}
+
+% ----- Lề trang: trên 3cm, dưới 3.5cm, trái 3.5cm, phải 2cm -----
+\usepackage[
+  top=3cm,
+  bottom=3.5cm,
+  left=3.5cm,
+  right=2cm
+]{geometry}
+
+% ----- Dãn dòng 1.5 lines -----
+\usepackage{setspace}
+\onehalfspacing
+
+% ----- Khoảng cách giữa các đoạn văn -----
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+% ----- Các gói hỗ trợ -----
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdfborder={0 0 0}
+}
+
+% ----- Macro trích dẫn: [n] là hyperlink nhảy xuống mục Tài liệu -----
+\newcommand{\cit}[1]{\hyperlink{ref#1}{[#1]}}
+
+% ----- Đánh số trang ở giữa bên dưới -----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ----- Định dạng tiêu đề mục (đánh số 1., 2., ...) -----
+\titleformat{\section}
+  {\normalfont\bfseries\uppercase}{\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries}{\thesubsection.}{0.5em}{}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=2pt}
+
+% Cột căn giữa có độ rộng cố định cho tabularx
+\newcolumntype{C}{>{\centering\arraybackslash}X}

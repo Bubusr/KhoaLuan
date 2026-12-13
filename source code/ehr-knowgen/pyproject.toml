@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 100
+extend-exclude = ["upstream"]
+
+[tool.mypy]
+files = ["data.py", "model.py", "run.py", "metrics.py", "prepare_mimic.py", "prepare_full.py", "full_train.py", "report_results.py"]
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
