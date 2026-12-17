@@ -650,7 +650,7 @@
       "type": "rectangle",
       "x": 1440,
       "y": 30,
-      "width": 400,
+      "width": 540,
       "height": 408,
       "angle": 0,
       "strokeColor": "#4d5560",
@@ -679,7 +679,7 @@
       "type": "rectangle",
       "x": 1440,
       "y": 30,
-      "width": 400,
+      "width": 540,
       "height": 110,
       "angle": 0,
       "strokeColor": "#4d5560",
@@ -708,7 +708,7 @@
       "type": "line",
       "x": 1440,
       "y": 140,
-      "width": 400,
+      "width": 540,
       "height": 0,
       "angle": 0,
       "strokeColor": "#4d5560",
@@ -735,7 +735,7 @@
           0
         ],
         [
-          400,
+          540,
           0
         ]
       ],
@@ -750,7 +750,7 @@
       "type": "text",
       "x": 1462,
       "y": 38.199999999999996,
-      "width": 356,
+      "width": 496,
       "height": 93.60000000000001,
       "angle": 0,
       "strokeColor": "#202124",
@@ -786,7 +786,7 @@
       "type": "text",
       "x": 1462,
       "y": 162,
-      "width": 356,
+      "width": 496,
       "height": 254,
       "angle": 0,
       "strokeColor": "#202124",

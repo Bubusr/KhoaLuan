@@ -37,6 +37,7 @@ STAGES = [
 # layout (pixels)
 M = 30            # outer margin
 BW = 400          # block width
+BLOCK_WIDTHS = [BW, BW, BW, 540]
 GAP = 70          # gap between blocks (arrow space)
 HH = 110          # header height
 PAD = 22          # inner padding of body
@@ -62,8 +63,8 @@ def wrap(draw, text, f, width):
     return lines
 
 
-def body_lines(draw, pro, con):
-    inner = BW - 2 * PAD
+def body_lines(draw, pro, con, width):
+    inner = width - 2 * PAD
     fb = font(FS_B)
     return [("Ưu điểm:", True)] + [(l, False) for l in wrap(draw, pro, fb, inner)] + \
            [("", False)] + \
@@ -72,9 +73,12 @@ def body_lines(draw, pro, con):
 
 # measure body height so all four blocks are identical
 probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-max_lines = max(len(body_lines(probe, p, c)) for _, p, c in STAGES)
+max_lines = max(
+    len(body_lines(probe, pro, con, width))
+    for (_, pro, con), width in zip(STAGES, BLOCK_WIDTHS)
+)
 BH = HH + 2 * PAD + int(max_lines * FS_B * LH) - int(FS_B * LH * 0.5)
-W = 2 * M + 4 * BW + 3 * GAP
+W = 2 * M + sum(BLOCK_WIDTHS) + 3 * GAP
 H = 2 * M + BH
 
 im = Image.new("RGB", (W, H), WHITE)
@@ -118,15 +122,16 @@ def line_el(x1, y1, x2, y2, arrow=False):
 
 
 for i, (title, pro, con) in enumerate(STAGES):
-    x = M + i * (BW + GAP)
+    block_width = BLOCK_WIDTHS[i]
+    x = M + sum(BLOCK_WIDTHS[:i]) + i * GAP
     y = M
     fill = FILLS[i]
     # block outline + header band
-    d.rounded_rectangle((x, y, x + BW, y + BH), radius=18, fill=WHITE, outline=STROKE, width=3)
-    d.rounded_rectangle((x, y, x + BW, y + HH), radius=18, fill=fill, outline=STROKE, width=3)
-    d.rectangle((x + 2, y + HH - 20, x + BW - 2, y + HH - 1), fill=fill)
-    d.line((x, y + HH, x + BW, y + HH), fill=STROKE, width=3)
-    els += [rect_el(x, y, BW, BH, WHITE), rect_el(x, y, BW, HH, fill), line_el(x, y + HH, x + BW, y + HH)]
+    d.rounded_rectangle((x, y, x + block_width, y + BH), radius=18, fill=WHITE, outline=STROKE, width=3)
+    d.rounded_rectangle((x, y, x + block_width, y + HH), radius=18, fill=fill, outline=STROKE, width=3)
+    d.rectangle((x + 2, y + HH - 20, x + block_width - 2, y + HH - 1), fill=fill)
+    d.line((x, y + HH, x + block_width, y + HH), fill=STROKE, width=3)
+    els += [rect_el(x, y, block_width, BH, WHITE), rect_el(x, y, block_width, HH, fill), line_el(x, y + HH, x + block_width, y + HH)]
     # title
     fh = font(FS_H, True)
     tl = title.split("\n")
@@ -134,21 +139,21 @@ for i, (title, pro, con) in enumerate(STAGES):
     ty = y + (HH - th) / 2
     for l in tl:
         tw = d.textlength(l, font=fh)
-        d.text((x + (BW - tw) / 2, ty), l, font=fh, fill=TEXT)
+        d.text((x + (block_width - tw) / 2, ty), l, font=fh, fill=TEXT)
         ty += FS_H * LH
-    els.append(text_el(x + PAD, y + (HH - th) / 2, BW - 2 * PAD, th, title, FS_H, "center"))
+    els.append(text_el(x + PAD, y + (HH - th) / 2, block_width - 2 * PAD, th, title, FS_H, "center"))
     # body
     by = y + HH + PAD
-    lines = body_lines(d, pro, con)
+    lines = body_lines(d, pro, con, block_width)
     for txt, bold in lines:
         if txt:
             d.text((x + PAD, by), txt, font=font(FS_L if bold else FS_B, bold), fill=TEXT)
         by += (FS_B * LH) if txt else FS_B * LH * 0.5
     body_txt = "Ưu điểm:\n" + pro + "\n\nNhược điểm:\n" + con
-    els.append(text_el(x + PAD, y + HH + PAD, BW - 2 * PAD, BH - HH - 2 * PAD, body_txt, FS_B))
+    els.append(text_el(x + PAD, y + HH + PAD, block_width - 2 * PAD, BH - HH - 2 * PAD, body_txt, FS_B))
     # arrow to next block, at header mid-height
     if i < 3:
-        ax1, ax2, ay = x + BW + 8, x + BW + GAP - 8, y + HH / 2
+        ax1, ax2, ay = x + block_width + 8, x + block_width + GAP - 8, y + HH / 2
         d.line((ax1, ay, ax2 - 4, ay), fill=STROKE, width=4)
         L = 16
         d.polygon([(ax2, ay), (ax2 - L, ay - 8), (ax2 - L, ay + 8)], fill=STROKE)
