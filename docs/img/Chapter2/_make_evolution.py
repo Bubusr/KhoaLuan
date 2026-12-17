@@ -2,13 +2,17 @@
 Chạy: python docs/img/Chapter2/_make_evolution.py
 """
 import json, os, math
+import subprocess
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-# Latin Modern (font có chân, giống font chữ của khóa luận), lấy từ MiKTeX
-_LM = os.path.expandvars(r"%LOCALAPPDATA%\Programs\MiKTeX\fonts\opentype\public\lm")
-FONT = os.path.join(_LM, "lmroman10-regular.otf")
-FONT_B = os.path.join(_LM, "lmroman10-bold.otf")
+# Latin Modern (font có chân, giống font chữ của khóa luận).
+FONT = subprocess.check_output(
+    ["kpsewhich", "lmroman10-regular.otf"], text=True
+).strip()
+FONT_B = subprocess.check_output(
+    ["kpsewhich", "lmroman10-bold.otf"], text=True
+).strip()
 
 STROKE = "#4d5560"
 TEXT = "#202124"
@@ -36,7 +40,7 @@ BW = 400          # block width
 GAP = 70          # gap between blocks (arrow space)
 HH = 110          # header height
 PAD = 22          # inner padding of body
-FS_H, FS_L, FS_B = 27, 23, 23
+FS_H, FS_L, FS_B = 36, 30, 30
 LH = 1.3
 
 

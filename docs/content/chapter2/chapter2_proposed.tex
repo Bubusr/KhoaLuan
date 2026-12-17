@@ -8,7 +8,7 @@ Hỏi--đáp trong lĩnh vực y sinh học và hỗ trợ ra quyết định l�
 Lịch sử phát triển của các hệ thống hỏi--đáp y khoa và hỗ trợ quyết định lâm sàng trải qua bốn giai đoạn tiến hóa chính:
 \begin{enumerate}[label=(\arabic*)]
     \item \textbf{Hệ chuyên gia dựa trên luật và bản thể học truyền thống (Rule-based \& Ontology):} Tiêu biểu như hệ thống MYCIN hoặc các mô hình luật quyết định lâm sàng \cite{rule_based_1, rule_based_2}. Ưu điểm tuyệt đối là tính minh bạch, suy diễn logic xác định và tuân thủ các quy tắc an toàn y khoa nghiêm ngặt. Tuy nhiên, hệ thống này cực kỳ cứng nhắc, chi phí duy trì cơ sở luật tăng theo hàm mũ và hoàn toàn bất lực trước dữ liệu văn bản tự do trong hồ sơ bệnh án điện tử (EHR).
-    \item \textbf{Mô hình ngôn ngữ lớn y tế độc lập (Standalone Medical LLMs):} Sự phát triển vượt bậc của kiến trúc Transformer \cite{vaswani2017} và các mô hình nền tảng như Med-PaLM \cite{singhal2023towards}, LLaMA \cite{llama3_2024} đã tạo ra bước ngoặt về năng lực hiểu và trả lời câu hỏi y tế. Tuy nhiên, việc lưu trữ tri thức ngầm định trong các trọng số tham số cố định bộc lộ ba điểm yếu cốt tử: (i) Nguy cơ sinh ảo giác (\emph{hallucination}) đưa ra các chẩn đoán sai lệch nghiêm trọng; (ii) Tri thức bị đóng băng, không cập nhật kịp thời các phác đồ điều trị mới; và (iii) Thiếu cơ chế minh chứng và giải thích trích dẫn cụ thể để bác sĩ đối soát.
+    \item \textbf{Mô hình ngôn ngữ lớn y tế độc lập (Standalone Medical LLMs):} Sự phát triển vượt bậc của kiến trúc Transformer \cite{vaswani2017} và các mô hình nền tảng như Med-PaLM \cite{singhal2025medpalm2}, LLaMA \cite{llama3_2024} đã tạo ra bước ngoặt về năng lực hiểu và trả lời câu hỏi y tế. Tuy nhiên, việc lưu trữ tri thức ngầm định trong các trọng số tham số cố định bộc lộ ba điểm yếu cốt tử: (i) Nguy cơ sinh ảo giác (\emph{hallucination}) đưa ra các chẩn đoán sai lệch nghiêm trọng; (ii) Tri thức bị đóng băng, không cập nhật kịp thời các phác đồ điều trị mới; và (iii) Thiếu cơ chế minh chứng và giải thích trích dẫn cụ thể để bác sĩ đối soát.
     \item \textbf{Kiến trúc Truy xuất tăng cường tạo sinh (Vanilla Medical RAG):} Sự kết hợp giữa bộ truy xuất dữ liệu ngoài và mô hình ngôn ngữ tạo sinh \cite{lewis2020, karpukhin2020} được xem là giải pháp nền tảng nhằm khắc phục ảo giác. Bằng cách ràng buộc câu trả lời vào các đoạn văn bản tài liệu hướng dẫn điều trị đã kiểm chứng, hệ thống có thể cập nhật tri thức động và cung cấp trích dẫn nguồn cho người dùng. Mặc dù vậy, RAG truyền thống phụ thuộc mù quáng vào độ tương đồng cosine bề mặt, dễ kéo về các đoạn văn bản rác (\emph{noisy snippets}) và không nắm bắt được quan hệ cấu trúc giải phẫu.
     \item \textbf{Kiến trúc RAG đa tác nhân kết hợp Đồ thị tri thức và Lượng giá bất định (Modular Graph-guided \& Uncertainty-aware RAG):} Thế hệ nghiên cứu mới nhất (2024--2026) tích hợp đồ thị tri thức y sinh (Ontology Graph), cơ chế kiểm chứng chuỗi suy luận cấp bước (Process Reward Models) và lượng giá độ bất định lâm sàng (Uncertainty Quantification) để chủ động kiểm soát rủi ro và từ chối trả lời (\emph{Selective Abstention}) khi dữ liệu ca bệnh không đủ tin cậy \cite{knowing_when_abstain_2026, knowguard2024, dong2025discuss}.
 \end{enumerate}
@@ -29,7 +29,7 @@ Lịch sử phát triển của các hệ thống hỏi--đáp y khoa và hỗ t
 Mô hình ngôn ngữ lớn đóng vai trò là "bộ não suy luận" (\emph{Reasoning Engine}), tiếp nhận các chuỗi văn bản lâm sàng phức tạp, bóc tách thực thể và sinh phản hồi có cấu trúc. Bức tranh toàn cảnh về mô hình nền tảng trong y tế hiện nay được chia thành ba nhánh chính:
 
 \subsubsection{Nhóm 1: Mô hình thương mại quy mô lớn (Proprietary Large Models)}
-Điển hình là GPT-4 / GPT-4o (OpenAI) \cite{achiam2023gpt4} và Med-PaLM 2 (Google DeepMind) \cite{singhal2023towards}. Med-PaLM 2 là mô hình đầu tiên đạt độ chính xác tương đương chuyên gia y tế trên bộ dữ liệu MedQA USMLE ($>86\%$). Mặc dù có năng lực lập luận vượt trội, nhóm mô hình này gặp phải ba rào cản mang tính sống còn khi triển khai trong bệnh viện:
+Điển hình là GPT-4 / GPT-4o (OpenAI) \cite{achiam2023gpt4} và Med-PaLM 2 (Google DeepMind) \cite{singhal2025medpalm2}. Med-PaLM 2 là mô hình đầu tiên đạt độ chính xác tương đương chuyên gia y tế trên bộ dữ liệu MedQA USMLE ($>86\%$). Mặc dù có năng lực lập luận vượt trội, nhóm mô hình này gặp phải ba rào cản mang tính sống còn khi triển khai trong bệnh viện:
 \begin{itemize}
     \item \emph{Nguy cơ rò rỉ dữ liệu và vi phạm quyền riêng tư:} Bệnh viện bắt buộc phải gửi dữ liệu hồ sơ bệnh nhân lên máy chủ đám mây bên thứ ba, vi phạm nghiêm trọng các quy định bảo vệ dữ liệu y tế (HIPAA/GDPR).
     \item \emph{Chi phí vận hành khổng lồ:} Việc duy trì các cuộc gọi API liên tục cho các hệ thống CDSS theo thời gian thực tạo gánh nặng tài chính rất lớn.
@@ -40,7 +40,7 @@ Mô hình ngôn ngữ lớn đóng vai trò là "bộ não suy luận" (\emph{Re
 Để giải quyết bài toán mã nguồn mở, cộng đồng nghiên cứu đã phát triển các LLM chuyên biệt thông qua quá trình huấn luyện tiếp tục (\emph{Continual Pre-training}) trên kho văn bản y sinh:
 \begin{itemize}
     \item \textbf{BioGPT (Microsoft, 2022)} \cite{luo2022biogpt}: Dựa trên kiến trúc GPT-2, được tiền huấn luyện trên 15 triệu tóm tắt bài báo y sinh PubMed, chuyên sâu cho việc khai phá quan hệ y sinh và hoàn thiện câu y khoa. Hạn chế là kiến trúc cũ, kích thước nhỏ (347M) nên khả năng suy luận logic lâm sàng phức tạp còn hạn chế.
-    \item \textbf{PMC-LLaMA (Wu et al., 2023)} \cite{wu2023pmc}: Huấn luyện thích ứng từ LLaMA trên tập ngữ liệu gồm 4.8 triệu bài báo toàn văn từ PubMed Central và các sách giáo khoa y tế. Mô hình thể hiện sự cải thiện rõ rệt về vốn từ vựng chuyên ngành.
+    \item \textbf{PMC-LLaMA (Wu et al., 2023)} \cite{wu2024pmcllama}: Huấn luyện thích ứng từ LLaMA trên tập ngữ liệu gồm 4.8 triệu bài báo toàn văn từ PubMed Central và các sách giáo khoa y tế. Mô hình thể hiện sự cải thiện rõ rệt về vốn từ vựng chuyên ngành.
     \item \textbf{Meditron-70B (EPFL, 2023)} \cite{chen2023meditron}: Được huấn luyện trên tập ngữ liệu GAP-Replay gồm tài liệu PubMed và các phác đồ điều trị lâm sàng quốc tế. Đạt hiệu năng rất cao trong số các mô hình nguồn mở nhưng đòi hỏi hạ tầng phần cứng đồ sộ ($\ge 2$ GPU A100 80GB) để vận hành suy luận.
     \item \textbf{BioMistral (Labrak et al., 2024)} \cite{labrak2024biomistral}: Tinh chỉnh nền tảng Mistral-7B trên dữ liệu y sinh mở, đạt hiệu năng ấn tượng trên các benchmark y tế đa ngôn ngữ và có kích thước gọn nhẹ.
     \item \textbf{HuatuoGPT-II (Chen et al., 2023)} \cite{chen2023huatuogpt}: Áp dụng cơ chế huấn luyện One-stage thống nhất giữa văn bản y văn và hội thoại bác sĩ--bệnh nhân, tối ưu hóa năng lực trao đổi thông tin lâm sàng tự nhiên.
@@ -72,11 +72,11 @@ Bảng~\ref{tab:comparison_llm} đối chuẩn toàn diện các mô hình ngôn
 \hline
 \textbf{Mô hình} & \textbf{Kiến trúc} & \textbf{Schema} & \textbf{Bất định} & \textbf{Bệnh Xương?} & \textbf{On-premise} & \textbf{Hạn chế cốt lõi} \\
 \hline
-\textbf{Med-PaLM 2} \cite{singhal2023towards} & PaLM (540B) & Tốt & \ding{55} & \ding{55} (Đa khoa) & \ding{55} (Cloud) & Rủi ro bảo mật dữ liệu y tế, phí API cao. \\
+\textbf{Med-PaLM 2} \cite{singhal2025medpalm2} & PaLM (540B) & Tốt & \ding{55} & \ding{55} (Đa khoa) & \ding{55} (Cloud) & Rủi ro bảo mật dữ liệu y tế, phí API cao. \\
 \hline
 \textbf{BioGPT} \cite{luo2022biogpt} & GPT-2 (347M) & Kém & \ding{55} & \ding{55} (PubMed) & \textbf{\ding{51}} (Rất nhẹ) & Nhỏ, không suy luận được ca bệnh phức tạp. \\
 \hline
-\textbf{PMC-LLaMA} \cite{wu2023pmc} & LLaMA-1 (7B) & TB & \ding{55} & \ding{55} (Y văn) & \textbf{\ding{51}} (1 GPU) & Dữ liệu phẳng, thiếu phác đồ điều trị chuẩn. \\
+\textbf{PMC-LLaMA} \cite{wu2024pmcllama} & LLaMA-1 (7B) & TB & \ding{55} & \ding{55} (Y văn) & \textbf{\ding{51}} (1 GPU) & Dữ liệu phẳng, thiếu phác đồ điều trị chuẩn. \\
 \hline
 \textbf{Meditron-70B} \cite{chen2023meditron} & LLaMA-2 (70B) & Tốt & \ding{55} & \ding{55} (Đa khoa) & \ding{55} ($\ge$2 A100) & Quá nặng, khó triển khai tại bệnh viện tỉnh. \\
 \hline
@@ -179,11 +179,11 @@ Từ Bảng~\ref{tab:comparison_ontology}, các hạn chế cốt tử được 
 \subsection{Khảo sát các Kỹ thuật Truy xuất và Hợp nhất Tri thức Y khoa}
 Truy xuất thông tin trong y tế không thể dựa trên việc tìm kiếm phẳng thông thường do câu hỏi của bác sĩ luôn gắn liền với bối cảnh bệnh nhân đa chiều. Các công trình tiêu biểu bao gồm:
 \begin{enumerate}
-    \item \textbf{Truy xuất lai văn bản thưa và đặc (BM25 \& MedCPT):} BM25 \cite{robertson2009} làm rất tốt nhiệm vụ bắt chính xác từ khóa danh pháp y tế hiếm, trong khi MedCPT \cite{jin2023medcpt} (mô hình nhúng chuyên dụng được huấn luyện trên hàng tỷ lượt tìm kiếm PubMed) nắm bắt sự tương đồng ngữ nghĩa sâu. Công trình MedRAG (ACL 2024) \cite{xiong2024medrag} chứng minh việc hợp nhất xếp hạng đối ứng (Reciprocal Rank Fusion -- RRF) giữa BM25 và MedCPT giúp tăng độ chính xác vượt bậc so với các bộ truy xuất đơn lẻ.
+    \item \textbf{Truy xuất lai văn bản thưa và đặc (BM25 \& MedCPT):} BM25 \cite{robertson2009bm25} làm rất tốt nhiệm vụ bắt chính xác từ khóa danh pháp y tế hiếm, trong khi MedCPT \cite{jin2023medcpt} (mô hình nhúng chuyên dụng được huấn luyện trên hàng tỷ lượt tìm kiếm PubMed) nắm bắt sự tương đồng ngữ nghĩa sâu. Công trình MedRAG (ACL 2024) \cite{xiong2024mirage} chứng minh việc hợp nhất xếp hạng đối ứng (Reciprocal Rank Fusion -- RRF) giữa BM25 và MedCPT giúp tăng độ chính xác vượt bậc so với các bộ truy xuất đơn lẻ.
     \item \textbf{Cấu trúc hóa ngữ cảnh lâm sàng (CLI-RAG, 2025) \cite{clirag2024}:} Đề xuất phân đoạn ngữ cảnh theo các trường cấu trúc của bệnh án điện tử. Tuy nhiên, CLI-RAG chỉ tìm kiếm văn bản đơn hướng, chưa bóc tách truy vấn thành các khía cạnh chuyên sâu.
     \item \textbf{Thảo luận đa tác nhân tiền truy xuất (Discuss-RAG, 2025) \cite{dong2025discuss}:} Công trình chỉ ra khiếm khuyết chết người của các hệ thống RAG hiện tại: việc chỉ dùng cosine similarity giữa câu hỏi gốc và kho dữ liệu sẽ kéo về hàng loạt đoạn văn bản rác gây hiểu lầm (\emph{misleading snippets}). Tác giả đề xuất mô hình Đa tác nhân (Medical Team) thảo luận đa vòng để hiểu sâu bản chất câu hỏi và bóc tách các khía cạnh y khoa trước khi kích hoạt bộ truy xuất.
     \item \textbf{Truy xuất phân cấp dựa trên đồ thị (GraphRAG, 2024) \cite{edge2024graphrag}:} Công trình của Microsoft chứng minh truy xuất dựa trên cấu trúc cộng đồng của đồ thị tri thức giúp mô hình trả lời các câu hỏi tổng hợp và liên kết thực thể tốt hơn hẳn RAG văn bản truyền thống.
-    \item \textbf{Hợp nhất văn bản lâm sàng đa nguồn (Heterogeneous Clinical Text Fusion):} Nghiên cứu tổng quan trên tạp chí \emph{Information Fusion} (2024) \cite{fusion_review_2024} và GatorTron \cite{yang2022gatortron} khẳng định việc xử lý dữ liệu bảng xét nghiệm ($\mathcal{L}$), văn bản tường trình hình ảnh ($\mathcal{M}_{\mathrm{img}}$) và ghi chép khám ($\mathcal{M}_{\mathrm{clin}}$) không phải là bài toán xử lý ảnh (Multimodal Vision), mà là bài toán \textbf{Hợp nhất dữ liệu văn bản không đồng nhất}. Cần có cơ chế hợp nhất sớm cấp biểu diễn (Early Context Fusion) và hợp nhất muộn cấp xếp hạng (Late Multi-score Fusion).
+    \item \textbf{Hợp nhất văn bản lâm sàng đa nguồn (Heterogeneous Clinical Text Fusion):} Nghiên cứu tổng quan trên tạp chí \emph{Information Fusion} (2024) \cite{fusion_review_2025} và GatorTron \cite{yang2022gatortron} khẳng định việc xử lý dữ liệu bảng xét nghiệm ($\mathcal{L}$), văn bản tường trình hình ảnh ($\mathcal{M}_{\mathrm{img}}$) và ghi chép khám ($\mathcal{M}_{\mathrm{clin}}$) không phải là bài toán xử lý ảnh (Multimodal Vision), mà là bài toán \textbf{Hợp nhất dữ liệu văn bản không đồng nhất}. Cần có cơ chế hợp nhất sớm cấp biểu diễn (Early Context Fusion) và hợp nhất muộn cấp xếp hạng (Late Multi-score Fusion).
 \end{enumerate}
 
 \clearpage
@@ -201,7 +201,7 @@ Bảng~\ref{tab:comparison_rag} so sánh các hệ thống RAG theo các tiêu c
 \hline
 \textbf{Phương pháp} & \textbf{Cơ chế Truy xuất} & \textbf{Khía cạnh truy vấn?} & \textbf{Cơ chế Hợp nhất} & \textbf{Bệnh Xương?} & \textbf{Xác minh Bằng chứng} \\
 \hline
-\textbf{MedRAG (2024)} \cite{xiong2024medrag} & MedCPT + BM25 & \ding{55} (Nhúng phẳng) & Late Rank Fusion (RRF) & \ding{55} (USMLE) & \ding{55} (Nạp top-$k$ snippets) \\
+\textbf{MedRAG (2024)} \cite{xiong2024mirage} & MedCPT + BM25 & \ding{55} (Nhúng phẳng) & Late Rank Fusion (RRF) & \ding{55} (USMLE) & \ding{55} (Nạp top-$k$ snippets) \\
 \hline
 \textbf{GraphRAG (2024)} \cite{edge2024graphrag} & Tóm tắt phân cấp cộng đồng & \ding{55} (Truy vấn tự do) & Hợp nhất nút đồ thị & \ding{55} (Tổng quát) & \ding{55} (Tổng hợp toàn cục) \\
 \hline
@@ -245,7 +245,7 @@ Từ Bảng~\ref{tab:comparison_rag}, ba khoảng trống nghiên cứu then ch�
 \subsection{Khảo sát các Kỹ thuật XAI Văn bản và Lượng giá Bất định Lâm sàng}
 Một yêu cầu mang tính sống còn khi đưa AI vào hỗ trợ bác sĩ là tính minh bạch giải thích (Explainability) và khả năng nhận biết giới hạn hiểu biết của mô hình (Uncertainty Quantification):
 \begin{enumerate}
-    \item \textbf{Giải thích văn bản bằng Quy kết nguồn dẫn chứng (Attributed Citation / Verifiable Generation):} Các nghiên cứu tổng quan mới nhất trên EMNLP (2024--2025) như VTG \cite{sun2024vtg}, A$^3$ \cite{alignment_attributed_2024} và Survey về Attributed Generation \cite{attribution_survey_2025} khẳng định: XAI trong các hệ thống văn bản lâm sàng chính là **khả năng quy kết nguồn gốc (Attribution)**. Từng câu khẳng định điều trị sinh ra phải gắn kèm trích dẫn đoạn tài liệu hướng dẫn gốc để bác sĩ kiểm chứng.
+    \item \textbf{Giải thích văn bản bằng Quy kết nguồn dẫn chứng (Attributed Citation / Verifiable Generation):} Các công trình về quy kết nguồn như VTG \cite{sun2024vtg} và khảo sát về Attributed Generation \cite{attribution_survey_2026} nhấn mạnh vai trò của việc gắn từng nhận định với nguồn bằng chứng để bác sĩ kiểm chứng. Từng câu khẳng định điều trị sinh ra phải gắn kèm trích dẫn đoạn tài liệu hướng dẫn gốc để bác sĩ kiểm chứng.
     \item \textbf{Giải thích dựa trên cơ chế nội tại mô hình (MIRAGE, EMNLP 2024) \cite{qi2024mirage}:} Công trình chỉ ra rằng việc tự sinh trích dẫn của LLM thường không trung thực. Tác giả đề xuất khai thác gradient và ma trận chú ý nội tại (\emph{model internals}) để xác định chính xác từ ngữ lâm sàng nào thực sự chịu sự chi phối của tài liệu tham khảo.
     \item \textbf{Thẩm định bước suy luận y khoa (Med-PRM, 2025) \cite{medprm2024}:} Thay vì coi toàn bộ quá trình lập luận là hộp đen, Med-PRM sử dụng mô hình chấm điểm tiến trình để thẩm định tính chuẩn xác của từng bước suy luận so với phác đồ điều trị chính thống.
     \item \textbf{Lượng giá độ bất định và Từ chối trả lời an toàn (Selective Abstention):}
@@ -271,7 +271,7 @@ Bảng~\ref{tab:comparison_xai} đối chuẩn các giải pháp theo các tiêu
 \hline
 \textbf{Phương pháp} & \textbf{Cơ chế XAI} & \textbf{Độ đo Uncertainty} & \textbf{Phân định Hallucination?} & \textbf{Không gian Quyết định ($\Delta$)} \\
 \hline
-\textbf{Liévin et al. (2023)} \cite{lievin2023can} & CoT suy diễn & \ding{55} (Softmax) & \ding{55} & 1 Nhánh: Trả lời ép buộc \\
+\textbf{Liévin et al. (2024)} \cite{lievin2024can} & CoT suy diễn & \ding{55} (Softmax) & \ding{55} & 1 Nhánh: Trả lời ép buộc \\
 \hline
 \textbf{Med-PRM (2025)} \cite{medprm2024} & Thưởng tiến trình (PRM) & Điểm thưởng PRM & \ding{55} & Xếp hạng chuỗi suy luận \\
 \hline
@@ -333,7 +333,7 @@ Bảng~\ref{tab:master_comparison} tổng hợp sự đối đầu trực diện
 \hline
 \textbf{RAG Gốc \cite{lewis2020}} & BART / DPR & Đoạn văn bản phẳng & \ding{55} & \ding{55} & Ảo giác cao, mất liên kết giải phẫu. \\
 \hline
-\textbf{MedRAG \cite{xiong2024medrag}} & GPT-3.5 /\allowbreak MedCPT & Sách giáo khoa & \ding{55} & \ding{55} & Thiếu cấu trúc đồ thị, không có cơ chế từ chối an toàn. \\
+\textbf{MedRAG \cite{xiong2024mirage}} & GPT-3.5 /\allowbreak MedCPT & Sách giáo khoa & \ding{55} & \ding{55} & Thiếu cấu trúc đồ thị, không có cơ chế từ chối an toàn. \\
 \hline
 \textbf{Dao \& Ly \cite{dao2025ontology}} & Hệ luật OWL/\allowbreak SWRL & Bản thể học xương & \textbf{\ding{51}} (Hệ luật) & \ding{55} & Cứng nhắc, không xử lý được ngôn ngữ tự nhiên bệnh án. \\
 \hline

@@ -1,0 +1,337 @@
+\section{Khả năng giải thích và độ bất định}
+
+\subsection{Phạm vi và tiêu chí khảo sát}
+Trong bài toán hỏi đáp y khoa (Medical QA) sử dụng mô hình ngôn ngữ lớn, đồ thị tri thức (Knowledge Graph -- KG) và cơ chế truy xuất tăng cường sinh, độ tin cậy của câu trả lời phụ thuộc vào chất lượng tri thức, bằng chứng truy xuất và khả năng suy luận của mô hình. Do đó, hai hướng nghiên cứu là khả năng giải thích (Explainable Artificial Intelligence -- XAI) và định lượng độ bất định (Uncertainty Quantification -- UQ), nhằm làm rõ cơ sở hình thành câu trả lời, đánh giá độ tin cậy và hỗ trợ hệ thống xử lý các trường hợp chưa đủ thông tin để kết luận.
+
+Phạm vi khảo sát được tổ chức thành hai hướng chính:
+
+\begin{itemize}
+\item \textbf{XAI:} Tập trung vào khả năng truy vết bằng chứng và đánh giá đóng góp của các thành phần trung gian đối với câu trả lời, gồm giải thích ở mức bằng chứng và đánh giá quá trình suy luận.
+\item \textbf{UQ:} Tập trung vào việc nhận diện và định lượng bất định trong quy trình hỏi đáp y khoa, gồm bất định trong suy luận  đồ thị tri thức, truy xuất và sinh câu trả lời RAG--LLM, đầu ra LLM và hiệu chuẩn phục vụ ra quyết định.
+\end{itemize}
+
+\textbf{a) Khả năng giải thích (XAI)}
+
+Đối với XAI, tiêu chí khảo sát tập trung vào khả năng xác định nguồn thông tin và đánh giá mức độ đóng góp của bằng chứng đối với câu trả lời. Đây là yêu cầu quan trọng trong lĩnh vực y tế, nơi các nhận định cần có cơ sở để kiểm tra và đối chiếu.
+
+\begin{itemize}
+\item \textbf{VTG} \cite{sun2024vtg, attribution_survey_2026}: Liên kết nhận định trong câu trả lời với nguồn bằng chứng tương ứng.
+\item \textbf{MIRAGE} \cite{qi2024mirage}: Sử dụng gradient và attention để phân tích ảnh hưởng của bằng chứng truy xuất đến đầu ra LLM.
+\item \textbf{Med-PRM} \cite{medprm2024}: Sử dụng mô hình đánh giá quá trình suy luận (Process Reward Model) để đánh giá các bước suy luận trung gian dựa trên đối chiếu với tài liệu hướng dẫn điều trị, qua đó hỗ trợ nhận diện những bước lập luận chưa hợp lý.
+\end{itemize}
+
+Mức độ ảnh hưởng của tài liệu không đồng nghĩa với tính chính xác hoặc phù hợp về mặt lâm sàng của tài liệu đó. Tương tự, đánh giá chất lượng suy luận không đồng nghĩa với việc cung cấp lời giải thích có thể kiểm chứng cho từng kết luận.
+
+Nhìn chung, XAI hỗ trợ truy vết bằng chứng và đánh giá quá trình suy luận, nhưng chưa đủ để bảo đảm tính đúng đắn của câu trả lời. Đối với hệ thống LLM kết hợp KG, cần xem xét đồng thời mối liên hệ giữa câu trả lời, bằng chứng truy xuất và tri thức được sử dụng.
+
+\textbf{b) Định lượng độ bất định (UQ)}
+
+UQ tập trung vào việc xác định mức độ bất định và đánh giá liệu câu trả lời có đủ cơ sở để được đưa ra hay không. Trong hệ thống hỏi đáp y khoa kết hợp KG, RAG và LLM, bất định có thể phát sinh từ tri thức đầu vào, quá trình truy xuất, sự tương tác giữa bằng chứng và mô hình sinh, hoặc chính đầu ra của LLM.
+
+Trong phạm vi khảo sát, các nghiên cứu UQ được chia thành bốn nhóm theo vị trí phát sinh hoặc cách xử lý bất định.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Bất định trong tri thức và suy luận trên KG.}
+
+Nhóm này tập trung vào bất định phát sinh từ tri thức có cấu trúc và quá trình suy luận trên KG. Tri thức y khoa có thể thiếu thông tin hoặc chứa các quan hệ không chắc chắn, ảnh hưởng đến kết quả suy luận.
+
+\begin{itemize}
+\item \textbf{UAG} \cite{ni2025uag}: Kết hợp conformal prediction và Learn Then Test (LTT) để kiểm soát sai số và độ bao phủ của tập đáp án trong suy luận nhiều bước trên KG. Bộ \emph{Candidate Retriever} chọn đường đi và nút ứng viên; \emph{Candidate Evaluator} dùng các đường đi này để định hướng câu trả lời do LLM sinh, rồi hiệu chỉnh tập đáp án cuối. Thử nghiệm trên WebQSP và CWQ (các benchmark KGQA tổng quát), nên đây là tham chiếu cho bất định trong suy luận KG, chưa phải bằng chứng thực nghiệm trên hỏi đáp y khoa. Phương pháp kiểm soát tập đáp án, không đánh giá độ đúng của từng bộ ba tri thức trong KG.
+\end{itemize}
+
+\item \textbf{Bất định trong quá trình truy xuất và sinh câu trả lời (RAG--LLM).}
+
+Trong RAG, LLM sử dụng tài liệu truy xuất làm bằng chứng để tạo câu trả lời. Bất định có thể phát sinh khi tài liệu thiếu liên quan, không đầy đủ hoặc mâu thuẫn, cũng như khi LLM diễn giải và sử dụng các bằng chứng này.
+
+\begin{itemize}
+\item \textbf{Kiểm tra theo bộ tiêu chí bắt buộc (Soudani et al.)} \cite{soudani2025raguncertainty}: Đặt ra một bộ nguyên tắc nền tảng mà một thước đo độ bất định trong RAG phải đáp ứng (ví dụ: khi bằng chứng rõ ràng và nhất quán thì độ bất định không được tăng cao). Kết quả cho thấy các phương pháp hiện có chưa thỏa mãn đồng thời mọi nguyên tắc, từ đó đề xuất hướng hiệu chuẩn để điểm bất định phản ánh sát hơn tính đúng/sai của câu trả lời.
+\item \textbf{URGen} \cite{hoi2026urgen}: Kết hợp truy xuất thích ứng với định lượng bất định trong hỏi đáp y khoa. Phương pháp sử dụng tín hiệu bất định để điều chỉnh truy xuất và hỗ trợ từ chối trả lời khi cần thiết, qua đó kết nối việc thu thập bằng chứng với kiểm soát độ tin cậy của đầu ra LLM.
+\end{itemize}
+
+Hai nghiên cứu trên lần lượt tiếp cận vấn đề UQ trong RAG từ góc độ đánh giá phương pháp và triển khai cơ chế truy xuất thích ứng. Tuy nhiên, việc kết hợp độ tin cậy của tri thức KG, chất lượng bằng chứng và khả năng sử dụng bằng chứng của LLM vẫn cần được nghiên cứu thêm.
+
+\item \textbf{Bất định trong đầu ra của LLM.}
+
+Nhóm này tập trung ước lượng bất định dựa trên các tín hiệu trong quá trình sinh câu trả lời, như xác suất token, mức độ tự tin và tính nhất quán giữa nhiều lần lấy mẫu.
+
+\begin{itemize}
+\item \textbf{Semantic Entropy} \cite{farquhar2024semantic_entropy}: Nhóm các câu trả lời được sinh ra theo mức độ tương đương về ngữ nghĩa, sau đó tính entropy trên các nhóm này để phản ánh bất định ở cấp độ ngữ nghĩa thay vì từng token.
+\item \textbf{Tín hiệu ước lượng bất định} \cite{savage2025uncertaintyproxies}: Khảo sát ba dấu hiệu gián tiếp để đoán mức độ chắc chắn của LLM trong chẩn đoán và điều trị, gồm: độ tự tin mô hình tự báo, xác suất token và sự thống nhất giữa nhiều lần trả lời. Nghiên cứu chỉ ra rằng phân biệt được câu đúng--sai chưa đồng nghĩa với việc con số tự tin của mô hình đáng tin cậy.
+\end{itemize}
+
+Các phương pháp này cung cấp tín hiệu đánh giá bất định của LLM, nhưng sự nhất quán giữa nhiều câu trả lời không bảo đảm tính chính xác. Do đó, cần xem xét độ bất định của đầu ra cùng với chất lượng bằng chứng và tri thức được sử dụng.
+
+\item \textbf{Hiệu chuẩn bất định và hỗ trợ ra quyết định.}
+
+Sau khi bất định được ước lượng, hệ thống cần sử dụng các tín hiệu này để lựa chọn hành động phù hợp. Trong bối cảnh y tế, hệ thống có thể yêu cầu bổ sung thông tin, truy xuất thêm bằng chứng hoặc từ chối trả lời khi chưa đủ cơ sở kết luận.
+
+\begin{itemize}
+\item \textbf{Knowing When to Abstain} \cite{knowing_when_abstain_2026}: Khảo sát khả năng từ chối trả lời của LLM y khoa trong các tình huống bất định lâm sàng, cho thấy độ chính xác cao không đồng nghĩa với khả năng nhận diện tốt những trường hợp cần từ chối.
+\item \textbf{KnowGuard} \cite{knowguard2024}: Đề xuất cơ chế \emph{investigate-before-abstain} cho suy luận lâm sàng nhiều lượt. Thay vì từ chối ngay khi thiếu thông tin, hệ thống mở rộng KG và truy xuất bổ sung bằng chứng trước khi quyết định trả lời hoặc từ chối.
+\end{itemize}
+
+Cần phân biệt rằng các phương pháp trong nhóm này chủ yếu sử dụng tín hiệu bất định đã ước lượng để hỗ trợ ra quyết định, thay vì trực tiếp đo lường bất định.
+\end{enumerate}
+
+\noindent\textbf{Tổng kết phạm vi khảo sát.} XAI hỗ trợ truy vết bằng chứng và đánh giá quá trình suy luận, trong khi UQ tập trung định lượng bất định và hỗ trợ lựa chọn hành động phù hợp. Mặc dù đã có nghiên cứu kết hợp UQ với RAG--LLM trong Medical QA, việc tích hợp độ tin cậy của KG, bằng chứng truy xuất và đầu ra LLM trong cùng một quy trình vẫn là vấn đề cần tiếp tục nghiên cứu.
+
+\subsection{Kết quả đã công bố về lượng giá độ bất định}
+Bảng~\ref{tab:uq_detailed_comparison} tổng hợp kết quả thực nghiệm của các kỹ thuật lượng giá độ bất định (UQ) được đánh giá trong Mind the Gap \cite{mind_the_gap_2026} và Spanish MIR \cite{spanish_mir_2026}.
+
+\begin{table}[H]
+\begin{singlespace}
+\centering
+\fontsize{7.5pt}{9.2pt}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.4cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Mô hình} & \textbf{Phương pháp UQ} & \textbf{Số lần sinh} & \textbf{AUROC} & \textbf{ECE} & \textbf{Nhận xét} \\
+\hline
+DeepSeek-R1-70B (distill) & Semantic Entropy & $N=10$ & $\mathbf{0.837}$ & $0.051$ & Phân biệt đúng/sai tốt nhất, chi phí gấp 10 lần \cite{mind_the_gap_2026} \\
+\hline
+DeepSeek-R1-70B (distill) & G-NLL & $N=1$ & $0.686$ & $0.097$ & Tính sau giải mã tham lam, chi phí thấp \cite{mind_the_gap_2026} \\
+\hline
+DeepSeek-R1-70B (distill) & Avg Token Logprob & $N=1$ & $0.661$ & $0.168$ & Dễ nhiễu bởi các từ nối \cite{mind_the_gap_2026} \\
+\hline
+DeepSeek-R1-70B (distill) & Behavioral Features & $N=1$ & $0.793$ & $\mathbf{0.014}$ & Đặc trưng hành vi suy luận, dùng được thời gian thực \cite{mind_the_gap_2026} \\
+\hline
+DeepSeek-R1-70B (distill) & Conformal Prediction & $N=1$ & -- & -- & Độ phủ $93.8\%$ (mục tiêu $90\%$), kích thước tập dự đoán trung bình $1.18$ \cite{mind_the_gap_2026} \\
+\hline
+Qwen3-14B & Option Probability & $N=1$ & $0.790$ & $0.221$ & Độ tự tin $0.972$ so với độ chính xác $0.752$ \cite{spanish_mir_2026} \\
+\hline
+Qwen3-8B & Option Probability & $N=1$ & $0.748$ & $0.297$ & Độ tự tin $0.913$ so với độ chính xác $0.616$ \cite{spanish_mir_2026} \\
+\hline
+MedGemma-27B & Option Probability & $N=1$ & $0.797$ & $0.211$ & Độ tự tin $0.946$ so với độ chính xác $0.735$ \cite{spanish_mir_2026} \\
+\hline
+\end{tabularx}
+\caption{Kết quả thực nghiệm các phương pháp lượng giá độ bất định trong y khoa}
+\label{tab:uq_detailed_comparison}
+\end{singlespace}
+\end{table}
+
+Về giải thích, OrthoPilot \cite{orthopilot_2026} cho thấy vết suy luận ReAct kèm lời gọi công cụ cho phép bác sĩ đối chiếu trực tiếp với dữ liệu gốc. Ngược lại, chuỗi suy luận tự sinh không đáng tin làm giải thích: $13$--$38\%$ câu trả lời đúng đi kèm lập luận không hợp lệ \cite{spanish_mir_2026}, và đánh giá bằng LLM-as-a-judge có thể bị thiên lệch. Do đó, giải thích cần dựa trên trích dẫn cấp câu vào tài liệu đã kiểm duyệt.
+
+\subsection{So sánh các cơ chế}
+
+Trong bài toán hỏi đáp bệnh lý xương dựa trên \emph{ontology-based Graph RAG} và LLM, độ bất định đến từ hai phía: (1)~bằng chứng truy xuất ($u_{\mathrm{RAG}}$, gồm cả tri thức đồ thị KG/ontology lẫn tài liệu văn bản) và (2)~quá trình sinh câu trả lời của mô hình ($u_{\mathrm{LLM}}$). Bảng~\ref{tab:xai_uq_compare} đối chiếu các công trình đã khảo sát theo cơ chế chính, nguồn bất định, cách giải thích, đầu ra quyết định và hạn chế cốt lõi khi áp dụng lâm sàng.
+
+\begin{table}[H]
+\begin{singlespace}
+\centering
+\fontsize{7.3pt}{9.1pt}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{1.55cm}|>{\raggedright\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Công trình} & \textbf{KG / Ontology} & \textbf{Văn bản (RAG)} & \textbf{Nguồn UQ} & \textbf{XAI: giải thích bằng} & \textbf{Quyết định} & \textbf{Hạn chế nội tại} \\
+\hline
+\multicolumn{7}{|l|}{\textbf{Bất định từ bằng chứng truy xuất}} \\
+\hline
+Tiên đề UQ trong RAG \cite{soudani2025raguncertainty} & -- & Tài liệu truy xuất & $u_{\mathrm{RAG}} + u_{\mathrm{LLM}}$ (hiệu chuẩn) & -- & Điểm hiệu chuẩn & Chỉ hiệu chỉnh điểm, chưa chặn rủi ro \\
+\hline
+URGen \cite{hoi2026urgen} & -- & Truy xuất thích ứng & $u_{\mathrm{RAG}} + u_{\mathrm{LLM}}$ (entropy) & -- & Trả lời / Từ chối & Dễ từ chối nhầm ca thiếu dữ kiện; lặp sinh tốn kém \\
+\hline
+\multicolumn{7}{|l|}{\textbf{Bất định từ đầu ra LLM}} \\
+\hline
+Semantic Entropy \cite{farquhar2024semantic_entropy} & -- & -- & $u_{\mathrm{LLM}}$ (cụm ngữ nghĩa) & -- & Điểm bất định & Tốn chi phí lấy mẫu; nhất quán chưa chắc đúng \\
+\hline
+Uncertainty proxies \cite{savage2025uncertaintyproxies} & -- & -- & $u_{\mathrm{LLM}}$ (xác suất, nhất quán) & -- & So sánh tín hiệu & Phân biệt tốt nhưng vẫn tự tin sai \\
+\hline
+\multicolumn{7}{|l|}{\textbf{Cổng quyết định và kiểm soát độ bao phủ}} \\
+\hline
+UAG \cite{ni2025uag} & Duyệt KG & -- & $u_{\mathrm{KG}}$ (conformal trên đường đi/nút ứng viên) & Đường đi KG & Tập đáp án & Không đánh giá độ đúng của từng bộ ba tri thức; thử nghiệm trên KGQA tổng quát \\
+\hline
+Knowing When to Abstain \cite{knowing_when_abstain_2026} & -- & -- & $u_{\mathrm{LLM}}$ (nhiễu, conformal) & -- & Trả lời / Từ chối & Từ chối nhị phân cứng, không hỏi thêm \\
+\hline
+KnowGuard \cite{knowguard2024} & Mở rộng KG & Truy xuất bổ sung & -- (LLM tự quyết) & Đường đi KG & Trả lời / Hỏi thêm & LLM tự quyết, thiếu ngưỡng tin cậy hiệu chuẩn \\
+\hline
+\multicolumn{7}{|l|}{\textbf{Giải thích và kiểm chứng (XAI)}} \\
+\hline
+VTG \cite{sun2024vtg, attribution_survey_2026} & -- & Tài liệu nguồn & -- & Trích dẫn nhận định & Trả lời có nguồn & Đúng nguồn chưa chắc hợp bối cảnh bệnh nhân \\
+\hline
+MIRAGE \cite{qi2024mirage} & -- & Ngữ cảnh đối chiếu & -- & Gradient saliency & Trích dẫn câu & Ảnh hưởng token khác tính đúng lâm sàng \\
+\hline
+Med-PRM \cite{medprm2024} & -- & Guideline đối chiếu & Điểm PRM (chưa hiệu chuẩn) & Chấm bước lập luận & Điểm từng bước & Chưa là xác suất tin cậy hay lời giải thích \\
+\hline
+\end{tabularx}
+\caption{So sánh và đánh giá các cơ chế XAI/UQ theo phạm vi hỏi đáp bệnh lý xương dựa trên ontology-based Graph RAG và LLM. Trong đó $u_{\mathrm{KG}}$ là bất định khi duyệt KG và tạo tập ứng viên, $u_{\mathrm{RAG}}$ là bất định từ bằng chứng văn bản truy xuất, còn $u_{\mathrm{LLM}}$ là bất định từ đầu ra mô hình. Ký hiệu ``--'': không phải trọng tâm của phương pháp.}
+\label{tab:xai_uq_compare}
+\end{singlespace}
+\end{table}
+
+Từ Bảng~\ref{tab:xai_uq_compare}, có thể rút ra ba nhận xét chính:
+
+\begin{itemize}
+\item \textbf{Chưa kết hợp đủ bằng chứng có cấu trúc--văn bản với UQ hai phía ($u_{\mathrm{RAG}} + u_{\mathrm{LLM}}$):} Tiên đề UQ trong RAG và URGen chỉ chạy trên văn bản phẳng; UAG kiểm soát độ bao phủ trên KG nhưng không xét văn bản tự do và $u_{\mathrm{LLM}}$.
+\item \textbf{Giải thích và độ tin cậy còn tách rời:} VTG hay MIRAGE giúp truy vết nguồn nhưng không xét mức phù hợp trên ca bệnh; ngược lại, các phương pháp đo UQ không lý giải căn cứ gây bất định.
+\item \textbf{Quyết định an toàn thiếu bảo chứng định lượng:} Đa số dừng ở điểm số hoặc hành động nhị phân \emph{Trả lời / Từ chối}. KnowGuard có nhánh hỏi thêm nhưng vẫn phụ thuộc LLM tự quyết định thay vì dùng điểm bất định đã hiệu chuẩn.
+\end{itemize}
+% Bảng~\ref{tab:xai_uq_compare} đối chiếu các công trình đã khảo sát theo tín hiệu sử dụng, đầu ra hoặc hành động và ba nguồn thông tin được xét đến: tri thức trên KG, bằng chứng truy xuất và đầu ra của LLM. Việc đối chiếu nhằm làm rõ phạm vi của từng công trình, không xếp hạng hiệu năng do các công trình khác nhau về bài toán và điều kiện đánh giá.
+% \begin{table}[H]
+% \begin{singlespace}
+% \centering
+% \fontsize{8pt}{9.8pt}\selectfont
+% \setlength{\tabcolsep}{2.5pt}
+% \renewcommand{\arraystretch}{1.15}
+% \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.7cm}|}
+% \hline
+% \textbf{Công trình} & \textbf{Cơ chế} & \textbf{Đầu ra / hành động} & \textbf{UQ: đại lượng đo} & \textbf{XAI: giải thích bằng} \\
+% \hline
+% \multicolumn{5}{|l|}{\textbf{Bất định từ bằng chứng truy xuất}} \\
+% \hline
+% Tiên đề UQ trong RAG \cite{soudani2025raguncertainty} & So bất định có/không tài liệu, hiệu chỉnh theo tiên đề & Điểm hiệu chỉnh & Độ bất định sau hiệu chỉnh & -- \\
+% \hline
+% URGen \cite{hoi2026urgen} & Truy xuất thích ứng theo thứ hạng, sinh đáp án nhiều lần & Trả lời / từ chối & Entropy đáp án & -- \\
+% \hline
+% \multicolumn{5}{|l|}{\textbf{Bất định từ đầu ra LLM}} \\
+% \hline
+% Semantic Entropy \cite{farquhar2024semantic_entropy} & Sinh nhiều lần, gom cụm theo nghĩa & Điểm bất định & Semantic entropy & -- \\
+% \hline
+% Uncertainty proxies \cite{savage2025uncertaintyproxies} & So ba tín hiệu từ LLM & Đánh giá từng tín hiệu & Độ tự tin, xác suất token, độ nhất quán & -- \\
+% \hline
+% \multicolumn{5}{|l|}{\textbf{Cổng quyết định}} \\
+% \hline
+% \multicolumn{5}{|l|}{\textbf{Giải thích và kiểm chứng (XAI)}} \\
+% \hline
+% VTG \cite{sun2024vtg, attribution_survey_2026} & Gắn từng nhận định với tài liệu nguồn & Câu trả lời có trích dẫn & -- & Trích dẫn từng nhận định \\
+% \hline
+% MIRAGE \cite{qi2024mirage} & So có/không tài liệu, gradient saliency & Trích dẫn từng câu & -- & Đoạn tài liệu ảnh hưởng đến token \\
+% \hline
+% Med-PRM \cite{medprm2024} & Mô hình thưởng chấm bước suy luận theo tài liệu & Điểm từng bước & Điểm thưởng (chưa phải độ bất định) & Chỉ ra bước lập luận sai \\
+% \hline
+% \end{tabularx}
+% \caption{So sánh cơ chế giải thích (XAI) và định lượng độ bất định (UQ)}
+% \label{tab:xai_uq_compare}
+% \end{singlespace}
+% \end{table}
+% \begin{table}[H]
+% \begin{singlespace}
+% \centering
+% \fontsize{7.5pt}{9.2pt}\selectfont
+% \setlength{\tabcolsep}{2.5pt}
+% \renewcommand{\arraystretch}{1.15}
+% \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{0.9cm}|>{\centering\arraybackslash}p{0.9cm}|>{\centering\arraybackslash}p{0.7cm}|>{\raggedright\arraybackslash}X|}
+% \hline
+% \textbf{Công trình} & \textbf{Tín hiệu / cơ chế} & \textbf{Đầu ra / hành động} & $u_{rag}$ & $u_{llm}$ & \textbf{KG} & \textbf{Vai trò đối với khóa luận} \\
+% \hline
+% \multicolumn{7}{|l|}{\textbf{Bất định từ bằng chứng truy xuất}} \\
+% \hline
+% Phân tích tiên đề UQ trong RAG \cite{soudani2025raguncertainty} & Bộ tiên đề đánh giá phương pháp UQ & Hướng hiệu chuẩn & Có & Có & -- & Tiêu chí kiểm tra $u_{score}$ \\
+% \hline
+% URGen \cite{hoi2026urgen} & Độ bất định điều khiển truy xuất & Truy xuất thêm, từ chối & Gián tiếp & Có & -- & Tham khảo vòng truy xuất lại \\
+% \hline
+% \multicolumn{7}{|l|}{\textbf{Bất định từ đầu ra LLM}} \\
+% \hline
+% Semantic Entropy \cite{farquhar2024semantic_entropy} & Entropy trên nhóm ngữ nghĩa & Điểm bất định & -- & Có & -- & Ứng viên tính $u_{llm}$ \\
+% \hline
+% Uncertainty proxies \cite{savage2025uncertaintyproxies} & Độ tự tin, xác suất token, tính nhất quán & Đánh giá phân biệt và hiệu chuẩn & -- & Có & -- & Đối chứng cho $u_{llm}$ \\
+% \hline
+% \multicolumn{7}{|l|}{\textbf{Cổng quyết định}} \\
+% \hline
+% UAG \cite{ni2025uag} & Conformal prediction trên suy luận KG & Tập dự đoán & -- & -- & Có & Tham khảo cách đặt ngưỡng \\
+% \hline
+% Knowing When to Abstain \cite{knowing_when_abstain_2026} & Đánh giá khả năng từ chối & Trả lời, từ chối & -- & Có & -- & Cách đánh giá nhánh từ chối \\
+% \hline
+% KnowGuard \cite{knowguard2024} & Mở rộng KG trước khi từ chối & Hỏi thêm, trả lời, từ chối & Gián tiếp & Gián tiếp & Có & Khung tham chiếu cho cổng quyết định \\
+% \hline
+% \multicolumn{7}{|l|}{\textbf{Giải thích và kiểm chứng câu trả lời}} \\
+% \hline
+% VTG \cite{sun2024vtg, attribution_survey_2026} & Quy nguồn cho nhận định & Nhận định kèm bằng chứng & Gián tiếp & -- & -- & Trích dẫn cấp câu \\
+% \hline
+% MIRAGE \cite{qi2024mirage} & Gradient và attention & Ảnh hưởng của bằng chứng & Gián tiếp & -- & -- & Kiểm tra mô hình có dùng phác đồ \\
+% \hline
+% Med-PRM \cite{medprm2024} & PRM, đối chiếu guideline & Điểm từng bước suy luận & Gián tiếp & Gián tiếp & -- & Chấm bước suy luận \\
+% \hline
+% \textbf{Đề xuất của khóa luận (dự kiến)} & Độ phủ bằng chứng, entropy của LLM, truy xuất dẫn bởi KG & Trả lời, trả lời kèm cảnh báo, hỏi thêm, từ chối & Có & Có & Có & Áp dụng cho cơ xương khớp tiếng Việt \\
+% \hline
+% \end{tabularx}
+% \caption{Đối chiếu các công trình với yêu cầu định lượng bất định của bài toán. ``Gián tiếp'': cung cấp tín hiệu liên quan nhưng không trực tiếp định lượng bất định; ``--'': không phải trọng tâm.}
+% \label{tab:xai_uq_compare}
+% \end{singlespace}
+% \end{table}
+
+% \begin{table}[H]
+% \begin{singlespace}
+% \centering
+% \fontsize{8pt}{9.8pt}\selectfont
+% \setlength{\tabcolsep}{2.5pt}
+% \renewcommand{\arraystretch}{1.15}
+% \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{0.9cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.1cm}|}
+% \hline
+% \textbf{Công trình} & \textbf{Tín hiệu / cơ chế} & \textbf{Đầu ra / hành động} & \textbf{KG} & \textbf{Bằng chứng} & \textbf{Đầu ra LLM} \\
+% \hline
+% \multicolumn{6}{|l|}{\textbf{Khả năng giải thích (XAI)}} \\
+% \hline
+% VTG \cite{sun2024vtg, attribution_survey_2026} & Quy nguồn cho nhận định & Liên kết nhận định với bằng chứng & -- & Có & Có \\
+% \hline
+% MIRAGE \cite{qi2024mirage} & Gradient và attention & Mức ảnh hưởng của bằng chứng đến câu trả lời & -- & Có & Có \\
+% \hline
+% Med-PRM \cite{medprm2024} & Process Reward Model (đối chiếu guideline) & Đánh giá từng bước suy luận & -- & Có & Có \\
+% \hline
+% \multicolumn{6}{|l|}{\textbf{Định lượng độ bất định (UQ) và ra quyết định}} \\
+% \hline
+% UAG \cite{ni2025uag} & Conformal prediction trên suy luận KG & Tập dự đoán có kiểm soát độ bao phủ & Có & -- & -- \\
+% \hline
+% Phân tích tiên đề UQ trong RAG \cite{soudani2025raguncertainty} & Bộ tiên đề đánh giá phương pháp UQ & Hướng hiệu chuẩn độ bất định & -- & Có & Có \\
+% \hline
+% URGen \cite{hoi2026urgen} & Độ bất định điều khiển truy xuất & Truy xuất thích ứng, từ chối & -- & Có & Có \\
+% \hline
+% Semantic Entropy \cite{farquhar2024semantic_entropy} & Entropy trên các nhóm ngữ nghĩa & Điểm bất định & -- & -- & Có \\
+% \hline
+% Uncertainty proxies \cite{savage2025uncertaintyproxies} & Độ tự tin, xác suất token, tính nhất quán & So sánh khả năng phân biệt và hiệu chuẩn & -- & -- & Có \\
+% \hline
+% Knowing When to Abstain \cite{knowing_when_abstain_2026} & Đánh giá khả năng từ chối & Trả lời hoặc từ chối & -- & -- & Có \\
+% \hline
+% KnowGuard \cite{knowguard2024} & Mở rộng KG trước khi từ chối & Truy xuất bổ sung, trả lời hoặc từ chối & Có & Có & Có \\
+% \hline
+% \end{tabularx}
+% \caption{So sánh các cơ chế giải thích và xử lý độ bất định. Dấu ``--'' cho biết nguồn thông tin không phải trọng tâm trong phạm vi mô tả của khảo sát.}
+% \label{tab:xai_uq_compare}
+% \end{singlespace}
+% \end{table}
+
+% Từ Bảng~\ref{tab:xai_uq_compare} có thể rút ra ba nhận xét.
+
+% \begin{itemize}
+% \item \textbf{Giải thích và định lượng bất định giải quyết hai câu hỏi khác nhau.} Nhóm XAI làm rõ câu trả lời dựa trên bằng chứng hoặc bước suy luận nào, còn nhóm UQ đánh giá mức độ có thể tin cậy vào kết quả. Một câu trả lời truy vết được nguồn vẫn có thể thiếu chắc chắn nếu nguồn không phù hợp hoặc không đầy đủ.
+% \item \textbf{Tín hiệu bất định chưa đồng nghĩa với quyết định.} Semantic Entropy cung cấp điểm bất định, trong khi URGen và KnowGuard sử dụng tín hiệu hoặc tình trạng thiếu thông tin để chọn hành động tiếp theo như truy xuất bổ sung hoặc từ chối.
+% \item \textbf{Các nguồn bất định ít được xử lý đồng thời.} KnowGuard có sử dụng cả KG và bằng chứng truy xuất, nhưng trọng tâm là quyết định điều tra thêm hay từ chối. Trong các công trình được khảo sát, chưa ghi nhận cơ chế định lượng riêng độ tin cậy của KG, bằng chứng truy xuất và đầu ra LLM rồi tổng hợp trong cùng một quy trình.
+% \end{itemize}
+
+% \subsection{Khoảng trống nghiên cứu}
+% Từ Bảng~\ref{tab:xai_uq_compare}, có thể xác định ba khoảng trống kỹ thuật chính.
+
+% \paragraph{Khoảng trống 4.1 -- Đánh đồng ảo giác và độ bất định lâm sàng.}
+% Phần lớn các công trình hiện tại coi ảo giác và bất định là một. Thực chất, \emph{Medical Hallucination} là lỗi tạo sinh của mô hình khi thiếu kiểm chứng tài liệu, còn \emph{Clinical Uncertainty} là trạng thái khách quan của ca bệnh khi thiếu dữ liệu xét nghiệm hoặc hình ảnh. Nếu không phân định hai khái niệm này, hệ thống không thể đưa ra hành động khắc phục phù hợp.
+
+% \paragraph{Khoảng trống 4.2 -- Không gian quyết định thiếu phân tầng rủi ro và điều kiện áp dụng.}
+% Với \emph{Knowing When to Abstain} \cite{knowing_when_abstain_2026}, không gian hành động chủ yếu vẫn là hai nhánh: \texttt{Answer} hoặc \texttt{Abstain}. Mức độ hỏi-thêm đã xuất hiện trong KnowGuard \cite{knowguard2024}, vốn có ba nhánh: \texttt{Answer}, \texttt{Ask-More} và \texttt{Abstain}; MediQ \cite{li2024mediq} cũng là công trình theo hướng tương tác hỏi-thêm, nhưng chưa đủ dữ liệu đối chiếu thống nhất trong khảo sát hiện tại. Khoảng trống còn lại là phân tách rõ giữa trả lời đầy đủ và trả lời kèm cảnh báo, đồng thời chọn \texttt{Ask-More} hay \texttt{Abstain} dựa trên chất lượng bằng chứng, tính áp dụng và mức rủi ro của ca bệnh.
+
+% \paragraph{Khoảng trống 4.3 -- Trích dẫn hình thức, thiếu phân tách mệnh đề y khoa.}
+% Các hệ thống trích dẫn thông thường gán nhãn nguồn một cách đại khái cho cả đoạn văn, khiến bác sĩ không biết chính xác vị trí nào là khẳng định chẩn đoán, vị trí nào là khuyến nghị liều lượng và vị trí nào có nguy cơ rủi ro.
+
+% Ba khoảng trống trên trực tiếp định hướng thiết kế của Chương~3: tách bạch ảo giác tạo sinh (kiểm tra bởi luật SWRL hậu sinh) với bất định lâm sàng (lượng giá bởi điểm áp dụng $s_{\mathrm{appl}}$, hiệu chuẩn Med-PRM và điểm tin cậy đa trụ cột $\mathrm{Conf}_{\mathrm{output}}$), mở rộng cổng quyết định thành bốn trạng thái ($\Delta = \{\texttt{ANSWER\_CLEAN}, \texttt{ANSWER\_WITH\_WARNING}, \texttt{ASK\_MORE}, \texttt{ABSTAIN}\}$), và bắt buộc neo trích dẫn ở cấp câu/mệnh đề vào nguồn tài liệu (\texttt{DOC:}) hoặc bộ ba tri thức (\texttt{KG:}) đã kiểm duyệt.
+% \paragraph{Nhận xét.} Đối với hỏi đáp bệnh lý cơ xương khớp bằng RAG trên đồ thị ontology, các công trình trong Bảng~\ref{tab:xai_uq_compare} đáp ứng từng phần khác nhau của bài toán.
+
+% \begin{itemize}
+% \item \textbf{Bất định từ bằng chứng:} URGen cho thấy tín hiệu bất định có thể dùng để điều chỉnh truy xuất và từ chối, nhưng được đánh giá trên câu hỏi trắc nghiệm.
+% \item \textbf{Bất định từ đầu ra LLM:} Semantic Entropy phù hợp với câu trả lời tự do, song không phản ánh bằng chứng có đầy đủ hay không.
+% \item \textbf{Cổng quyết định:} KnowGuard khai thác KG để quyết định hỏi thêm nhưng không đưa ra điểm bất định; UAG kiểm soát độ bao phủ trên KG nhưng đầu ra là tập đáp án.
+% \item \textbf{Giải thích:} VTG, MIRAGE và Med-PRM hỗ trợ truy vết nguồn hoặc kiểm tra bước suy luận, nhưng không thay thế việc định lượng bất định.
+% \end{itemize}
+
+\subsection{Khoảng trống nghiên cứu}
+
+Từ kết quả khảo sát và đối chiếu tại Bảng~\ref{tab:xai_uq_compare}, có thể xác định ba khoảng trống kỹ thuật chính.
+
+\paragraph{Khoảng trống 4.1 -- Chưa tách bạch ảo giác và độ bất định lâm sàng.}
+Ảo giác y tế là thông tin sai do mô hình tạo ra, còn bất định lâm sàng bắt nguồn từ dữ liệu ca bệnh thiếu hoặc mơ hồ, chẳng hạn thiếu kết quả xét nghiệm hay hình ảnh. Không phân biệt hai nguồn này sẽ khiến hệ thống khó chọn cách xử lý phù hợp.
+
+\paragraph{Khoảng trống 4.2 -- Không gian quyết định thiếu phân tầng rủi ro và điều kiện áp dụng.}
+ \emph{Knowing When to Abstain} \cite{knowing_when_abstain_2026} chủ yếu xét hai hành động \texttt{Answer} và \texttt{Abstain}; KnowGuard \cite{knowguard2024} bổ sung \texttt{Ask-More}, còn MediQ \cite{li2024mediq} chưa dựa trên điểm UQ đã hiệu chuẩn. Cần phân biệt trả lời đầy đủ với trả lời kèm cảnh báo, đồng thời chọn hỏi thêm hay từ chối theo chất lượng, tính áp dụng của bằng chứng và mức rủi ro.
+
+\paragraph{Khoảng trống 4.3 -- Trích dẫn hình thức, thiếu phân tách mệnh đề y khoa.}
+Trích dẫn thường gắn chung cho cả đoạn, khiến bác sĩ khó xác định nguồn hỗ trợ cho từng nhận định chẩn đoán, khuyến nghị liều lượng hoặc cảnh báo rủi ro.
+
+Ba khoảng trống này định hướng thiết kế Chương~3: kiểm tra ảo giác bằng luật SWRL hậu sinh, lượng giá bất định lâm sàng bằng điểm áp dụng $s_{\mathrm{appl}}$, Med-PRM đã hiệu chuẩn và điểm tin cậy đa trụ cột $\mathrm{Conf}_{\mathrm{output}}$; mở rộng quyết định thành bốn trạng thái ($\Delta = \{\texttt{ANSWER\_CLEAN}, \texttt{ANSWER\_WITH\_WARNING}, \texttt{ASK\_MORE}, \texttt{ABSTAIN}\}$); và gắn trích dẫn cấp câu/mệnh đề với tài liệu (\texttt{DOC:}) hoặc bộ ba tri thức (\texttt{KG:}) đã kiểm duyệt.

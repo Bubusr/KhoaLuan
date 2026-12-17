@@ -1,74 +1,137 @@
-\section{Tổng hợp và giải pháp đề xuất}
+% \section{Tổng hợp và hướng đề xuất}
+% \label{sec:chap2_solution}
+
+% Các mục 2.2--2.5 lần lượt khảo sát mô hình nền, đồ thị tri thức, truy xuất bằng chứng và xử lý độ bất định. Từ những giới hạn đã xác định, mục này tổng hợp lựa chọn thiết kế ở mức định hướng; kiến trúc và cách hiện thực cụ thể được trình bày trong Chương~3.
+
+% \subsection{Bảng tổng hợp đối sánh các công trình}
+
+% Bảng~\ref{tab:master_comparison} đối chiếu các công trình tiêu biểu theo bốn công đoạn của hệ thống. ``Một phần'' cho biết công trình có xử lý một khía cạnh liên quan nhưng chưa đáp ứng đầy đủ yêu cầu của bài toán bệnh lý xương trên EHR tiếng Việt; ``--'' cho biết khía cạnh đó không phải đóng góp được khảo sát.
+
+% \begin{table}[H]
+% \begin{singlespace}
+% \centering
+% \fontsize{7pt}{8.5pt}\selectfont
+% \setlength{\tabcolsep}{3pt}
+% \renewcommand{\arraystretch}{1.08}
+% \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{2.35cm}|>{\raggedright\arraybackslash}p{2.45cm}|>{\raggedright\arraybackslash}X|}
+% \hline
+% \textbf{Công trình} & \textbf{Mô hình nền riêng tư, tiếng Việt} & \textbf{Đồ thị / ontology cơ xương khớp} & \textbf{Truy xuất theo EHR và tính áp dụng} & \textbf{Độ bất định, quyết định và giải thích} \\
+% \hline
+% \textbf{RAG gốc} \cite{lewis2020} & -- & -- & Một phần: truy xuất văn bản & -- \\
+% \hline
+% \textbf{MedRAG} \cite{xiong2024mirage} & -- & -- & Một phần: RAG y khoa & -- \\
+% \hline
+% \textbf{Dao \& Ly} \cite{dao2025ontology} & -- & Một phần: ontology xương và luật & -- & Một phần: kiểm chứng bằng luật \\
+% \hline
+% \textbf{Das et al.} \cite{das2025clinicalkg} & -- & Một phần: đồ thị thực thể UMLS & -- & -- \\
+% \hline
+% \textbf{CLI-RAG} \cite{clirag2024} & -- & -- & Một phần: truy xuất bệnh án & -- \\
+% \hline
+% \textbf{Discuss-RAG} \cite{dong2025discuss} & -- & -- & Một phần: truy xuất đa tác nhân & -- \\
+% \hline
+% \textbf{KnowGuard} \cite{knowguard2024} & -- & Một phần: đồ thị tri thức & Một phần: truy xuất có hỗ trợ KG & Một phần: độ phủ và quyết định hỏi thêm/từ chối \\
+% \hline
+% \textbf{Med-PRM} \cite{medprm2024} & -- & -- & -- & Một phần: đánh giá từng bước suy luận \\
+% \hline
+% \textbf{Bone-MSK QA (đề xuất)} & Dự kiến: mô hình triển khai riêng tư, thích ứng tiếng Việt & Dự kiến: tri thức cơ xương khớp có cấu trúc & Dự kiến: truy xuất theo ngữ cảnh EHR và tính áp dụng & Dự kiến: đánh giá độ tin cậy, phân tầng quyết định và trích dẫn \\
+% \hline
+% \end{tabularx}
+% \caption{Đối chiếu mức độ bao phủ bốn công đoạn trong các công trình tiêu biểu}
+% \label{tab:master_comparison}
+% \end{singlespace}
+% \end{table}
+
+% Như Bảng~\ref{tab:master_comparison} cho thấy, mỗi công trình giải quyết một số khía cạnh riêng, nhưng chưa có công trình khảo sát nào bao quát đồng thời cả bốn công đoạn trong bối cảnh bệnh lý xương và EHR tiếng Việt. Các thành phần của Bone-MSK QA trong bảng là định hướng thiết kế, chưa phải kết quả thực nghiệm.
+
+% \subsection{Hướng đề xuất}
+
+% \textbf{Công đoạn 1 -- Mô hình nền.} Từ khoảng trống về cân bằng giữa năng lực chuyên môn, bảo mật dữ liệu và hỗ trợ tiếng Việt ở Mục~2.2, khóa luận chọn hướng sử dụng mô hình có thể triển khai trong môi trường riêng tư và thích ứng với ngôn ngữ, tri thức cơ xương khớp. Khối này cung cấp năng lực hiểu câu hỏi và hồ sơ bệnh nhân mà không phụ thuộc hoàn toàn vào tri thức sẵn có trong mô hình.
+
+% \textbf{Công đoạn 2 -- Biểu diễn tri thức.} Từ khoảng trống về kết nối ngôn ngữ tự nhiên với tri thức hình thức và thiếu ràng buộc an toàn ở Mục~2.3, khóa luận chọn đồ thị tri thức chuyên ngành có tổ chức và gắn với quy tắc lâm sàng. Ở mức ý tưởng, đồ thị làm cầu nối giữa thông tin trong hồ sơ với kiến thức giải phẫu, bệnh lý, điều trị, chống chỉ định và dấu hiệu cảnh báo.
+
+% \textbf{Công đoạn 3 -- Truy xuất và thẩm định bằng chứng.} Từ các hạn chế của truy vấn phẳng, việc đồng nhất độ liên quan với tính phù hợp lâm sàng và dữ liệu EHR không đồng nhất ở Mục~2.4, khóa luận chọn truy xuất kết hợp văn bản với đồ thị, đặt trong ngữ cảnh của từng bệnh nhân. Khối này hướng tới tìm bằng chứng liên quan, đồng thời xem xét liệu bằng chứng có áp dụng được cho tình trạng và dữ liệu của bệnh nhân hay không.
+
+% \textbf{Công đoạn 4 -- Độ bất định, quyết định và giải thích.} Từ các khoảng trống về phân biệt lỗi tạo sinh với thiếu chắc chắn của ca bệnh, lựa chọn hành động và truy vết nhận định ở Mục~2.5, khóa luận chọn kết hợp thẩm định câu trả lời với đánh giá độ tin cậy. Ở mức ý tưởng, hệ thống có thể trả lời, trả lời kèm cảnh báo, hỏi thêm thông tin hoặc từ chối, đồng thời gắn nguồn cho từng nhận định để hỗ trợ kiểm chứng.
+
+% Chương~3 trình bày cách hiện thực hóa bốn lựa chọn này thành kiến trúc, cơ chế vận hành và quy trình đánh giá của hệ thống Bone-MSK QA.
+\section{Tổng hợp và hướng đề xuất}
 \label{sec:chap2_solution}
 
-\subsection{Bảng tổng hợp đối sánh toàn diện các công trình}
-Bảng~\ref{tab:master_comparison} đối sánh các hướng tiếp cận tiêu biểu cho 4 công đoạn kỹ thuật đã phân tích.
+Qua khảo sát bốn công đoạn kỹ thuật từ Mục 2.2 đến Mục 2.5, có thể thấy từng hướng tiếp cận đơn lẻ đều giải quyết được một phần bài toán nhưng chưa đáp ứng trọn vẹn yêu cầu an toàn của hỏi--đáp bệnh lý cơ xương khớp trên hồ sơ bệnh án điện tử (EHR) tiếng Việt. Mục này tổng hợp vị trí của các công trình tiêu biểu so với yêu cầu đề tài, từ đó xác lập định hướng kiến trúc làm nền tảng cho Chương 3.
+
+\subsection{Bảng tổng hợp đối sánh các hướng tiếp cận tiêu biểu}
+
+Bảng~\ref{tab:chap2_overall_comparison} đối chiếu các đại diện nổi bật nhất của từng công đoạn theo bốn trụ cột kỹ thuật mà khóa luận cần kết hợp: mô hình nền chạy tại chỗ, tri thức có cấu trúc kèm ràng buộc an toàn, truy xuất lai nhận biết bối cảnh bệnh nhân, và cơ chế giải thích kèm quyết định có hiệu chuẩn độ bất định.
 
 \begin{table}[H]
-\begin{singlespace}
 \centering
-\fontsize{7.5pt}{9pt}\selectfont
-\def\baselinestretch{0.9}\selectfont
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}X|}
+\begin{singlespace}
+\fontsize{7.0pt}{8.6pt}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}X|}
 \hline
-\textbf{Phương pháp} & \textbf{Mô hình Nền tảng} & \textbf{Biểu diễn Tri thức} & \textbf{XAI Văn bản} & \textbf{Đo Uncertainty} & \textbf{Khoảng trống / Hạn chế cốt lõi} \\
+\textbf{Công trình} & \textbf{Mô hình Nền tảng} & \textbf{Biểu diễn Tri thức} & \textbf{XAI Văn bản} & \textbf{Đo độ bất định} & \textbf{Hạn chế chính / Điểm khác biệt} \\
 \hline
-\textbf{RAG Gốc \cite{lewis2020}} & BART / DPR & Đoạn văn bản phẳng & \ding{55} & \ding{55} & Ảo giác cao, mất liên kết giải phẫu. \\
+\multicolumn{6}{|l|}{\textbf{2.2 Hệ thống LLM chuyên khoa cơ xương khớp}} \\
 \hline
-\textbf{MedRAG \cite{xiong2024medrag}} & GPT-3.5 /\allowbreak MedCPT & Sách giáo khoa & \ding{55} & \ding{55} & Thiếu cấu trúc đồ thị, không có cơ chế từ chối an toàn. \\
+\textbf{OrthoPilot (2026)} \cite{orthopilot_2026} & LLM chỉnh hình (CHEESE-32B) & KG chỉnh hình, phác đồ ngoại khoa & Vết gọi công cụ (ReAct) & -- & Thiếu tiếng Việt, chưa có hiệu chuẩn bất định và cổng hỏi thêm/từ chối. \\
 \hline
-\textbf{Dao \& Ly \cite{dao2025ontology}} & Hệ luật OWL/\allowbreak SWRL & Bản thể học xương & \textbf{\ding{51}} (Hệ luật) & \ding{55} & Cứng nhắc, không xử lý được ngôn ngữ tự nhiên bệnh án. \\
+\multicolumn{6}{|l|}{\textbf{2.3 Ontology \& KG}} \\
 \hline
-\textbf{Das et al. \cite{das2025clinicalkg}} & Multi-LLMs & Đồ thị thực thể UMLS & \ding{55} & \ding{55} & Đồ thị còn cạnh nhiễu, thiếu phác đồ điều trị đối soát. \\
+\textbf{Dao \& Ly (2025)} \cite{dao2025ontology} & Không dùng LLM (hệ chuyên gia) & Bản thể học OWL + luật SWRL & Vết suy diễn luật tất định & -- & Hệ đóng, không đọc được bệnh án tự do hay hỏi--đáp bằng ngôn ngữ tự nhiên. \\
 \hline
-\textbf{CLI-RAG \cite{clirag2024}} & LLaMA-2 & Phân đoạn bệnh án & \ding{55} & \ding{55} & Bỏ qua tính tương thích điều kiện lâm sàng trên bệnh nhân. \\
+\textbf{Das et al. (2026)} \cite{das2025clinicalkg} & Đa LLM (Multi-LLM) & KG tự động (UMLS, SNOMED CT) & Không (thiếu liên kết gốc) & -- & Đồ thị còn nhiễu/phẳng; thiếu ràng buộc an toàn và kiểm duyệt ca u xương. \\
 \hline
-\textbf{Discuss-RAG \cite{dong2025discuss}} & Multi-Agent & PubMed /\allowbreak MedQA & \ding{55} & \ding{55} & Thiếu đồ thị quan hệ giải phẫu cơ xương khớp. \\
+\multicolumn{6}{|l|}{\textbf{2.4 RAG \& GraphRAG}} \\
 \hline
-\textbf{KnowGuard \cite{knowguard2024}} & LLM + Subgraph & Văn bản + Đồ thị kiểm chứng & \ding{55} & \textbf{\ding{51}} (Graph Cov.) & Không bóc tách câu hỏi theo các khía cạnh lâm sàng. \\
+\textbf{MedRAG (2024)} \cite{medrag2024} & LLM tổng quát / y khoa & Văn bản phẳng (chunk) & Trích dẫn đoạn văn (chunk) & -- & Chưa có KG/OWL, chưa lọc chống chỉ định hay cô lập dữ liệu bệnh nhân. \\
 \hline
-\textbf{Med-PRM \cite{medprm2024}} & LLaMA-3 + PRM & Chuỗi suy luận logic & \textbf{\ding{51}} (Cấp bước) & \ding{55} & Chưa kết hợp truy xuất lai đa nguồn. \\
+\textbf{MedGraph\allowbreak RAG (2025)} \cite{wu2025medgraphrag} & LLM trích xuất \& sinh câu trả lời & Đồ thị 3 tầng (UMLS) & Truy vết nguồn (\texttt{source\_id}) & -- & Chỉ xử lý văn bản phi cấu trúc; chưa có bảng EHR, cô lập bệnh nhân hay OWL/SWRL. \\
 \hline
-\textbf{Bone-MSK QA (Đề xuất)} & \textbf{LLaMA-3.1-8B + QLoRA (On-premise)} & \textbf{Lai Đồ thị 6 tầng + Phác đồ AAOS} & \textbf{\ding{51}} (Attributed) & \textbf{\ding{51}} ($u\_score$) & \textbf{Khắc phục: Sàng lọc cảnh báo đỏ u xương, thẩm định bằng chứng hai chiều ($p_{\mathrm{rel}} \times s_{\mathrm{appl}}$), Cổng quyết định 4 nhánh an toàn.} \\
+\textbf{CLI-RAG (2025)} \cite{clirag2024} & LLM + bộ truy xuất ngữ nghĩa & Đề mục lâm sàng EHR (không KG) & Siêu dữ liệu đề mục/nguồn & -- & Đơn nguồn (chỉ EHR, không có guideline ngoài); thiếu Ontology và luật logic. \\
+\hline
+\multicolumn{6}{|l|}{\textbf{2.5 XAI, UQ \& Quyết định}} \\
+\hline
+\textbf{KnowGuard (2025)} \cite{knowguard2024} & LLM tác tử & Đồ thị kiểm chứng / guideline & Chuỗi bước mở rộng truy xuất & Có (mức tác tử) & Chưa hiệu chuẩn xác suất; chưa tách bạch ảo giác với bất định lâm sàng. \\
+\hline
+\textbf{Med-PRM (2025)} \cite{medprm2024} & Mô hình phần thưởng (PRM) & -- (chấm chuỗi suy luận) & Điểm từng bước lập luận & Có (cấp bước suy luận) & Chỉ chấm độ tin cậy lập luận; chưa tích hợp RAG/KG hay luật SWRL. \\
+\hline
+\multicolumn{6}{|l|}{\textbf{Đề xuất}} \\
+\hline
+\textbf{Bone-MSK QA} & LLM mở tại chỗ + QLoRA & Ontology 6 tầng + 3 LLM + SWRL 2 chặng & Trích dẫn cấp câu (\texttt{DOC:}/\texttt{KG:}) + nhãn mệnh đề & Có (Med-PRM + hiệu chuẩn Isotonic) & Tích hợp toàn trình kèm bảng EHR cô lập \texttt{subject\_id} và cổng 4 nhánh (Chương 3). \\
 \hline
 \end{tabularx}
-\caption{Bảng tổng hợp đối chuẩn toàn diện các giải pháp hỏi--đáp y khoa hiện đại}
-\label{tab:master_comparison}
 \end{singlespace}
+\caption{Tổng hợp đối sánh các hướng tiếp cận tiêu biểu ở bốn công đoạn kỹ thuật}
+\label{tab:chap2_overall_comparison}
 \end{table}
 
-\subsection{Giải pháp đề xuất của khóa luận}
+\noindent Từ Bảng~\ref{tab:chap2_overall_comparison}, không có một công trình đơn lẻ nào bao phủ đồng thời cả bốn yêu cầu: bảo mật nội bộ với tri thức cơ xương khớp tiếng Việt, ràng buộc an toàn bằng bản thể học hình thức, truy xuất lai trên EHR đa cấu trúc có cô lập bệnh nhân, và cổng quyết định an toàn dựa trên độ tin cậy đã hiệu chuẩn. Đây chính là lý do khóa luận lựa chọn hướng tích hợp có chọn lọc theo từng công đoạn dưới đây.
 
-Từ các khoảng trống đã xác định ở bốn công đoạn, khóa luận đề xuất một hệ thống hỏi--đáp bệnh lý cơ xương khớp gồm bốn khối giải pháp tương ứng. Các khối này nối tiếp nhau thành một quy trình: mô hình nền chạy tại chỗ, đồ thị tri thức chuyên khoa, truy xuất và thẩm định bằng chứng, và cuối cùng là cổng quyết định có đo độ bất định. Sơ đồ kiến trúc tổng thể được trình bày tại Chương~3, Hình~\ref{fig:system_architecture}.
+\subsection{Định hướng giải pháp đề xuất}
 
-\paragraph{Công đoạn 1 -- Mô hình nền triển khai tại chỗ.}
-Khóa luận chọn LLaMA-3.1-8B làm mô hình nền, chạy trên một GPU 16--24GB trong mạng nội bộ bệnh viện để dữ liệu bệnh nhân không phải gửi ra ngoài (khoảng trống 1.1). Mô hình được tinh chỉnh bằng QLoRA trên dữ liệu cơ xương khớp tiếng Việt để bổ sung thuật ngữ, trích xuất thực thể và định dạng đầu ra JSON mà không làm suy giảm năng lực tiếng Việt (khoảng trống 1.2). Mô hình không trả lời chỉ dựa vào tri thức trong tham số: mỗi khẳng định phải được neo vào đồ thị tri thức hoặc phác đồ truy xuất được, như mô tả ở các khối tiếp theo.
+Từ các nhận xét và khoảng trống nghiên cứu ở bốn mục trước, kiến trúc \textbf{Bone-MSK QA} được định hình theo nguyên tắc: \emph{truy xuất tăng cường sinh là khung trung tâm, bản thể học và luật logic đóng vai trò lõi dẫn đường và kiểm soát an toàn, còn mô hình ngôn ngữ lớn chủ yếu đảm nhiệm tổng hợp câu trả lời trên bằng chứng đã được thẩm định}. Bốn quyết định thiết kế cấp cao tương ứng trực tiếp với bốn công đoạn đã khảo sát như sau:
 
-\paragraph{Công đoạn 2 -- Đồ thị tri thức cơ xương khớp 6 tầng.}
-Kế thừa và mở rộng ontology bệnh xương của Dao và Ly \cite{dao2025ontology}, khóa luận tổ chức tri thức thành 6 tầng: (1) giải phẫu xương, (2) loại tổn thương và phân loại gãy, (3) triệu chứng lâm sàng và cận lâm sàng, (4) phương pháp điều trị, (5) điều kiện chống chỉ định, và (6) dấu hiệu cờ đỏ u xương. Hai tầng chống chỉ định và cờ đỏ trực tiếp lấp khoảng trống 2.2 và 2.3. Để nối văn bản tự do với đồ thị (khoảng trống 2.1), mô hình nền đã tinh chỉnh trích xuất thực thể từ hồ sơ bệnh nhân ($\mathcal{P}, \mathcal{M}_{\mathrm{clin}}, \mathcal{M}_{\mathrm{img}}, \mathcal{L}$), sau đó chuẩn hóa và liên kết chúng vào các nút đồ thị đã định danh.
+\noindent Khoảng trống ở Mục~2.2 là sự đánh đổi giữa bảo mật dữ liệu bệnh nhân và năng lực chuyên môn, trong khi các mô hình y khoa tiếng Anh chưa đáp ứng tốt yêu cầu tiếng Việt.
 
-\paragraph{Công đoạn 3 -- Truy xuất và thẩm định bằng chứng hai chiều.}
-Trước khi truy xuất, câu hỏi lâm sàng $u$ được tách thành 5 khía cạnh độc lập
-\begin{equation}
-    Q_c = \{\text{Disease}, \text{Anatomy}, \text{PatientFactor}, \text{ClinicalState}, \text{Intent}\},
-\end{equation}
-mỗi khía cạnh có không gian tìm kiếm riêng, nhờ đó giảm hiện tượng pha loãng biểu diễn của truy vấn phẳng (khoảng trống 3.1). Chỉ số xét nghiệm $\mathcal{L}$ được chuyển thành các cờ bất thường và đưa vào $Q_c$ (hợp nhất sớm), sau đó hệ thống truy xuất lai từ ba nguồn: BM25, vector ngữ nghĩa và duyệt đồ thị tri thức 6 tầng, để liên kết đúng vị trí giải phẫu với phác đồ điều trị (khoảng trống 3.3). Mỗi đoạn bằng chứng được chấm theo cả độ liên quan và tính áp dụng cho bệnh nhân cụ thể:
-\begin{equation}
-    S_{\mathrm{evidence}} = p_{\mathrm{rel}} \times s_{\mathrm{appl}},
-\end{equation}
-trong đó $p_{\mathrm{rel}}$ đo độ liên quan từ vựng và ngữ nghĩa, còn $s_{\mathrm{appl}}$ đo mức tương thích với điều kiện lâm sàng của bệnh nhân. Bằng chứng vi phạm tiền sử dị ứng, bệnh nền hoặc chống chỉ định phẫu thuật nhận $s_{\mathrm{appl}} \to 0$ và bị loại khỏi ngữ cảnh (khoảng trống 3.2).
+\textbf{Công đoạn 1 -- Mô hình nền triển khai tại chỗ.}
+Vì vậy, khóa luận chọn hướng triển khai \textbf{mô hình trọng số mở kích thước vừa tại mạng nội bộ}, kết hợp tinh chỉnh nhẹ thích ứng miền cơ xương khớp tiếng Việt. Để hạn chế ảo giác và sự tự tin thái quá, mô hình không được xem là nguồn sự thật duy nhất mà luôn bị ràng buộc bởi kho bằng chứng ngoài và tầng kiểm chứng phía sau.
 
-\paragraph{Công đoạn 4 -- Đo độ bất định, cổng quyết định và trích dẫn cấp câu.}
-Khóa luận tách riêng hai vấn đề. Ảo giác được hạn chế bằng thẩm định bằng chứng hai chiều và đồ thị tri thức ở các khối trước; còn độ bất định lâm sàng được định lượng bằng
-\begin{equation}
-    u_{\mathrm{score}} = \alpha \cdot u_{\mathrm{rag}} + (1-\alpha) \cdot u_{\mathrm{llm}},
-\end{equation}
-kết hợp độ phủ bằng chứng $u_{\mathrm{rag}}$ và entropy của mô hình $u_{\mathrm{llm}}$ (khoảng trống 1.3 và 4.1). Dựa trên $u_{\mathrm{score}}$, chất lượng bằng chứng và mức rủi ro của ca bệnh, một cổng quyết định chọn một trong bốn hành động thay cho lựa chọn nhị phân trả lời/từ chối:
-\begin{equation}
-    \Delta = \{\texttt{ANSWER\_CLEAN}, \texttt{ANSWER\_WITH\_}\allowbreak\texttt{WARNING}, \texttt{ASK\_MORE}, \texttt{ABSTAIN}\}.
-\end{equation}
-Khi ca bệnh thiếu dữ liệu quan trọng, hệ thống chọn \texttt{ASK\_MORE} kèm danh mục xét nghiệm cần bổ sung (khoảng trống 4.2). Cuối cùng, mỗi câu trong câu trả lời được gắn trích dẫn tới đoạn tài liệu hoặc bộ ba trong đồ thị, và được gán một trong 6 trạng thái mệnh đề (\emph{Definite, Probable, Conditional, Negated, Contraindicated, Uncertain}), giúp bác sĩ kiểm chứng từng khẳng định thay vì dựa vào chuỗi suy luận tự do (khoảng trống 1.4 và 4.3).
+\noindent Mục~2.3 cho thấy còn thiếu cầu nối giữa văn bản bệnh án và tri thức hình thức, cũng như cơ chế ràng buộc an toàn trong đồ thị tự động.
 
-Các mô-đun trên được trình bày chi tiết, kèm mô hình hóa toán học, trong \textbf{Chương 3: Phương pháp đề xuất}.
+\textbf{Công đoạn 2 -- Bản thể học và đồ thị tri thức có kiểm soát an toàn.}
+Từ bài học của Dao \& Ly (2025), Das et al. (2026) và MedGraphRAG (2025), hệ thống cần cả khả năng trích xuất tự động từ văn bản lẫn khả năng suy luận logic hình thức. Do đó, khóa luận kế thừa khung \textbf{bản thể học bệnh lý xương 6 tầng} gắn với bộ quan hệ chuẩn mực và cơ chế trích xuất bằng nhiều mô hình ngôn ngữ lớn, đồng thời bổ sung quy trình kiểm duyệt chuyên gia đối với nhóm bệnh lý nguy cơ cao như u xương. Luật logic tương thích SWRL được dùng để sàng lọc cờ đỏ trước khi sinh và phát hiện can thiệp chống chỉ định trong bản nháp câu trả lời.
+
+\noindent Mục~2.4 cho thấy truy xuất phẳng dễ kéo theo nhiễu, chưa đánh giá tính áp dụng lâm sàng và thường làm mất cấu trúc dữ liệu EHR.
+
+\textbf{Công đoạn 3 -- Truy xuất lai trên EHR đa cấu trúc và thẩm định bằng chứng hai chiều.}
+Vì vậy, khóa luận đề xuất \textbf{phân rã câu hỏi theo nhiều khía cạnh lâm sàng}, lưu trữ dữ liệu bảng trong cơ sở dữ liệu quan hệ có \textbf{cô lập cứng theo từng bệnh nhân}, rồi hợp nhất truy xuất từ khóa, ngữ nghĩa và duyệt đồ thị tri thức. Mỗi bằng chứng sau truy xuất phải vượt qua bước \textbf{thẩm định hai chiều} gồm cả độ liên quan ngữ nghĩa lẫn tính áp dụng lâm sàng trên ca bệnh cụ thể, kèm vòng lặp truy xuất bổ sung khi phát hiện thiếu thông tin cốt lõi.
+
+\noindent Mục~2.5 cho thấy cần phân biệt lỗi tạo sinh với bất định của ca bệnh, đồng thời gắn quyết định với mức rủi ro và khả năng truy vết bằng chứng.
+
+\textbf{Công đoạn 4 -- Tách bạch kiểm soát ảo giác, hiệu chuẩn bất định và cổng quyết định bốn nhánh.}
+Để xử lý các vấn đề này, khóa luận gắn từng khẳng định y khoa với \textbf{trích dẫn cấp câu} về đoạn tài liệu hoặc bộ ba tri thức nguồn, đồng thời đối chiếu với tập luật hậu sinh. Hệ thống dùng \textbf{mô hình đánh giá tiến trình cấp bước suy luận kết hợp hiệu chuẩn xác suất} thay vì dựa vào độ tự tin thô của mô hình. Trên cơ sở chất lượng bằng chứng và mức rủi ro, cổng quyết định chọn một trong \textbf{bốn trạng thái hành động lâm sàng}: trả lời đầy đủ, trả lời kèm cảnh báo điều kiện, yêu cầu bổ sung thông tin cận lâm sàng, hoặc từ chối trả lời.
+
+\medskip
+\noindent Toàn bộ thiết kế chi tiết của bốn khối trên --- bao gồm sơ đồ luồng xử lý tổng thể, cấu trúc bản thể học, cơ chế suy diễn thích ứng theo giai đoạn khám, các công thức chấm điểm và hiệu chuẩn, thuật toán thực thi cùng ca lâm sàng minh họa --- được trình bày cụ thể trong \textbf{Chương 3: Phương pháp đề xuất}.

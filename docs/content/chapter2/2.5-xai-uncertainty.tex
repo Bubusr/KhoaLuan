@@ -1,21 +1,82 @@
-\section{Công đoạn 4: Trí tuệ nhân tạo giải thích được (XAI), lượng giá bất định và khắc phục ảo giác}
+\section{Khả năng giải thích và độ bất định}
 
-\subsection{Khảo sát các kỹ thuật XAI văn bản và lượng giá bất định lâm sàng}
-Hai yêu cầu quan trọng khi đưa AI vào hỗ trợ bác sĩ là tính minh bạch giải thích (explainability) và khả năng nhận biết giới hạn hiểu biết của mô hình (uncertainty quantification). Mục này khảo sát bốn hướng tiếp cận liên quan.
+\subsection{Phạm vi và tiêu chí khảo sát}
+Trong bài toán hỏi đáp y khoa (Medical QA) sử dụng mô hình ngôn ngữ lớn (LLM), đồ thị tri thức (Knowledge Graph -- KG) và cơ chế truy xuất tăng cường sinh (Retrieval-Augmented Generation -- RAG), độ tin cậy của câu trả lời phụ thuộc vào chất lượng tri thức, bằng chứng truy xuất và khả năng suy luận của mô hình. Do đó, hai hướng nghiên cứu là khả năng giải thích (Explainable Artificial Intelligence -- XAI) và định lượng độ bất định (Uncertainty Quantification -- UQ), nhằm làm rõ cơ sở hình thành câu trả lời, đánh giá độ tin cậy và hỗ trợ hệ thống xử lý các trường hợp chưa đủ thông tin để kết luận.
 
-\paragraph{Giải thích văn bản bằng quy kết nguồn dẫn chứng (attributed citation / verifiable generation).}
-Các nghiên cứu tổng quan gần đây tại EMNLP (2024--2025) như VTG \cite{sun2024vtg}, A$^3$ \cite{alignment_attributed_2024} và khảo sát về attributed generation \cite{attribution_survey_2025} cho rằng XAI trong các hệ thống văn bản lâm sàng chính là \textbf{khả năng quy kết nguồn gốc (attribution)}: mỗi câu khẳng định điều trị được sinh ra phải gắn kèm trích dẫn tới đoạn tài liệu hướng dẫn gốc để bác sĩ kiểm chứng.
+Phạm vi khảo sát được tổ chức thành hai hướng chính:
 
-\paragraph{MIRAGE -- giải thích dựa trên cơ chế nội tại mô hình (EMNLP 2024) \cite{qi2024mirage}.}
-Công trình chỉ ra rằng trích dẫn do LLM tự sinh thường không trung thực. Các tác giả đề xuất khai thác gradient và ma trận chú ý nội tại (\emph{model internals}) để xác định chính xác từ ngữ lâm sàng nào thực sự chịu sự chi phối của tài liệu tham khảo.
+\begin{itemize}
+\item \textbf{XAI:} Tập trung vào khả năng truy vết bằng chứng và đánh giá đóng góp của các thành phần trung gian đối với câu trả lời, gồm giải thích ở mức bằng chứng và đánh giá quá trình suy luận.
+\item \textbf{UQ:} Tập trung vào việc nhận diện và định lượng bất định trong quy trình hỏi đáp y khoa, gồm bất định trong suy luận KG, truy xuất và sinh câu trả lời RAG--LLM, đầu ra LLM và hiệu chuẩn phục vụ ra quyết định.
+\end{itemize}
 
-\paragraph{Med-PRM -- thẩm định bước suy luận y khoa (2025) \cite{medprm2024}.}
-Thay vì coi toàn bộ quá trình lập luận là hộp đen, Med-PRM sử dụng mô hình chấm điểm tiến trình để thẩm định độ chính xác của từng bước suy luận so với phác đồ điều trị chính thống.
+\paragraph{a) Khả năng giải thích (XAI)}
 
-\paragraph{Lượng giá độ bất định và từ chối trả lời an toàn (selective abstention).}
-Hướng tiếp cận này dựa trên việc phân biệt hai khái niệm. \textbf{Độ bất định lâm sàng} (\emph{Clinical Uncertainty}) phản ánh sự thiếu hụt thông tin hoặc mơ hồ nội tại của ca bệnh, chẳng hạn ảnh X-quang chụp mờ, thiếu xét nghiệm đông máu, hoặc triệu chứng lâm sàng chồng lấn giữa viêm khớp và thoái hóa. Trong khi đó, \textbf{ảo giác y tế} (\emph{Medical Hallucination}) là hiện tượng mô hình tự bịa đặt thông tin sai lệch nhưng phân phối xác suất vẫn cho độ tự tin rất cao do thiên kiến tham số. Các công trình tiên phong như \emph{Knowing When to Abstain} (2026) \cite{knowing_when_abstain_2026}, \emph{KnowGuard} (2025) \cite{knowguard2024} và \emph{Trust-Align} (2025) \cite{filice2025generate} cho thấy hệ thống RAG y tế cần có cơ chế \textbf{định lượng độ bất định hai chiều} cùng cổng từ chối an toàn để bảo vệ người bệnh.
+Đối với XAI, tiêu chí khảo sát tập trung vào khả năng xác định nguồn thông tin và đánh giá mức độ đóng góp của bằng chứng đối với câu trả lời. Đây là yêu cầu quan trọng trong lĩnh vực y tế, nơi các nhận định cần có cơ sở để kiểm tra và đối chiếu.
 
-\subsection{Đối chuẩn thực nghiệm các kỹ thuật lượng giá độ bất định}
+\begin{itemize}
+\item \textbf{VTG} \cite{sun2024vtg, attribution_survey_2026}: Liên kết nhận định trong câu trả lời với nguồn bằng chứng tương ứng.
+\item \textbf{MIRAGE} \cite{qi2024mirage}: Sử dụng gradient và attention để phân tích ảnh hưởng của bằng chứng truy xuất đến đầu ra LLM.
+\item \textbf{Med-PRM} \cite{medprm2024}: Sử dụng mô hình đánh giá quá trình suy luận (Process Reward Model) để đánh giá các bước suy luận trung gian, qua đó hỗ trợ nhận diện những bước lập luận chưa hợp lý.
+\end{itemize}
+
+Mức độ ảnh hưởng của tài liệu không đồng nghĩa với tính chính xác hoặc phù hợp về mặt lâm sàng của tài liệu đó. Tương tự, đánh giá chất lượng suy luận không đồng nghĩa với việc cung cấp lời giải thích có thể kiểm chứng cho từng kết luận.
+
+Nhìn chung, XAI hỗ trợ truy vết bằng chứng và đánh giá quá trình suy luận, nhưng chưa đủ để bảo đảm tính đúng đắn của câu trả lời. Đối với hệ thống LLM kết hợp KG, cần xem xét đồng thời mối liên hệ giữa câu trả lời, bằng chứng truy xuất và tri thức được sử dụng.
+
+\paragraph{b) Định lượng độ bất định (UQ)}
+
+UQ tập trung vào việc xác định mức độ bất định và đánh giá liệu câu trả lời có đủ cơ sở để được đưa ra hay không. Trong hệ thống hỏi đáp y khoa kết hợp KG, RAG và LLM, bất định có thể phát sinh từ tri thức đầu vào, quá trình truy xuất, sự tương tác giữa bằng chứng và mô hình sinh, hoặc chính đầu ra của LLM.
+
+Trong phạm vi khảo sát, các nghiên cứu UQ được chia thành bốn nhóm theo vị trí phát sinh hoặc cách xử lý bất định.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Bất định trong tri thức và suy luận trên KG.}
+
+Nhóm này tập trung vào bất định phát sinh từ tri thức có cấu trúc và quá trình suy luận trên KG. Tri thức y khoa có thể thiếu thông tin hoặc chứa các quan hệ không chắc chắn, ảnh hưởng đến kết quả suy luận.
+
+\begin{itemize}
+\item \textbf{UAG} \cite{ni2025uag}: Kết hợp suy luận trên KG với dự đoán phù hợp (conformal prediction) nhằm kiểm soát sai số và mức độ bao phủ của kết quả dự đoán. Tuy nhiên, phương pháp tập trung vào bất định của kết quả suy luận, không trực tiếp định lượng độ tin cậy của từng thực thể hoặc bộ ba quan hệ trong KG.
+\end{itemize}
+
+\item \textbf{Bất định trong quá trình truy xuất và sinh câu trả lời (RAG--LLM).}
+
+Trong RAG, LLM sử dụng tài liệu truy xuất làm bằng chứng để tạo câu trả lời. Bất định có thể phát sinh khi tài liệu thiếu liên quan, không đầy đủ hoặc mâu thuẫn, cũng như khi LLM diễn giải và sử dụng các bằng chứng này.
+
+\begin{itemize}
+\item \emph{Why Uncertainty Estimation Methods Fall Short in RAG: An Axiomatic Analysis} \cite{soudani2025raguncertainty}: Phân tích các phương pháp ước lượng bất định trong RAG thông qua một tập hợp yêu cầu mang tính tiên đề. Kết quả cho thấy các phương pháp hiện có chưa đáp ứng đồng thời tất cả yêu cầu, từ đó đề xuất hướng hiệu chuẩn nhằm cải thiện mối liên hệ giữa mức độ bất định và tính đúng đắn của câu trả lời.
+\item \textbf{URGen} \cite{hoi2026urgen}: Kết hợp truy xuất thích ứng với định lượng bất định trong hỏi đáp y khoa. Phương pháp sử dụng tín hiệu bất định để điều chỉnh truy xuất và hỗ trợ từ chối trả lời khi cần thiết, qua đó kết nối việc thu thập bằng chứng với kiểm soát độ tin cậy của đầu ra LLM.
+\end{itemize}
+
+Hai nghiên cứu trên lần lượt tiếp cận vấn đề UQ trong RAG từ góc độ đánh giá phương pháp và triển khai cơ chế truy xuất thích ứng. Tuy nhiên, việc kết hợp độ tin cậy của tri thức KG, chất lượng bằng chứng và khả năng sử dụng bằng chứng của LLM vẫn cần được nghiên cứu thêm.
+
+\item \textbf{Bất định trong đầu ra của LLM.}
+
+Nhóm này tập trung ước lượng bất định dựa trên các tín hiệu trong quá trình sinh câu trả lời, như xác suất token, mức độ tự tin và tính nhất quán giữa nhiều lần lấy mẫu.
+
+\begin{itemize}
+\item \textbf{Semantic Entropy} \cite{farquhar2024semantic_entropy}: Nhóm các câu trả lời được sinh ra theo mức độ tương đương về ngữ nghĩa, sau đó tính entropy trên các nhóm này để phản ánh bất định ở cấp độ ngữ nghĩa thay vì từng token.
+\item \textbf{Uncertainty proxies trong y khoa} \cite{savage2025uncertaintyproxies}: Khảo sát các tín hiệu ước lượng bất định trong chẩn đoán và điều trị, gồm độ tự tin do mô hình cung cấp, xác suất token và tính nhất quán giữa các câu trả lời. Nghiên cứu phân biệt khả năng phân biệt câu trả lời đúng và sai (discrimination) với khả năng hiệu chuẩn độ tin cậy (calibration).
+\end{itemize}
+
+Các phương pháp này cung cấp tín hiệu đánh giá bất định của LLM, nhưng sự nhất quán giữa nhiều câu trả lời không bảo đảm tính chính xác. Do đó, cần xem xét độ bất định của đầu ra cùng với chất lượng bằng chứng và tri thức được sử dụng.
+
+\item \textbf{Hiệu chuẩn bất định và hỗ trợ ra quyết định.}
+
+Sau khi bất định được ước lượng, hệ thống cần sử dụng các tín hiệu này để lựa chọn hành động phù hợp. Trong bối cảnh y tế, hệ thống có thể yêu cầu bổ sung thông tin, truy xuất thêm bằng chứng hoặc từ chối trả lời khi chưa đủ cơ sở kết luận.
+
+\begin{itemize}
+\item \textbf{Knowing When to Abstain} \cite{knowing_when_abstain_2026}: Khảo sát khả năng từ chối trả lời của LLM y khoa trong các tình huống bất định lâm sàng, cho thấy độ chính xác cao không đồng nghĩa với khả năng nhận diện tốt những trường hợp cần từ chối.
+\item \textbf{KnowGuard} \cite{knowguard2024}: Đề xuất cơ chế \emph{investigate-before-abstain} cho suy luận lâm sàng nhiều lượt. Thay vì từ chối ngay khi thiếu thông tin, hệ thống mở rộng KG và truy xuất bổ sung bằng chứng trước khi quyết định trả lời hoặc từ chối.
+\end{itemize}
+
+Cần phân biệt rằng các phương pháp trong nhóm này chủ yếu sử dụng tín hiệu bất định đã ước lượng để hỗ trợ ra quyết định, thay vì trực tiếp đo lường bất định.
+\end{enumerate}
+
+\paragraph{Tổng kết phạm vi khảo sát}
+
+XAI hỗ trợ truy vết bằng chứng và đánh giá quá trình suy luận, trong khi UQ tập trung định lượng bất định và hỗ trợ lựa chọn hành động phù hợp. Mặc dù đã có nghiên cứu kết hợp UQ với RAG--LLM trong Medical QA, việc tích hợp độ tin cậy của KG, bằng chứng truy xuất và đầu ra LLM trong cùng một quy trình vẫn là vấn đề cần tiếp tục nghiên cứu.
+\subsection{Kết quả đã công bố về lượng giá độ bất định}
 Bảng~\ref{tab:uq_detailed_comparison} tổng hợp kết quả của các kỹ thuật lượng giá độ bất định (UQ) được đánh giá trong Mind the Gap \cite{mind_the_gap_2026} và Spanish MIR \cite{spanish_mir_2026}.
 
 \begin{table}[H]
@@ -52,9 +113,9 @@ MedGemma-27B & Option Probability & $N=1$ & $0.797$ & $0.211$ & Độ tự tin .
 
 Về giải thích, OrthoPilot \cite{orthopilot_2026} cho thấy vết suy luận ReAct kèm lời gọi công cụ cho phép bác sĩ đối chiếu trực tiếp với dữ liệu gốc. Ngược lại, chuỗi suy luận tự sinh không đáng tin làm giải thích: $13$--$38\%$ câu trả lời đúng đi kèm lập luận không hợp lệ \cite{spanish_mir_2026}, và đánh giá bằng LLM-as-a-judge có thể bị thiên lệch. Do đó, giải thích cần dựa trên trích dẫn cấp câu vào tài liệu đã kiểm duyệt.
 
-\subsection{Bảng tiêu chí so sánh các cơ chế XAI, uncertainty và giảm ảo giác}
+\subsection{So sánh các cơ chế}
 
-Bảng~\ref{tab:comparison_xai} đối chuẩn các giải pháp theo bốn tiêu chí: cơ chế XAI văn bản, độ đo uncertainty được sử dụng, khả năng phân định giữa uncertainty và hallucination, và không gian hành động quyết định lâm sàng.
+Bảng~\ref{tab:comparison_xai} đối chuẩn các giải pháp theo bốn tiêu chí: cơ chế XAI văn bản, độ đo độ bất định được sử dụng, khả năng phân định giữa độ bất định và ảo giác, và không gian hành động quyết định lâm sàng.
 
 \begin{table}[H]
 \begin{singlespace}
@@ -64,9 +125,9 @@ Bảng~\ref{tab:comparison_xai} đối chuẩn các giải pháp theo bốn tiê
 \renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}X|}
 \hline
-\textbf{Phương pháp} & \textbf{Cơ chế XAI} & \textbf{Độ đo Uncertainty} & \textbf{Phân định Hallucination?} & \textbf{Không gian Quyết định ($\Delta$)} \\
+\textbf{Phương pháp} & \textbf{Cơ chế XAI} & \textbf{Độ đo độ bất định} & \textbf{Phân định ảo giác?} & \textbf{Không gian Quyết định ($\Delta$)} \\
 \hline
-\textbf{Liévin et al. (2023)} \cite{lievin2023can} & CoT suy diễn & \ding{55} (Softmax) & \ding{55} & 1 Nhánh: Trả lời ép buộc \\
+\textbf{Liévin et al. (2024)} \cite{lievin2024can} & CoT suy diễn & \ding{55} (Softmax) & \ding{55} & 1 Nhánh: Trả lời ép buộc \\
 \hline
 \textbf{Med-PRM (2025)} \cite{medprm2024} & Thưởng tiến trình (PRM) & Điểm thưởng PRM & \ding{55} & Xếp hạng chuỗi suy luận \\
 \hline
@@ -74,26 +135,24 @@ Bảng~\ref{tab:comparison_xai} đối chuẩn các giải pháp theo bốn tiê
 \hline
 \textbf{Knowing When to Abstain (2026)} \cite{knowing_when_abstain_2026} & \ding{55} & Entropy trạng thái ẩn & \textbf{\ding{51}} & 2 Nhánh: Answer / Abstain \\
 \hline
-\textbf{KnowGuard (2025)} \cite{knowguard2024} & Thiếu đồ thị kiểm chứng & Graph Coverage & \textbf{\ding{51}} & 3 Nhánh: Answer / Ask-More / Abstain \\
+\textbf{KnowGuard (2026)} \cite{knowguard2024} & Thiếu đồ thị kiểm chứng & Graph Coverage & \textbf{\ding{51}} & 3 Nhánh: Answer / Ask-More / Abstain \\
 \hline
 \textbf{Trust-Align (2025)} \cite{filice2025generate} & Căn chỉnh từ chối (Refuse) & Điểm TRUST-SCORE & \textbf{\ding{51}} & 2 Nhánh: Phản hồi / Từ chối (Fallback) \\
 \hline
-\textbf{Bone-MSK QA (Đề xuất)} & \textbf{Trích dẫn câu + 6 trạng thái mệnh đề} & \textbf{$u\_score$ hai chiều ($\alpha$)} & \textbf{\ding{51}} (Rõ ràng: RAG vs $u\_score$) & \textbf{4 Nhánh hoàn chỉnh: Clean / Warning / Ask-More / Abstain} \\
-\hline
 \end{tabularx}
-\caption{Bảng so sánh đối chuẩn các Cơ chế XAI, Uncertainty và Giảm Ảo giác}
+\caption{So sánh các cơ chế XAI, đo độ bất định và giảm ảo giác}
 \label{tab:comparison_xai}
 \end{singlespace}
 \end{table}
 
-\subsection{Phân tích khoảng trống nghiên cứu (research gaps) ở Công đoạn 4}
+\subsection{Khoảng trống nghiên cứu}
 Từ Bảng~\ref{tab:comparison_xai}, có thể xác định ba khoảng trống kỹ thuật chính.
 
 \paragraph{Khoảng trống 4.1 -- Đánh đồng ảo giác và độ bất định lâm sàng.}
 Phần lớn các công trình hiện tại coi ảo giác và bất định là một. Thực chất, \emph{Medical Hallucination} là lỗi tạo sinh của mô hình khi thiếu kiểm chứng tài liệu, còn \emph{Clinical Uncertainty} là trạng thái khách quan của ca bệnh khi thiếu dữ liệu xét nghiệm hoặc hình ảnh. Nếu không phân định hai khái niệm này, hệ thống không thể đưa ra hành động khắc phục phù hợp.
 
 \paragraph{Khoảng trống 4.2 -- Không gian quyết định nhị phân cứng nhắc.}
-Các mô hình từ chối hiện nay, như \emph{Knowing When to Abstain} \cite{knowing_when_abstain_2026}, chỉ có hai lựa chọn: trả lời hoặc từ chối mà không đưa thêm thông tin (\texttt{Abstain}). Trong thực tế bệnh viện, khi thiếu một chỉ số xét nghiệm, bác sĩ không cần hệ thống im lặng mà cần nó chủ động chỉ ra \emph{cần làm thêm xét nghiệm gì để đưa ra kết luận} (\texttt{ASK\_MORE}).
+Với \emph{Knowing When to Abstain} \cite{knowing_when_abstain_2026}, không gian hành động chủ yếu vẫn là hai nhánh: \texttt{Answer} hoặc \texttt{Abstain}. Mức độ hỏi-thêm đã xuất hiện trong KnowGuard \cite{knowguard2024}, vốn có ba nhánh: \texttt{Answer}, \texttt{Ask-More} và \texttt{Abstain}; MediQ \cite{li2024mediq} cũng là công trình theo hướng tương tác hỏi-thêm, nhưng chưa đủ dữ liệu đối chiếu thống nhất trong khảo sát hiện tại. Khoảng trống còn lại là phân tách rõ giữa trả lời đầy đủ và trả lời kèm cảnh báo, đồng thời chọn \texttt{Ask-More} hay \texttt{Abstain} dựa trên chất lượng bằng chứng, tính áp dụng và mức rủi ro của ca bệnh.
 
 \paragraph{Khoảng trống 4.3 -- Trích dẫn hình thức, thiếu phân tách mệnh đề y khoa.}
 Các hệ thống trích dẫn thông thường gán nhãn nguồn một cách đại khái cho cả đoạn văn, khiến bác sĩ không biết chính xác vị trí nào là khẳng định chẩn đoán, vị trí nào là khuyến nghị liều lượng và vị trí nào có nguy cơ rủi ro.
